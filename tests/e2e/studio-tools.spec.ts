@@ -130,19 +130,26 @@ test.describe("Studio Tools E2E Workflows", () => {
     await expect(page.getByText(/BYOK \/\/ STREAMING AI/i)).toBeVisible();
     await expect(page.getByText(/Genera Lotes de Imágenes en Streaming/i)).toBeVisible();
 
-    // Open grouped Model Selector and verify provider/family sections
+    // Open grouped Model Selector Modal and verify provider/family sections + image resolution locking
+    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeDisabled();
     await page.getByRole("button", { name: /Nano Banana 2/i }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
     await expect(page.getByText(/01 \/\/ Google · Nano Banana/i)).toBeVisible();
     await expect(page.getByText(/OpenAI · GPT Image/i)).toBeVisible();
     await expect(page.getByText(/Black Forest Labs · FLUX/i)).toBeVisible();
     await expect(page.getByText(/ByteDance · Seedream/i)).toBeVisible();
     await expect(page.getByText(/Midjourney · Custom API/i)).toBeVisible();
-    await page.keyboard.press("Escape");
+    await page.getByRole("option", { name: /Nano Banana Pro/i }).click();
+    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeEnabled();
 
-    // Switch to Session Library and load the 4 demo assets
+    // Switch to Session Library, load the 4 demo assets, and verify click-to-open + click-image-to-close lightbox
     await page.getByRole("button", { name: /Sesión Local/i }).first().click();
     await page.getByRole("button", { name: /Cargar Lote Demo \(4\)/i }).click();
     await expect(page.getByText("Editorial feline portrait sample")).toBeVisible({ timeout: 15000 });
+    await page.locator("article img").first().click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.getByRole("dialog").locator("img").click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
 
     // Select all and verify batch download / Drive dock appears
     await page.getByRole("button", { name: /Seleccionar todo \(4\)/i }).click();
@@ -168,7 +175,14 @@ test.describe("Studio Tools E2E Workflows", () => {
     await expect(page.getByText(/Editor de Video y Extractor de Fotogramas/i)).toBeVisible();
 
     await page.getByRole("button", { name: /Video IA/i }).first().click();
-    await expect(page.getByText(/Generador de Video con IA/i)).toBeVisible();
+    await expect(page.getByText(/Generador de Video IA y Secuenciador Flow/i)).toBeVisible();
+    await expect(page.getByRole("slider", { name: /Duración del clip en segundos/i })).toBeVisible();
+    // Gemini Omni 1.2 Flash supports 4K; switching to Grok Imagine 1.5 must lock 1080p & 4K
+    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeEnabled();
+    await page.getByRole("button", { name: /Gemini Omni 1\.2 Flash/i }).click();
+    await page.getByRole("option", { name: /Grok Imagine 1\.5/i }).click();
+    await expect(page.getByRole("button", { name: "1080p", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeDisabled();
 
     await page.getByRole("button", { name: /Audio & Voz IA/i }).first().click();
     await expect(page.getByText(/Estudio de Audio, Voz y Efectos IA/i)).toBeVisible();
