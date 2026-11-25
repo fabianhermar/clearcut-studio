@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   Sparkles,
   ImagePlus,
@@ -20,10 +20,13 @@ import {
   Eye,
   AlertTriangle,
   Archive,
+  Lock,
+  RotateCcw,
 } from "lucide-react";
 import {
   ASPECT_RATIO_OPTIONS,
   BATCH_COUNTS,
+  getImageModelSpec,
   getModelsByKind,
   getProviderMeta,
   hasProviderKey,
@@ -109,9 +112,18 @@ export function CreateImagePanel({
   const refInputRef = useRef<HTMLInputElement>(null);
 
   const selectedModel = imageModels.find((m) => m.id === selectedModelId) || imageModels[0];
+  const imageSpec = getImageModelSpec(selectedModel);
   const providerMeta = getProviderMeta(selectedModel.provider);
   const providerReady = hasProviderKey(vault, selectedModel.provider);
   const imageAssets = assets.filter((a) => a.kind === "image");
+
+  // Auto-clamp resolution when switching image models
+  useEffect(() => {
+    const nextSpec = getImageModelSpec(selectedModel);
+    setResolution((prev) =>
+      nextSpec.resolutions.includes(prev) ? prev : nextSpec.defaultResolution
+    );
+  }, [selectedModel]);
 
   const handleAttachReference = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -127,6 +139,118 @@ export function CreateImagePanel({
   const handleStopStream = () => {
     abortRef.current?.abort();
     setIsStreaming(false);
+  };
+
+  const handleRetrySlot = async (slotIndex: number) => {
+    if (!prompt.trim() || !providerReady) return;
+    const startedAt = Date.now();
+    setSlots((prev) =>
+      prev.map((s) =>
+        s.slotIndex === slotIndex
+          ? { ...s, status: "streaming", error: undefined, startedAt }
+          : s
+      )
+    );
+
+    const styleObj = STYLE_PRESETS.find((s) => s.id === stylePresetId);
+    const composedPrompt =
+      styleObj && styleObj.promptSuffix
+        ? `${prompt.trim()}, ${styleObj.promptSuffix}`
+        : prompt.trim();
+
+    try {
+      const entry = vault[selectedModel.provider];
+      const res = await fetch("/api/ai/stream", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": entry.apiKey.trim(),
+        },
+        body: JSON.stringify({
+          provider: selectedModel.provider,
+          model: selectedModel.id,
+          prompt: composedPrompt,
+          negativePrompt: negativePrompt.trim() || undefined,
+          aspectRatio,
+          resolution,
+          count: 1,
+          seed: seedInput.trim() ? Number(seedInput) + slotIndex : undefined,
+          referenceImages: referenceImages.length > 0 ? referenceImages : undefined,
+          customBaseUrl: entry.baseUrl,
+          customModel: entry.customModel,
+        }),
+      });
+      if (!res.ok || !res.body) {
+        const errBody = await res.json().catch(() => ({ error: res.statusText }));
+        throw new Error(errBody.error || `HTTP ${res.status}`);
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const frames = buffer.split("\n\n");
+        buffer = frames.pop() || "";
+        for (const frame of frames) {
+          let eventName = "";
+          let dataRaw = "";
+          for (const line of frame.split("\n")) {
+            if (line.startsWith("event:")) eventName = line.slice(6).trim();
+            if (line.startsWith("data:")) dataRaw += line.slice(5).trim();
+          }
+          if (!dataRaw) continue;
+          const payload = JSON.parse(dataRaw);
+          if (eventName === "item") {
+            const retriedAsset: GeneratedAsset = {
+              id: `retry-${Date.now()}-slot-${slotIndex}`,
+              kind: "image",
+              name: `clearcut-${selectedModel.provider}-${slotIndex + 1}`,
+              dataUrl: payload.dataUrl,
+              mimeType: payload.mimeType || "image/png",
+              prompt: prompt.trim(),
+              negativePrompt: negativePrompt.trim() || undefined,
+              provider: selectedModel.provider,
+              model:
+                selectedModel.provider === "custom" && entry.customModel
+                  ? entry.customModel
+                  : selectedModel.id,
+              aspectRatio,
+              width: payload.width,
+              height: payload.height,
+              sizeBytes: payload.sizeBytes,
+              createdAt: Date.now(),
+              slotIndex,
+              latencyMs: payload.latencyMs,
+            };
+            onAddAsset(retriedAsset);
+            setSlots((prev) =>
+              prev.map((s) =>
+                s.slotIndex === slotIndex
+                  ? { ...s, status: "done", asset: retriedAsset, finishedAt: Date.now() }
+                  : s
+              )
+            );
+          } else if (eventName === "slot_error") {
+            throw new Error(payload.error);
+          }
+        }
+      }
+    } catch (err) {
+      setSlots((prev) =>
+        prev.map((s) =>
+          s.slotIndex === slotIndex
+            ? {
+                ...s,
+                status: "error",
+                error: err instanceof Error ? err.message : "Retry failed",
+                finishedAt: Date.now(),
+              }
+            : s
+        )
+      );
+    }
   };
 
   const handleGenerateBatch = async () => {
@@ -477,26 +601,44 @@ export function CreateImagePanel({
             </select>
           </div>
 
-          {/* Resolution */}
+          {/* Resolution (Model-Aware Locking) */}
           <div className="md:col-span-2 space-y-1.5">
-            <span className="block text-[10px] font-mono font-bold uppercase text-muted-foreground">
-              {isEn ? "Resolution" : "Resolución"}
-            </span>
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase text-muted-foreground">
+              <span>{isEn ? "Resolution" : "Resolución"}</span>
+              <span className="text-primary">
+                MAX {imageSpec.resolutions[imageSpec.resolutions.length - 1]}
+              </span>
+            </div>
             <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-background border border-border">
-              {RESOLUTION_TIERS.map((tier) => (
-                <button
-                  key={tier.id}
-                  type="button"
-                  onClick={() => setResolution(tier.id)}
-                  className={`py-1 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer ${
-                    resolution === tier.id
-                      ? "bg-primary text-white"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {tier.label}
-                </button>
-              ))}
+              {RESOLUTION_TIERS.map((tier) => {
+                const supported = imageSpec.resolutions.includes(tier.id);
+                const active = resolution === tier.id;
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    disabled={!supported}
+                    title={
+                      !supported
+                        ? isEn
+                          ? `${selectedModel.name} does not support ${tier.label}`
+                          : `${selectedModel.name} no soporta ${tier.label}`
+                        : `${tier.label} (${tier.pxHint})`
+                    }
+                    onClick={() => supported && setResolution(tier.id)}
+                    className={`py-1 rounded-lg text-[10px] font-mono font-bold inline-flex items-center justify-center gap-0.5 transition-colors ${
+                      !supported
+                        ? "opacity-35 cursor-not-allowed text-muted-foreground line-through"
+                        : active
+                        ? "bg-primary text-white cursor-pointer"
+                        : "text-foreground hover:bg-muted cursor-pointer"
+                    }`}
+                  >
+                    {!supported && <Lock className="w-2.5 h-2.5 shrink-0" />}
+                    <span>{tier.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -676,11 +818,19 @@ export function CreateImagePanel({
                       </span>
                     </>
                   ) : slot.status === "error" ? (
-                    <div className="p-4 text-center space-y-2">
+                    <div className="p-4 text-center space-y-2.5">
                       <AlertTriangle className="w-6 h-6 text-[#ff4d00] mx-auto" />
-                      <p className="text-[11px] font-mono text-red-300 line-clamp-4">
+                      <p className="text-[11px] font-mono text-red-300 line-clamp-3">
                         {slot.error}
                       </p>
+                      <button
+                        type="button"
+                        onClick={() => handleRetrySlot(slot.slotIndex)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1d2230] hover:bg-[#1e40ff] text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <RotateCcw className="w-3 h-3" />
+                        <span>{isEn ? "Retry slot" : "Reintentar"}</span>
+                      </button>
                     </div>
                   ) : (
                     <div className="p-4 text-center space-y-2.5">

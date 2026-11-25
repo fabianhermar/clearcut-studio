@@ -101,6 +101,7 @@ export interface SingleImageGenerationInput {
   customBaseUrl?: string;
   customModel?: string;
   slotIndex: number;
+  signal?: AbortSignal;
 }
 
 export interface SingleImageGenerationResult {
@@ -239,6 +240,17 @@ export async function generateSingleImage(
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       input.model
     )}:generateContent`;
+    const combinedSignal = input.signal
+      ? AbortSignal.any([input.signal, AbortSignal.timeout(70_000)])
+      : AbortSignal.timeout(70_000);
+    const geminiImageSize =
+      input.resolution === "4K"
+        ? "4K"
+        : input.resolution === "2K"
+        ? "2K"
+        : input.resolution === "0.5K"
+        ? "512px"
+        : "1K";
     const res = await fetch(endpoint, {
       method: "POST",
       headers: {
@@ -251,10 +263,11 @@ export async function generateSingleImage(
           responseModalities: ["IMAGE", "TEXT"],
           imageConfig: {
             aspectRatio: input.aspectRatio,
+            imageSize: geminiImageSize,
           },
         },
       }),
-      signal: AbortSignal.timeout(70_000),
+      signal: combinedSignal,
     });
 
     if (!res.ok) throw new Error(await parseErrorMessage(res));

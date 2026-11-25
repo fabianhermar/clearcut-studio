@@ -70,6 +70,7 @@ export async function POST(req: NextRequest) {
 
       const runWorker = async () => {
         while (nextSlot < count) {
+          if (req.signal.aborted) break;
           const slotIndex = nextSlot++;
           const slotStartedAt = Date.now();
           sendEvent("slot_start", { slotIndex, startedAt: slotStartedAt });
@@ -89,8 +90,10 @@ export async function POST(req: NextRequest) {
               customBaseUrl: body.customBaseUrl,
               customModel: body.customModel,
               slotIndex,
+              signal: req.signal,
             });
 
+            if (req.signal.aborted) break;
             sendEvent("item", {
               slotIndex,
               dataUrl: result.dataUrl,
@@ -101,6 +104,7 @@ export async function POST(req: NextRequest) {
               latencyMs: Date.now() - slotStartedAt,
             });
           } catch (err) {
+            if (req.signal.aborted) break;
             sendEvent("slot_error", {
               slotIndex,
               error: err instanceof Error ? err.message : "Image generation failed",
