@@ -6,7 +6,10 @@ import {
   createEmptyVault,
   getDimensionsForRatio,
   getEditCapableModels,
+  getImageModelSpec,
+  getModelById,
   getModelsByKind,
+  getVideoModelSpec,
   groupModelsByFamily,
   hasProviderKey,
 } from "@/lib/ai-studio/providers";
@@ -65,6 +68,34 @@ describe("ai-studio providers & models", () => {
     expect(audFamilies).toContain("Google · Lyria (Música)");
     expect(audFamilies).toContain("ElevenLabs · Voz & SFX");
     expect(audFamilies).toContain("Suno · Música & Custom Audio");
+
+    // Verify per-model video capability limits (resolution & duration locking)
+    const grokSpec = getVideoModelSpec(getModelById("grok-imagine-1.5-video"));
+    expect(grokSpec.resolutions).toEqual(["480p", "720p"]);
+    expect(grokSpec.resolutions).not.toContain("1080p");
+    expect(grokSpec.maxDurationSec).toBe(15);
+
+    const veoSpec = getVideoModelSpec(getModelById("veo-3.1-generate-001"));
+    expect(veoSpec.resolutions).toContain("4K");
+    expect(veoSpec.allowedDurations).toEqual([4, 6, 8]);
+
+    const seedanceSpec = getVideoModelSpec(getModelById("fal-ai/bytedance/seedance/v2.5/ultra"));
+    expect(seedanceSpec.maxDurationSec).toBe(30);
+    expect(seedanceSpec.resolutions).toContain("1080p");
+    expect(seedanceSpec.resolutions).not.toContain("4K");
+
+    // Verify per-model image resolution limits (1K vs 2K vs 4K locking)
+    expect(getImageModelSpec(getModelById("gemini-2.5-flash-image")).resolutions).toEqual([
+      "0.5K",
+      "1K",
+    ]);
+    expect(getImageModelSpec(getModelById("gemini-3.1-flash-image")).resolutions).toEqual([
+      "0.5K",
+      "1K",
+      "2K",
+    ]);
+    expect(getImageModelSpec(getModelById("gemini-3-pro-image")).resolutions).toContain("4K");
+    expect(getImageModelSpec(getModelById("fal-ai/flux/schnell")).resolutions).not.toContain("2K");
   });
 
   it("tracks BYOK vault configuration accurately including custom baseUrl requirement", () => {

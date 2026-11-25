@@ -37,6 +37,30 @@ export type ResolutionTier = "0.5K" | "1K" | "2K" | "4K";
 
 export type BatchCount = 1 | 2 | 4 | 6 | 8;
 
+export type VideoResolutionTier = "480p" | "720p" | "1080p" | "2K" | "4K";
+export type VideoBitrateTier = "draft" | "normal" | "high" | "ultra";
+export type VideoInputMode = "text" | "start-end" | "omni-ref";
+
+export interface VideoModelCapabilities {
+  resolutions: VideoResolutionTier[];
+  defaultResolution: VideoResolutionTier;
+  bitrates: VideoBitrateTier[];
+  defaultBitrate: VideoBitrateTier;
+  minDurationSec: number;
+  maxDurationSec: number;
+  allowedDurations?: number[];
+  defaultDurationSec: number;
+  supportsAudio: boolean;
+  supportsStartEnd: boolean;
+  supportsOmniRef: boolean;
+  supportsExtend: boolean;
+}
+
+export interface ImageModelCapabilities {
+  resolutions: ResolutionTier[];
+  defaultResolution: ResolutionTier;
+}
+
 export interface AiModelSpec {
   id: string;
   name: string;
@@ -46,6 +70,8 @@ export interface AiModelSpec {
   supportsEdit?: boolean;
   supportsReference?: boolean;
   supportsImageToVideo?: boolean;
+  imageSpec?: ImageModelCapabilities;
+  videoSpec?: VideoModelCapabilities;
   featureTags?: string[];
   badgeEs: string;
   badgeEn: string;
@@ -94,6 +120,8 @@ export interface GeneratedAsset {
   createdAt: number;
   batchId?: string;
   slotIndex?: number;
+  sceneChainId?: string;
+  sceneNumber?: number;
   latencyMs?: number;
   driveFileId?: string;
   driveWebViewLink?: string;
