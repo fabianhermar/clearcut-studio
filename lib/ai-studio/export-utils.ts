@@ -520,3 +520,155 @@ export async function exportMoodboardContactSheet(
     sizeBytes: blob.size,
   };
 }
+
+/**
+ * Extracts the exact final frame from a video data URL (used for Google Flow-style scene chaining).
+ */
+export async function extractLastFrameFromVideo(
+  videoDataUrl: string
+): Promise<{ dataUrl: string; width: number; height: number; durationSec: number }> {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement("video");
+    video.crossOrigin = "anonymous";
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.src = videoDataUrl;
+
+    video.onerror = () => reject(new Error("Could not decode video to extract final frame."));
+
+    video.onloadedmetadata = () => {
+      const targetTime = Number.isFinite(video.duration)
+        ? Math.max(0, video.duration - 0.08)
+        : 0;
+      video.currentTime = targetTime;
+    };
+
+    video.onseeked = async () => {
+      try {
+        const w = video.videoWidth || 1280;
+        const h = video.videoHeight || 720;
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Canvas 2D unavailable"));
+          return;
+        }
+        ctx.drawImage(video, 0, 0, w, h);
+        const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
+        if (!blob) {
+          reject(new Error("Failed to encode extracted frame"));
+          return;
+        }
+        const dataUrl = await blobToDataUrl(blob);
+        resolve({
+          dataUrl,
+          width: w,
+          height: h,
+          durationSec: Number.isFinite(video.duration) ? Number(video.duration.toFixed(1)) : 5,
+        });
+      } catch (err) {
+        reject(err);
+      }
+    };
+  });
+}
+
+/**
+ * Stitches multiple video clips sequentially into a single continuous WebM video in the browser.
+ */
+export async function stitchVideoClipsToWebm(
+  clips: GeneratedAsset[],
+  onProgress?: (percent: number, clipIndex: number) => void
+): Promise<{ dataUrl: string; mimeType: string; sizeBytes: number; totalDurationSec: number }> {
+  if (clips.length === 0) throw new Error("No clips to stitch");
+  if (typeof MediaRecorder === "undefined") {
+    throw new Error("MediaRecorder is not supported in this browser.");
+  }
+
+  const video = document.createElement("video");
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = "auto";
+
+  // Load first clip to determine output canvas dimensions
+  await new Promise<void>((resolve, reject) => {
+    video.onloadedmetadata = () => resolve();
+    video.onerror = () => reject(new Error("Failed to load first clip"));
+    video.src = clips[0].dataUrl;
+  });
+
+  const canvas = document.createElement("canvas");
+  canvas.width = video.videoWidth || 1280;
+  canvas.height = video.videoHeight || 720;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas 2D unavailable");
+
+  const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+    ? "video/webm;codecs=vp9"
+    : "video/webm";
+  const recorder = new MediaRecorder(canvas.captureStream(30), {
+    mimeType,
+    videoBitsPerSecond: 6_000_000,
+  });
+
+  const chunks: Blob[] = [];
+  recorder.ondataavailable = (e) => {
+    if (e.data.size > 0) chunks.push(e.data);
+  };
+  const stoppedPromise = new Promise<Blob>((resolve) => {
+    recorder.onstop = () => resolve(new Blob(chunks, { type: "video/webm" }));
+  });
+
+  recorder.start();
+  let totalDuration = 0;
+
+  for (let i = 0; i < clips.length; i++) {
+    const clip = clips[i];
+    await new Promise<void>((resolve, reject) => {
+      video.onloadedmetadata = () => resolve();
+      video.onerror = () => reject(new Error(`Failed to load scene ${i + 1}`));
+      video.src = clip.dataUrl;
+    });
+
+    const clipDur = Number.isFinite(video.duration) ? video.duration : clip.durationSec || 5;
+    totalDuration += clipDur;
+    video.currentTime = 0;
+
+    await new Promise<void>((resolve) => {
+      let rafId = 0;
+      const draw = () => {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const clipPct = clipDur > 0 ? Math.min(1, video.currentTime / clipDur) : 1;
+        const overall = Math.round(((i + clipPct) / clips.length) * 100);
+        onProgress?.(overall, i);
+        if (video.ended || video.paused) {
+          cancelAnimationFrame(rafId);
+          resolve();
+          return;
+        }
+        rafId = requestAnimationFrame(draw);
+      };
+      video.onended = () => {
+        cancelAnimationFrame(rafId);
+        resolve();
+      };
+      video.play().then(() => {
+        rafId = requestAnimationFrame(draw);
+      }).catch(() => resolve());
+    });
+  }
+
+  recorder.stop();
+  const finalBlob = await stoppedPromise;
+  onProgress?.(100, clips.length - 1);
+
+  return {
+    dataUrl: await blobToDataUrl(finalBlob),
+    mimeType: "video/webm",
+    sizeBytes: finalBlob.size,
+    totalDurationSec: Number(totalDuration.toFixed(1)),
+  };
+}

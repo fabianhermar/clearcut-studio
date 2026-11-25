@@ -14,6 +14,7 @@ import {
   Film,
   Volume2,
   VolumeX,
+  GitBranchPlus,
 } from "lucide-react";
 import {
   blobToDataUrl,
@@ -26,6 +27,7 @@ interface EditVideoPanelProps {
   initialVideo?: GeneratedAsset | null;
   onAddAsset: (asset: GeneratedAsset) => void;
   onSaveToDrive: (asset: GeneratedAsset) => Promise<void>;
+  onExtendVideoWithAi?: (video: GeneratedAsset) => void;
   lang?: string;
 }
 
@@ -76,6 +78,7 @@ export function EditVideoPanel({
   initialVideo,
   onAddAsset,
   onSaveToDrive,
+  onExtendVideoWithAi,
   lang = "es",
 }: EditVideoPanelProps) {
   const isEn = lang === "en";
@@ -367,6 +370,16 @@ export function EditVideoPanel({
             <Upload className="w-3.5 h-3.5 text-primary" />
             <span>{isEn ? "Upload Video" : "Subir Video"}</span>
           </button>
+          {activeVideo && onExtendVideoWithAi && (
+            <button
+              type="button"
+              onClick={() => onExtendVideoWithAi(activeVideo)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary hover:bg-primary-hover text-white text-xs font-semibold tactile-button transition-colors cursor-pointer"
+            >
+              <GitBranchPlus className="w-3.5 h-3.5" />
+              <span>{isEn ? "Extend Scene (Flow)" : "Extender Escena (Flow)"}</span>
+            </button>
+          )}
           {activeVideo && (
             <button
               type="button"

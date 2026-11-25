@@ -22,6 +22,9 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
 } from "lucide-react";
 import { WorkspaceHeader } from "@/components/studio/workspace-header";
 import {
@@ -151,6 +154,7 @@ export default function AiStreamerApp({
   const [editImageTarget, setEditImageTarget] = useState<GeneratedAsset | null>(null);
   const [editVideoTarget, setEditVideoTarget] = useState<GeneratedAsset | null>(null);
   const [videoRefTarget, setVideoRefTarget] = useState<GeneratedAsset | null>(null);
+  const [videoExtendTarget, setVideoExtendTarget] = useState<GeneratedAsset | null>(null);
   const [inspectAsset, setInspectAsset] = useState<GeneratedAsset | null>(null);
 
   const [isSyncingDrive, setIsSyncingDrive] = useState(false);
@@ -302,6 +306,13 @@ export default function AiStreamerApp({
     setAssets((prev) => [asset, ...prev]);
   }, []);
 
+  const handleUpdateAsset = useCallback(
+    (id: string, patch: Partial<GeneratedAsset>) => {
+      setAssets((prev) => prev.map((a) => (a.id === id ? { ...a, ...patch } : a)));
+    },
+    []
+  );
+
   const handleDeleteAsset = useCallback((id: string) => {
     setAssets((prev) => prev.filter((a) => a.id !== id));
     setSelectedIds((prev) => {
@@ -421,6 +432,28 @@ export default function AiStreamerApp({
 
   const configuredKeys = countConfiguredKeys(vault);
   const selectedAssets = assets.filter((a) => selectedIds.has(a.id));
+  const inspectableImages = assets.filter((a) => a.kind === "image");
+  const inspectIndex = inspectAsset
+    ? inspectableImages.findIndex((a) => a.id === inspectAsset.id)
+    : -1;
+
+  // Lightbox keyboard navigation (Escape, ArrowLeft, ArrowRight)
+  useEffect(() => {
+    if (!inspectAsset) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setInspectAsset(null);
+      } else if (e.key === "ArrowRight" && inspectIndex >= 0 && inspectableImages.length > 1) {
+        setInspectAsset(inspectableImages[(inspectIndex + 1) % inspectableImages.length]);
+      } else if (e.key === "ArrowLeft" && inspectIndex >= 0 && inspectableImages.length > 1) {
+        setInspectAsset(
+          inspectableImages[(inspectIndex - 1 + inspectableImages.length) % inspectableImages.length]
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [inspectAsset, inspectIndex, inspectableImages]);
 
   return (
     <div className="min-h-screen bg-[#f4f3ef] text-foreground flex flex-col">
@@ -706,7 +739,9 @@ export default function AiStreamerApp({
               vault={vault}
               assets={assets}
               initialReferenceAsset={videoRefTarget}
+              initialExtendVideo={videoExtendTarget}
               onAddAsset={handleAddAsset}
+              onUpdateAsset={handleUpdateAsset}
               onSaveToDrive={handleSaveSingleToDrive}
               onSendToEditVideo={(video) => {
                 setEditVideoTarget(video);
@@ -758,6 +793,10 @@ export default function AiStreamerApp({
               initialVideo={editVideoTarget}
               onAddAsset={handleAddAsset}
               onSaveToDrive={handleSaveSingleToDrive}
+              onExtendVideoWithAi={(video) => {
+                setVideoExtendTarget(video);
+                setActiveSection("create-video");
+              }}
               lang={lang}
             />
           )}
@@ -906,23 +945,79 @@ export default function AiStreamerApp({
                   {inspectAsset.width && inspectAsset.height
                     ? ` · ${inspectAsset.width}×${inspectAsset.height}`
                     : ""}
+                  {inspectIndex >= 0 && inspectableImages.length > 1
+                    ? ` · ${inspectIndex + 1}/${inspectableImages.length}`
+                    : ""}
                 </div>
                 <p className="text-sm font-semibold truncate">{inspectAsset.prompt || inspectAsset.name}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => setInspectAsset(null)}
-                className="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {inspectAsset.prompt && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(inspectAsset.prompt);
+                      showToast("ok", isEn ? "Prompt copied" : "Prompt copiado");
+                    }}
+                    title={isEn ? "Copy prompt" : "Copiar prompt"}
+                    className="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer"
+                  >
+                    <Copy className="w-4 h-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setInspectAsset(null)}
+                  aria-label={isEn ? "Close" : "Cerrar"}
+                  className="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
-            <div className="bg-[#0c0e12] darkroom-grid flex items-center justify-center p-4 max-h-[70vh]">
+            <div className="bg-[#0c0e12] darkroom-grid relative flex flex-col items-center justify-center p-4 max-h-[70vh]">
+              {inspectIndex >= 0 && inspectableImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label={isEn ? "Previous image" : "Imagen anterior"}
+                    onClick={() =>
+                      setInspectAsset(
+                        inspectableImages[
+                          (inspectIndex - 1 + inspectableImages.length) % inspectableImages.length
+                        ]
+                      )
+                    }
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/65 hover:bg-black/90 border border-white/15 text-white cursor-pointer z-10"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={isEn ? "Next image" : "Siguiente imagen"}
+                    onClick={() =>
+                      setInspectAsset(
+                        inspectableImages[(inspectIndex + 1) % inspectableImages.length]
+                      )
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/65 hover:bg-black/90 border border-white/15 text-white cursor-pointer z-10"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
               <img
                 src={inspectAsset.dataUrl}
                 alt={inspectAsset.name}
-                className="max-h-[64vh] max-w-full object-contain rounded-lg"
+                onClick={() => setInspectAsset(null)}
+                title={isEn ? "Click image to close" : "Clic en la imagen para cerrar"}
+                className="max-h-[62vh] max-w-full object-contain rounded-lg cursor-zoom-out"
               />
+              <span className="mt-2 text-[10px] font-mono text-slate-400">
+                {isEn
+                  ? "Click image to close · ← → to navigate"
+                  : "Clic en la imagen para cerrar · ← → para navegar"}
+              </span>
             </div>
             <div className="px-4 py-3 border-t border-[#242936] flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">

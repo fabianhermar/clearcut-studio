@@ -15,8 +15,14 @@ interface VideoRequestBody {
   model: string;
   prompt?: string;
   aspectRatio?: string;
+  resolution?: "480p" | "720p" | "1080p" | "2K" | "4K";
+  bitrate?: "draft" | "normal" | "high" | "ultra";
+  inputMode?: "text" | "start-end" | "omni-ref";
   durationSec?: number;
+  generateAudio?: boolean;
   referenceImage?: string;
+  endReferenceImage?: string;
+  referenceImages?: string[];
   operationId?: string;
   pollUrl?: string;
   customBaseUrl?: string;
@@ -218,15 +224,23 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      // 4. FAL.AI QUEUE (Kling / Luma)
+      // 4. FAL.AI QUEUE (Seedance / Kling / MiniMax / Vidu / Wan / Happy Horse / Luma)
       if (body.provider === "fal") {
         const payload: Record<string, unknown> = {
           prompt: body.prompt.trim(),
           aspect_ratio: body.aspectRatio || "16:9",
           duration: String(body.durationSec || 5),
         };
+        if (body.resolution) payload.resolution = body.resolution;
+        if (body.generateAudio !== undefined) payload.generate_audio = body.generateAudio;
         if (body.referenceImage) {
           payload.image_url = body.referenceImage;
+        }
+        if (body.endReferenceImage) {
+          payload.tail_image_url = body.endReferenceImage;
+        }
+        if (body.referenceImages?.length) {
+          payload.reference_image_urls = body.referenceImages;
         }
         const res = await fetch(`https://queue.fal.run/${body.model}`, {
           method: "POST",
@@ -247,6 +261,39 @@ export async function POST(req: NextRequest) {
           status: "processing",
           operationId: data.request_id,
           pollUrl: data.status_url || data.response_url,
+        });
+      }
+
+      // 4b. BLACK FOREST LABS (FLUX 3 VIDEO)
+      if (body.provider === "bfl") {
+        const payload: Record<string, unknown> = {
+          prompt: body.prompt.trim(),
+          aspect_ratio: body.aspectRatio || "16:9",
+          duration: body.durationSec || 5,
+          resolution: body.resolution || "720p",
+        };
+        if (body.referenceImage) {
+          payload.input_image = stripDataUrlPrefix(body.referenceImage).base64;
+        }
+        const initRes = await fetch(`https://api.bfl.ai/v1/${encodeURIComponent(body.model)}`, {
+          method: "POST",
+          headers: {
+            "x-key": apiKey,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(30_000),
+        });
+        if (!initRes.ok) {
+          return Response.json({ error: await parseErr(initRes) }, { status: initRes.status });
+        }
+        const initData = (await initRes.json()) as { id?: string; polling_url?: string };
+        return Response.json({
+          status: "processing",
+          operationId: initData.id,
+          pollUrl:
+            initData.polling_url ||
+            `https://api.bfl.ai/v1/get_result?id=${encodeURIComponent(initData.id || "")}`,
         });
       }
 
