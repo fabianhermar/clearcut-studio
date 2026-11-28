@@ -1,0 +1,76 @@
+name: 🐛 Bug Report
+description: Report a bug, crash, WASM/worker error, or UI issue in ClearCut Studio.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        > **Security Notice:** If you found a security or privacy vulnerability, please do **not** open a public issue. Use [Private Vulnerability Reporting](https://github.com/fabianhermar/clearcut-studio/security/advisories/new) instead.
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Affected Tool / Area
+      description: Which part of ClearCut Studio is affected?
+      options:
+        - AI Background Remover
+        - WASM Image Optimizer & Converter
+        - EXIF Metadata Stripper
+        - Aspect Ratio & Canvas Fitter
+        - CSS Gradient & Palette Extractor
+        - Favicon & PWA Asset Generator
+        - Prompt Studio (Multimodal AI / Google Drive)
+        - Studio Lab (Framed Mockups / Batch Watermarker)
+        - Landing Page / Blog / i18n Routing
+        - PWA / Offline Mode
+        - Build / CI Pipeline
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clearly describe the unexpected behavior.
+      placeholder: When exporting an AVIF image larger than 4000×4000px...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps to trigger the issue.
+      value: |
+        1. Go to `/en?tool=...`
+        2. Drop a `...` image
+        3. Click on `...`
+        4. Observe error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser & Operating System
+      description: WASM and Web Worker behavior often depends on the browser engine.
+      placeholder: e.g., Chrome 134 on Windows 11 / Safari 18.3 on macOS / iOS Safari
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Errors or Screenshots (Optional)
+      description: Paste any DevTools Console errors or drag & drop screenshots here. Do not attach private personal photos.
+      render: shell

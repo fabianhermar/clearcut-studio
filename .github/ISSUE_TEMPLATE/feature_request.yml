@@ -1,0 +1,44 @@
+name: ✨ Feature or Tool Request
+description: Propose a new local-first image tool, codec improvement, or UX enhancement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for a new browser-native tool or workflow improvement? Tell us about it below!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow problem does this solve for creators or developers?
+      placeholder: Currently, when preparing responsive images for a site, I have to manually export 4 sizes...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision the tool or feature working inside ClearCut Studio.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution
+    attributes:
+      label: Execution Model
+      description: Can this feature run 100% locally in the browser?
+      options:
+        - "100% Local in Browser (WASM / ONNX / Canvas / Web Worker)"
+        - "Opt-in BYOK Cloud Integration (Prompt Studio)"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Technical References or Libraries (Optional)
+      description: Any open-source WASM crates, libraries, or UI inspirations we should look at?
