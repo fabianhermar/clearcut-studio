@@ -112,32 +112,32 @@ export const STUDIO_TOOLS: StudioTool[] = [
   },
   {
     slug: "ai-image-streamer",
-    aliases: ["ai-generator", "image-streamer", "ai-studio"],
+    aliases: ["prompt-studio", "ai-generator", "image-streamer", "ai-studio"],
     category: "core",
     featured: true,
     isCloudAi: true,
     executionBadge: {
-      es: "BYOK · Streaming IA + Drive",
-      en: "BYOK · Streaming AI + Drive",
+      es: "BYOK · IA Multimodal + Drive",
+      en: "BYOK · Multimodal AI + Drive",
     },
     formats: ["Lotes 2–8×", "Video", "Audio", "ZIP / Drive"],
     es: {
-      name: "Generador IA Streaming",
-      shortName: "Generador IA Streaming",
+      name: "Prompt Studio — Estudio IA Multimodal",
+      shortName: "Prompt Studio",
       tagline: "Imágenes por lotes, video, audio, edición y Google Drive",
       description:
         "Crea lotes de hasta 8 imágenes en streaming, genera videos y audio con tus propias API keys (Gemini, ChatGPT, Grok, Flux, Fal.ai y más), redimensiona, edita y descarga en ZIP o guarda en Google Drive.",
       benefit: "BYOK con control total: descarga 1 a 1, por lotes ZIP o sincroniza con tu Google Drive.",
-      cta: "Abrir Generador IA",
+      cta: "Abrir Prompt Studio",
     },
     en: {
-      name: "AI Streaming Studio",
-      shortName: "AI Streaming Studio",
+      name: "Prompt Studio — Multimodal AI Workspace",
+      shortName: "Prompt Studio",
       tagline: "Batch images, video, audio, editing & Google Drive",
       description:
         "Stream batches of up to 8 images in real time, generate AI video & audio using your own API keys (Gemini, ChatGPT, Grok, Flux, Fal.ai & more), resize, edit, and export via ZIP or Google Drive.",
       benefit: "Full BYOK control: download individually, in batch ZIPs, or save directly to Google Drive.",
-      cta: "Open AI Studio",
+      cta: "Open Prompt Studio",
     },
   },
   {

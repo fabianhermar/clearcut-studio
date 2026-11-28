@@ -570,7 +570,7 @@ export default function AiStreamerApp({
       <div className="flex-1 flex items-start min-h-0 max-w-[1680px] w-full mx-auto">
         {/* Desktop Left Studio Rail — Sticky viewport height so Google Drive card NEVER gets pushed down */}
         <aside
-          aria-label={isEn ? "AI Studio Sections" : "Categorías del Generador IA"}
+          aria-label={isEn ? "Prompt Studio Sections" : "Secciones de Prompt Studio"}
           className={`hidden lg:flex flex-col border-r border-border bg-card/90 backdrop-blur-xs transition-all duration-200 shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] ${
             sidebarCollapsed ? "w-[74px]" : "w-[252px]"
           }`}

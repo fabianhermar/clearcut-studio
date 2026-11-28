@@ -34,7 +34,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
         { tool: "Extractor de Colores y Degradados", execution: "Local (Canvas Pixel Buffer)", network: "0 bytes de imagen enviados" },
         { tool: "Generador de Favicons", execution: "Local (Canvas + JSZip)", network: "0 bytes de imagen enviados" },
         { tool: "Adaptador de Relación de Aspecto", execution: "Local (Canvas 2D)", network: "0 bytes de imagen enviados" },
-        { tool: "Futuro Generador IA en Streaming", execution: "Nube (requerirá API externa)", network: "Se avisará explícitamente" },
+        { tool: "Prompt Studio (IA Multimodal)", execution: "Nube BYOK (tus propias API keys)", network: "Conexión directa al proveedor elegido" },
       ]
     : [
         { tool: "AI Background Remover", execution: "Local (ONNX Runtime Web)", network: "0 image bytes sent" },
@@ -43,7 +43,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
         { tool: "Color & Gradient Extractor", execution: "Local (Canvas Pixel Buffer)", network: "0 image bytes sent" },
         { tool: "Favicon Generator", execution: "Local (Canvas + JSZip)", network: "0 image bytes sent" },
         { tool: "Aspect Ratio Fitter", execution: "Local (Canvas 2D)", network: "0 image bytes sent" },
-        { tool: "Upcoming Streaming AI Generator", execution: "Cloud (external API required)", network: "Explicit notice shown" },
+        { tool: "Prompt Studio (Multimodal AI)", execution: "Cloud BYOK (your own API keys)", network: "Direct to chosen provider" },
       ];
 
   const sections = isEs
