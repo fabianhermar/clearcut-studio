@@ -20,6 +20,7 @@ import {
   type ToolSlug,
 } from "@/lib/tools-catalog";
 import { ToolIcon } from "@/components/studio/tool-icon";
+import { ClearCutLogo } from "@/components/studio/clearcut-logo";
 
 interface HeaderProps {
   onSelectTool?: (slug: ToolSlug) => void;
@@ -123,10 +124,10 @@ export function Header({
               className="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
               aria-label="ClearCut Studio — Inicio"
             >
-              <img
-                src="/logos/ClearCut-logo.avif"
-                alt="ClearCut Studio"
-                className="h-14 sm:h-16 w-auto object-contain"
+              <ClearCutLogo
+                variant="full"
+                theme="light"
+                className="h-8 sm:h-10 w-auto"
               />
             </Link>
           </div>

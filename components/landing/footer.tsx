@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { STUDIO_TOOLS, UPCOMING_TOOLS, ToolSlug } from "@/lib/tools-catalog";
 import { ShieldCheck, ArrowUpRight } from "lucide-react";
+import { ClearCutLogo } from "@/components/studio/clearcut-logo";
 
 interface FooterProps {
   dict?: any;
@@ -21,11 +22,11 @@ export function Footer({ dict, lang = "es", onSelectTool }: FooterProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand & Verifiable Privacy Statement */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-5">
-            <Link href={`/${lang}`} className="inline-block">
-              <img
-                src="/logos/ClearCut-logo.avif"
-                alt="ClearCut Studio"
-                className="h-12 w-auto object-contain brightness-0 invert"
+            <Link href={`/${lang}`} className="inline-block" aria-label="ClearCut Studio">
+              <ClearCutLogo
+                variant="full"
+                theme="dark"
+                className="h-10 w-auto"
               />
             </Link>
             <p className="text-sm text-slate-400 font-accent max-w-sm leading-relaxed">

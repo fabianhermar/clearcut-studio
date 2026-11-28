@@ -1,7 +1,81 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Lock, Terminal } from "lucide-react";
+
+function PrivacySandboxPlaceholder({ isEs }: { isEs: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative w-full aspect-square min-h-[370px] sm:min-h-[450px] rounded-2xl overflow-hidden bg-[#080a0f] border border-white/10 darkroom-grid flex flex-col items-center justify-center gap-3"
+    >
+      <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center">
+        <Lock className="w-5 h-5 text-emerald-400/80" />
+      </div>
+      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
+        {isEs ? "INICIALIZANDO SANDBOX..." : "INITIALIZING SANDBOX..."}
+      </span>
+    </div>
+  );
+}
+
+const LazyPrivacySandboxAnimation = dynamic(
+  () =>
+    import("@/components/landing/privacy-sandbox-animation").then(
+      (mod) => mod.PrivacySandboxAnimation
+    ),
+  {
+    ssr: false,
+    loading: () => <PrivacySandboxPlaceholder isEs={true} />,
+  }
+);
+
+function DeferredPrivacySandbox({
+  lang,
+  ariaLabel,
+}: {
+  lang: string;
+  ariaLabel: string;
+}) {
+  const isEs = lang === "es";
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el || shouldLoad) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "260px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  return (
+    <div ref={hostRef} className="w-full">
+      {shouldLoad ? (
+        <LazyPrivacySandboxAnimation lang={lang} ariaLabel={ariaLabel} />
+      ) : (
+        <PrivacySandboxPlaceholder isEs={isEs} />
+      )}
+    </div>
+  );
+}
 
 interface CtaSectionProps {
   onStartApp: () => void;
@@ -140,17 +214,18 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* Right: Obsidian Framed Visual Plate */}
+          {/* Right: Obsidian Framed Live Sandbox Plate */}
           <div className="lg:col-span-6">
             <div className="rounded-3xl bg-darkroom p-3 sm:p-4 border border-border shadow-[0_28px_80px_-32px_rgba(12,14,18,0.45)]">
-              <div className="relative rounded-2xl overflow-hidden bg-black">
-                <img
-                  src="/img/secure-by-default.jpg"
-                  alt={t?.imageAlt || (isEs ? "Arquitectura local y segura en tu navegador" : "Local browser-based secure processing architecture")}
-                  className="w-full h-auto object-cover"
-                  loading="lazy"
-                />
-              </div>
+              <DeferredPrivacySandbox
+                lang={lang}
+                ariaLabel={
+                  t?.imageAlt ||
+                  (isEs
+                    ? "Arquitectura local y segura en tu navegador"
+                    : "Local browser-based secure processing architecture")
+                }
+              />
               <div className="flex items-center justify-between px-2 pt-3 font-mono text-[11px] text-slate-400">
                 <span>LOCAL-FIRST // SANDBOXED RUNTIME</span>
                 <span className="text-emerald-400 font-semibold">VERIFIABLE ZERO-UPLOAD</span>
