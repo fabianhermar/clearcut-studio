@@ -3,6 +3,9 @@ contact_links:
   - name: 🛡️ Report a Security or Privacy Vulnerability
     url: https://github.com/fabianhermar/clearcut-studio/security/advisories/new
     about: Please report security issues privately via GitHub Security Advisories instead of opening a public issue.
-  - name: 🌐 Launch ClearCut Studio Live
-    url: https://studio.fabianh.me/en
+  - name: 💬 Ask a Question or Share Ideas in Discussions
+    url: https://github.com/fabianhermar/clearcut-studio/discussions
+    about: Join GitHub Discussions for feature ideas, Q&A, workflow tips, and community announcements.
+  - name: 🌐 Launch ClearCut Studio Live (ccut.app)
+    url: https://ccut.app/en
     about: Test whether an issue reproduces on the latest production deployment before filing a bug report.
