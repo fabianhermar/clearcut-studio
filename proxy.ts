@@ -21,8 +21,10 @@ export function proxy(request: NextRequest) {
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
+    pathname.startsWith('/monitoring') ||
     pathname.startsWith('/static') ||
     pathname.startsWith('/google-drive-callback') ||
+    pathname.startsWith('/offline') ||
     pathname.includes('.')
   ) {
     return;
@@ -64,6 +66,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Skip all internal paths (_next)
-    '/((?!api|_next/static|_next/image|favicon.ico|logos|demos|wasm|workers|.*\\.).*)',
+    '/((?!api|monitoring|_next/static|_next/image|favicon.ico|logos|demos|wasm|workers|.*\\.).*)',
   ],
 };
