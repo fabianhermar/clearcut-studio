@@ -1,6 +1,6 @@
 <div align="center">
   <br />
-  <a href="https://studio.fabianh.me">
+  <a href="https://ccut.app/en">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="public/logos/clearcut-logo-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="public/logos/clearcut-logo.svg" />
@@ -18,7 +18,8 @@
 
   <p align="center">
     <a href="https://github.com/fabianhermar/clearcut-studio/actions/workflows/ci.yml"><img src="https://github.com/fabianhermar/clearcut-studio/actions/workflows/ci.yml/badge.svg" alt="CI Quality, Security & E2E Gate" /></a>
-    <a href="https://studio.fabianh.me"><img src="https://img.shields.io/badge/Live_Studio-studio.fabianh.me-2563eb?style=flat&logo=vercel&logoColor=white" alt="Live Studio" /></a>
+    <a href="https://ccut.app"><img src="https://img.shields.io/badge/Live_App-ccut.app-2563eb?style=flat&logo=vercel&logoColor=white" alt="Live Studio — ccut.app" /></a>
+    <a href="https://github.com/fabianhermar/clearcut-studio/discussions"><img src="https://img.shields.io/badge/Community-GitHub_Discussions-7c3aed?style=flat&logo=github&logoColor=white" alt="GitHub Discussions" /></a>
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-16-000000?style=flat&logo=next.js&logoColor=white" alt="Next.js 16" /></a>
     <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-149eca?style=flat&logo=react&logoColor=white" alt="React 19" /></a>
     <a href="https://webassembly.org"><img src="https://img.shields.io/badge/Engine-WebAssembly_%26_ONNX-654ff0?style=flat&logo=webassembly&logoColor=white" alt="WebAssembly & ONNX" /></a>
@@ -26,13 +27,24 @@
   </p>
 
   <p align="center">
-    <a href="https://studio.fabianh.me/en">Live App</a> ·
+    <a href="https://ccut.app/en"><strong>Launch ccut.app ↗</strong></a> ·
+    <a href="#-studio-visual-tour">Visual Tour</a> ·
+    <a href="#-mobile--pwa-experience">Mobile</a> ·
     <a href="#-available-tools">Tools</a> ·
-    <a href="#-how-it-works">How It Works</a> ·
+    <a href="#-how-it-works">Architecture</a> ·
     <a href="#-getting-started">Getting Started</a> ·
     <a href="#-roadmap--studio-lab">Roadmap</a> ·
-    <a href="./CONTRIBUTING.md">Contributing</a> ·
+    <a href="https://github.com/fabianhermar/clearcut-studio/discussions">Discussions</a> ·
     <a href="./SECURITY.md">Security</a>
+  </p>
+
+  <br />
+
+  <a href="https://ccut.app/en">
+    <img src="docs/screenshots/01-hero-optical-bench.webp" alt="ClearCut Studio — Interactive Local Optical Bench Hero" width="100%" />
+  </a>
+  <p align="center">
+    <sub><strong>CLEARCUT // LOCAL OPTICAL BENCH</strong> — Six interactive WebAssembly &amp; ONNX instruments running at <code>0 bytes</code> uploaded (<a href="https://ccut.app/en">ccut.app</a>).</sub>
   </p>
 </div>
 
@@ -41,6 +53,8 @@
 ## 📖 Table of Contents
 
 - [Overview](#-overview)
+- [Studio Visual Tour](#-studio-visual-tour)
+- [Mobile & PWA Experience](#-mobile--pwa-experience)
 - [Available Tools](#-available-tools)
 - [How It Works](#-how-it-works)
 - [Privacy & Network Matrix](#-privacy--network-matrix)
@@ -57,16 +71,144 @@
 
 ## ✨ Overview
 
-**ClearCut Studio** is a precision web suite built to bring desktop-grade image editing, compression, privacy sanitization, and asset preparation directly into modern browsers — without subscriptions, watermarks, or invasive cloud uploads.
+**ClearCut Studio** ([ccut.app](https://ccut.app)) is a precision web suite engineered to bring desktop-grade image editing, next-gen compression, forensic privacy sanitization, and frontend asset preparation directly into modern browsers — without subscriptions, watermarks, or invasive cloud uploads.
 
-Instead of uploading sensitive photographs or proprietary product shots to third-party servers, ClearCut executes neural segmentation (`ONNX Runtime Web`), image codecs (`libavif`, `libwebp`, `MozJPEG`), and pixel pipelines inside isolated **Web Workers** and **HTML5 Canvas** memory on your own machine.
+Instead of uploading sensitive photographs or proprietary product shots to third-party servers, ClearCut executes neural segmentation (`ONNX Runtime Web`), native image codecs (`libavif`, `libwebp`, `MozJPEG`), and pixel pipelines inside isolated **Web Workers** and **HTML5 Canvas** memory on your own machine.
 
 > [!IMPORTANT]
 > **Verifiable Zero-Upload Guarantee:** All core image processing, compression, metadata stripping, and asset generation tools run **100% locally on your device**. Zero bytes of your images are ever transmitted to ClearCut servers.
 
 ---
 
+## 🎬 Studio Visual Tour
+
+### Precision Darkroom & WASM Codec Telemetry
+Real-time `AVIF`, `WebP`, `MozJPEG`, and `PNG` encoding inside a dedicated Web Worker, complete with a live **Split / Loupe** optical comparator and byte-exact savings metrics:
+
+<p align="center">
+  <a href="https://ccut.app/en?tool=image-optimizer">
+    <img src="docs/screenshots/02-image-optimizer-darkroom.webp" alt="ClearCut WASM Image Optimizer Darkroom" width="100%" />
+  </a>
+</p>
+
+### Specialized Local Workspaces (`0 B Uploaded`)
+Every tool features a dedicated studio layout tailored to its optical or developer workflow:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ccut.app/en?tool=exif-stripper">
+        <img src="docs/screenshots/04-exif-forensic-studio.webp" alt="EXIF Metadata Forensic Studio" width="100%" />
+      </a>
+      <p align="center">
+        <strong>EXIF Forensic Sanitizer</strong><br />
+        <sub>Inspect hidden GPS, lens &amp; serial tags, verify clean pixel re-encoding, and export a JSON audit report.</sub>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ccut.app/en?tool=aspect-ratio-fitter">
+        <img src="docs/screenshots/05-aspect-ratio-fitter.webp" alt="Aspect Ratio & 3D Canvas Fitter" width="100%" />
+      </a>
+      <p align="center">
+        <strong>Aspect Ratio &amp; 3D Canvas Fitter</strong><br />
+        <sub>Adapt photos to <code>1:1</code>, <code>4:5</code>, <code>9:16</code> &amp; <code>16:9</code> without cropping using Smart Blur, Mesh backdrops, and 3D tilt.</sub>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ccut.app/en?tool=gradient-extractor">
+        <img src="docs/screenshots/06-gradient-code-studio.webp" alt="CSS Gradient & Chroma Extractor" width="100%" />
+      </a>
+      <p align="center">
+        <strong>CSS Gradient &amp; Chroma Studio</strong><br />
+        <sub>Sample live pixels, synthesize Organic Mesh gradients, check WCAG contrast, and export CSS / Tailwind v4 tokens.</sub>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ccut.app/en?tool=favicon-generator">
+        <img src="docs/screenshots/07-favicon-pwa-bundler.webp" alt="Favicon & PWA Asset Generator" width="100%" />
+      </a>
+      <p align="center">
+        <strong>Favicon &amp; PWA Asset Bundler</strong><br />
+        <sub>Preview icons across light/dark browser tabs, Google SERP, iOS &amp; Android, and export a 12-file <code>.zip</code> bundle.</sub>
+      </p>
+    </td>
+  </tr>
+</table>
+
+### Prompt Studio — Opt-In Multimodal AI Workspace (`BYOK`)
+For heavy generative workflows, **Prompt Studio** provides real-time batch streaming (`2–8×`), AI video & audio synthesis, an `AES-256-GCM` encrypted local API Key Vault, unified session media management, and optional Google Drive sync:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ccut.app/en?tool=ai-image-streamer">
+        <img src="docs/screenshots/03-prompt-studio-workspace.webp" alt="Prompt Studio Batch Image Streaming Bench" width="100%" />
+      </a>
+      <p align="center">
+        <strong>Real-Time Batch Streaming Bench</strong><br />
+        <sub>Multi-provider model selector (Gemini, OpenAI, Flux, Grok, Seedream), style references, and 4K batch controls.</sub>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ccut.app/en?tool=ai-image-streamer">
+        <img src="docs/screenshots/03b-prompt-studio-library.webp" alt="Prompt Studio Unified Session Library" width="100%" />
+      </a>
+      <p align="center">
+        <strong>Unified Session Media Library</strong><br />
+        <sub>Inspect, filter, batch-resize, export as <code>.zip</code>, or persist generated assets directly to Google Drive.</sub>
+      </p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📱 Mobile & PWA Experience
+
+ClearCut Studio is built responsive-first and ships as an installable **Progressive Web App (PWA)** powered by `@serwist/next` — bringing local WebAssembly codecs, touch-enabled optical loupes, and drawer navigation to iOS and Android devices with zero horizontal overflow.
+
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <img src="docs/screenshots/mobile-01-hero.webp" alt="Mobile Landing & Touch Optical Loupe" width="100%" />
+      <p align="center">
+        <strong>Touch Optical Bench</strong><br />
+        <sub>Interactive alpha loupe &amp; instant clipboard/camera upload</sub>
+      </p>
+    </td>
+    <td width="25%" valign="top">
+      <img src="docs/screenshots/mobile-02-drawer.webp" alt="Mobile Studio Tool Drawer" width="100%" />
+      <p align="center">
+        <strong>Unified Tool Drawer</strong><br />
+        <sub>One-tap switching across all 7 active tools &amp; Studio Lab</sub>
+      </p>
+    </td>
+    <td width="25%" valign="top">
+      <img src="docs/screenshots/mobile-03-exif.webp" alt="Mobile EXIF Privacy Sanitizer" width="100%" />
+      <p align="center">
+        <strong>On-the-Go EXIF Stripper</strong><br />
+        <sub>Strip GPS location from camera roll photos before sharing</sub>
+      </p>
+    </td>
+    <td width="25%" valign="top">
+      <img src="docs/screenshots/mobile-04-prompt-studio.webp" alt="Mobile Prompt Studio" width="100%" />
+      <p align="center">
+        <strong>Mobile Prompt Studio</strong><br />
+        <sub>Stream multimodal batches &amp; sync to Drive from any phone</sub>
+      </p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🧰 Available Tools
+
+<p align="center">
+  <img src="docs/screenshots/08-studio-workbench-catalog.webp" alt="ClearCut Studio Workbench Catalog" width="100%" />
+</p>
 
 ClearCut Studio currently ships **7 production-ready tools**, accessible in both **English (`/en`)** and **Spanish (`/es`)**:
 
@@ -79,31 +221,31 @@ Isolate complex subjects, hair strands, portraits, and e-commerce products in se
 ### 2. WASM Image Optimizer & Converter (`?tool=image-optimizer`)
 Compress heavy raster images by up to **90%** without perceptible quality loss, or transcode between modern web formats.
 - **Engine:** Native C/C++/Rust encoders compiled to WebAssembly via `@jsquash` (`libavif`, `libwebp`, and `MozJPEG`).
-- **Visual Calibration:** Real-time interactive Before/After split-screen slider, quality presets, and exact byte-level savings telemetry.
+- **Visual Calibration:** Real-time interactive Before/After split-screen slider, `1×`/`2×`/`4×` zoom loupe, quality presets, and exact byte-level savings telemetry.
 
 ### 3. EXIF Metadata Stripper (`?tool=exif-stripper`)
 Inspect and sanitize hidden tracking metadata embedded inside your photos before publishing them online.
 - **Engine:** `exifr` inspection paired with pure pixel re-encoding via the `Canvas 2D` API.
-- **What It Removes:** GPS latitude/longitude coordinates, camera serial numbers, lens models, software tags, and capture timestamps.
+- **What It Removes:** GPS latitude/longitude coordinates, camera serial numbers, lens models, software tags, and capture timestamps — with optional filename anonymization and JSON forensic audit export.
 
 ### 4. Aspect Ratio & Canvas Fitter (`?tool=aspect-ratio-fitter`)
-Adapt any image to social media or video dimensions (`1:1`, `4:5`, `9:16`, `16:9`) without cropping out parts of your original composition.
-- **Engine:** Client-side `Canvas 2D` compositor.
-- **Backdrops:** Smart Gaussian blur fill derived from your image, custom solid colors, or transparent padding with granular scale controls.
+Adapt any image to social media or video dimensions (`1:1`, `4:5`, `9:16`, `16:9`, or custom free ratio) without cropping out parts of your original composition.
+- **Engine:** Client-side `Canvas 2D` & 3D perspective compositor.
+- **Backdrops & Frames:** Smart Gaussian blur fill, 4-stop linear/radial/conic/mesh gradients, solid colors, Swiss editorial frames, or transparent PNG padding.
 
 ### 5. CSS Gradient & Palette Extractor (`?tool=gradient-extractor`)
-Extract dominant color palettes from any photograph, illustration, or UI screenshot and turn them into production-ready CSS.
-- **Engine:** Client-side RGB pixel quantization (`colorthief`).
-- **Developer Output:** One-click copy for individual `HEX` and `RGB` swatches, plus customizable linear and radial CSS gradient declarations.
+Extract dominant color palettes from any photograph, illustration, or UI screenshot and turn them into production-ready code.
+- **Engine:** Client-side RGB pixel quantization (`colorthief`) + live canvas pixel eyedropper.
+- **Developer Output:** WCAG contrast ratios, UI Card surface preview, one-click `HEX`/`RGB`/`HSL` swatches, and CSS / Tailwind v4 / SVG gradient exports.
 
 ### 6. Favicon & PWA Asset Generator (`?tool=favicon-generator`)
 Generate every icon asset modern web applications require from a single master image.
 - **Engine:** Local Canvas resizer + `JSZip` bundler.
-- **Live Previews & Bundle:** Preview icons across light/dark browser tabs, Google Search results, iOS Home Screen, and Android launchers. Exports a ready-to-drop `.zip` containing `favicon.ico`, `16×16` & `32×32` PNGs, Apple Touch icons, Android icons, `site.webmanifest`, and HTML `<head>` markup.
+- **Live Previews & Bundle:** Preview icons across light/dark browser tabs, Google Search results, iOS Home Screen, and Android adaptive masks. Exports a ready-to-drop `.zip` containing `favicon.ico`, `16×16` & `32×32` PNGs, Apple Touch icons, Android icons, `site.webmanifest`, and HTML `<head>` markup.
 
 ### 7. Prompt Studio — Multimodal AI Workspace (`?tool=ai-image-streamer`)
 A high-throughput creative studio for generating batches of AI images, video, and audio using a **Bring Your Own Key (BYOK)** architecture.
-- **Capabilities:** Stream batches of 2–8× images simultaneously, generate AI video and audio across top providers (Google Gemini, OpenAI, xAI Grok, Flux, Fal.ai, and more), resize/edit results, download batch `.zip` archives, or sync directly to **Google Drive**.
+- **Capabilities:** Stream batches of 2–8× images simultaneously, generate AI video and audio across top providers (Google Gemini, OpenAI, xAI Grok, Black Forest Labs FLUX, ByteDance Seedream, Fal.ai, and more), protect credentials inside a client-side `AES-256-GCM` encrypted Vault, batch-resize/edit assets, download `.zip` archives, or sync directly to **Google Drive**.
 
 > [!WARNING]
 > **Cloud Exception (`Prompt Studio` Only):** Generative multimodal models exceed local browser hardware limits. Unlike the 6 local tools above, **Prompt Studio** connects to external AI providers using **your own API keys (BYOK)** and optional Google Drive OAuth. No cloud transmission ever happens outside this opt-in workspace, and ClearCut charges zero markup on your API usage.
@@ -139,10 +281,10 @@ flowchart LR
 
 ### Key Architectural Pillars
 
-1. **Zero-Server Pixel Pipeline:** Files dropped into local tools are read directly into browser memory (`Blob` / `ArrayBuffer`). No ` multipart/form-data ` image uploads hit a backend storage bucket.
+1. **Zero-Server Pixel Pipeline:** Files dropped into local tools are read directly into browser memory (`Blob` / `ArrayBuffer`). No `multipart/form-data` image uploads hit a backend storage bucket.
 2. **Cross-Origin Isolation (`COOP` + `COEP`):** `next.config.mjs` enforces `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`, unlocking `SharedArrayBuffer` and multi-threaded WebAssembly execution.
 3. **Dedicated Web Workers:** CPU-intensive neural inference and `AVIF`/`WebP`/`MozJPEG` encoding run off the main thread (`public/workers/encoder.js` & ONNX workers), keeping sliders and canvas interactions responsive.
-4. **Progressive Web App (PWA) & Offline Support:** Powered by `@serwist/next`, static app shells and cached assets work seamlessly offline (with a dedicated `/~offline` fallback).
+4. **Progressive Web App (PWA) & Offline Support:** Powered by `@serwist/next`, static app shells and cached assets work seamlessly offline (with a dedicated `/offline` fallback).
 5. **Automatic Internationalization (i18n):** Edge/request negotiation (`proxy.ts`) detects `Accept-Language` headers and `NEXT_LOCALE` cookies to serve `/en` or `/es` without external i18n bloat.
 
 > [!NOTE]
@@ -151,6 +293,12 @@ flowchart LR
 ---
 
 ## 🔒 Privacy & Network Matrix
+
+<p align="center">
+  <a href="https://ccut.app/en/privacy">
+    <img src="docs/screenshots/09-verifiable-privacy-sandbox.webp" alt="ClearCut Verifiable Privacy Sandbox Architecture" width="100%" />
+  </a>
+</p>
 
 Every tool's runtime behavior is transparent and verifiable directly from your browser's **DevTools → Network** tab:
 
@@ -162,7 +310,7 @@ Every tool's runtime behavior is transparent and verifiable directly from your b
 | **Aspect Ratio Fitter** | Local (`Canvas 2D`) | `0 bytes` sent | No |
 | **CSS Gradient Extractor** | Local (`Canvas` Pixel Buffer) | `0 bytes` sent | No |
 | **Favicon & PWA Generator** | Local (`Canvas` + `JSZip`) | `0 bytes` sent | No |
-| **Prompt Studio (Multimodal AI)** | Cloud BYOK (Your own API keys) | Direct to chosen AI provider / Google Drive | Optional OAuth |
+| **Prompt Studio (Multimodal AI)** | Cloud BYOK (`AES-256-GCM` Local Vault) | Direct to chosen AI provider / Google Drive | Optional OAuth |
 
 ---
 
@@ -214,7 +362,7 @@ Every tool's runtime behavior is transparent and verifiable directly from your b
    Open [http://localhost:3000](http://localhost:3000) in your browser. You will be automatically routed to `/en` or `/es` based on your browser locale.
 
 > [!TIP]
-> You can deep-link directly into any studio workspace using query parameters — for example: `http://localhost:3000/en?tool=background-remover` or `http://localhost:3000/en?tool=image-optimizer`.
+> You can deep-link directly into any studio workspace using query parameters — for example: `https://ccut.app/en?tool=background-remover` or `http://localhost:3000/en?tool=image-optimizer`.
 
 ---
 
@@ -257,22 +405,24 @@ clearcut-studio/
 │   │   ├── privacy/            # Verifiable per-tool privacy specification
 │   │   └── terms/              # Terms of use
 │   ├── api/                    # Opt-in Prompt Studio AI & Google Drive OAuth routes
-│   └── ~offline/               # Offline PWA fallback route
+│   └── offline/                # Offline PWA fallback route
 ├── components/
-│   ├── ai-streamer/            # Prompt Studio (BYOK multimodal workspace)
-│   ├── aspect-ratio-fitter/    # Aspect Ratio & Canvas Fitter workspace
+│   ├── ai-streamer/            # Prompt Studio (BYOK multimodal workspace & AES-256 Vault)
+│   ├── aspect-ratio-fitter/    # Aspect Ratio & 3D Canvas Fitter workspace
 │   ├── background-remover/     # ONNX AI Background Remover + brush editor
 │   ├── batch-watermarker/      # Studio Lab: Bulk watermarking module
-│   ├── exif-stripper/          # EXIF metadata inspector & cleaner
+│   ├── exif-stripper/          # EXIF metadata forensic inspector & cleaner
 │   ├── favicon-generator/      # Favicon & PWA bundle generator
 │   ├── gradient-extractor/     # Dominant palette & CSS gradient generator
 │   ├── image-optimizer/        # WASM AVIF/WebP/MozJPEG optimizer workspace
-│   ├── landing/                # Marketing sections, navigation & privacy visuals
+│   ├── landing/                # Marketing sections, Optical Bench & privacy visuals
 │   ├── mockup-generator/       # Studio Lab: Framed device mockup studio
 │   ├── studio/                 # Shared studio shell, dropzone & vector logos
 │   └── ui/                     # Accessible Radix UI + Tailwind primitives
 ├── dictionaries/               # English (en.json) & Spanish (es.json) translations
-├── lib/                        # Tool catalog, dictionary loader & core helpers
+├── docs/
+│   └── screenshots/            # High-DPI desktop & mobile documentation assets
+├── lib/                        # Tool catalog, AI Vault crypto & core helpers
 ├── public/
 │   ├── logos/                  # Official SVG light/dark brand assets
 │   ├── wasm/                   # Compiled libavif, libwebp & MozJPEG WASM binaries
@@ -305,12 +455,13 @@ ClearCut Studio continuously expands its suite of browser-native utilities. Upco
 
 ## 🤝 Community, Governance & Security
 
-We welcome bug reports, UX improvements, performance optimizations, and new client-side tool proposals! Please review our project governance documents before participating:
+We welcome bug reports, UX improvements, performance optimizations, and new client-side tool proposals! Join our community and review our governance documents before participating:
 
+- 💬 **[GitHub Discussions](https://github.com/fabianhermar/clearcut-studio/discussions):** Share workflows, propose new local WASM tools, or ask questions.
 - 📜 **[Contributing Guide (`CONTRIBUTING.md`)](./CONTRIBUTING.md):** Development workflow, architecture rules, i18n requirements, and PR checklist.
 - 🛡️ **[Security Policy & Advisories (`SECURITY.md`)](./SECURITY.md):** Supported versions, security headers, and how to privately report vulnerabilities.
 - 🤝 **[Code of Conduct (`CODE_OF_CONDUCT.md`)](./CODE_OF_CONDUCT.md):** Standards for maintaining a respectful, inclusive community.
-- 🐛 **[Issue Tracker](https://github.com/fabianhermar/clearcut-studio/issues):** Report bugs or propose new local-first image tools.
+- 🐛 **[Issue Tracker](https://github.com/fabianhermar/clearcut-studio/issues):** Report reproducible bugs or track enhancements.
 
 ---
 
@@ -332,4 +483,4 @@ ClearCut Studio is free to use, ad-free, and built without paywalls or watermark
 - **Permitted:** Personal projects, academic & educational use, public research, charitable/nonprofit organizations, and learning or contributing to the repository.
 - **Restricted:** Commercial use, commercial redistribution, or offering ClearCut Studio as a paid/monetized commercial service requires a separate commercial agreement from the copyright holder.
 
-Copyright &copy; [Fabian Herrera](https://fabianh.me) ([studio.fabianh.me](https://studio.fabianh.me)). See [LICENSE.md](./LICENSE.md) for the full legal text and required notices.
+Copyright &copy; [Fabian Herrera](https://fabianh.me) ([ccut.app](https://ccut.app)). See [LICENSE.md](./LICENSE.md) for the full legal text and required notices.
