@@ -1,12 +1,8 @@
+import * as Sentry from "@sentry/nextjs";
 import { NextRequest, NextResponse } from "next/server";
+import { GOOGLE_OAUTH_SCOPES } from "@/lib/ai-studio/google-drive";
 
 export const runtime = "nodejs";
-
-const GOOGLE_OAUTH_SCOPES = [
-  "https://www.googleapis.com/auth/drive.file",
-  "https://www.googleapis.com/auth/userinfo.profile",
-  "https://www.googleapis.com/auth/userinfo.email",
-].join(" ");
 
 export async function GET(req: NextRequest) {
   const clientId = (
@@ -19,6 +15,10 @@ export async function GET(req: NextRequest) {
   const state = (req.nextUrl.searchParams.get("state") || "").trim();
 
   if (!clientId) {
+    Sentry.logger.warn("Google Drive OAuth aborted: client ID not configured", {
+      cloud_provider: "google_drive",
+      locale: lang,
+    });
     return NextResponse.redirect(
       new URL(`/${lang}?tool=ai-image-streamer&drive_error=not_configured`, req.nextUrl.origin)
     );
@@ -37,6 +37,12 @@ export async function GET(req: NextRequest) {
   if (state) {
     params.set("state", state);
   }
+
+  Sentry.logger.info("Google Drive OAuth flow started", {
+    cloud_provider: "google_drive",
+    locale: lang,
+    has_state: Boolean(state),
+  });
 
   return NextResponse.redirect(
     `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`

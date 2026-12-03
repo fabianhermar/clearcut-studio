@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/nextjs";
 import { NextRequest } from "next/server";
 import { generateSingleImage } from "@/lib/ai-studio/server-providers";
 import type { AiProviderId, AspectRatioPreset, ResolutionTier } from "@/lib/ai-studio/types";
@@ -57,16 +58,20 @@ export async function POST(req: NextRequest) {
         }
       };
 
+      const batchStartedAt = Date.now();
       sendEvent("batch_start", {
         count,
         provider: body.provider,
         model: body.model,
-        startedAt: Date.now(),
+        startedAt: batchStartedAt,
       });
 
       // Concurrency cap of 4 so batches of 6 or 8 stream rapidly without hitting instant burst rate limits
       const concurrency = Math.min(4, count);
       let nextSlot = 0;
+      let succeededCount = 0;
+      let failedCount = 0;
+      let totalBytes = 0;
 
       const runWorker = async () => {
         while (nextSlot < count) {
@@ -94,6 +99,8 @@ export async function POST(req: NextRequest) {
             });
 
             if (req.signal.aborted) break;
+            succeededCount += 1;
+            totalBytes += result.sizeBytes || 0;
             sendEvent("item", {
               slotIndex,
               dataUrl: result.dataUrl,
@@ -105,6 +112,7 @@ export async function POST(req: NextRequest) {
             });
           } catch (err) {
             if (req.signal.aborted) break;
+            failedCount += 1;
             sendEvent("slot_error", {
               slotIndex,
               error: err instanceof Error ? err.message : "Image generation failed",
@@ -115,6 +123,31 @@ export async function POST(req: NextRequest) {
       };
 
       await Promise.all(Array.from({ length: concurrency }, () => runWorker()));
+
+      const batchAttrs = {
+        media_type: "image",
+        ai_provider: body.provider,
+        ai_model: body.customModel || body.model,
+        aspect_ratio: aspectRatio,
+        resolution,
+        requested_count: count,
+        succeeded_count: succeededCount,
+        failed_count: failedCount,
+        total_bytes: totalBytes,
+        has_reference_images: Boolean(body.referenceImages?.length),
+        duration_ms: Date.now() - batchStartedAt,
+      };
+
+      if (req.signal.aborted) {
+        Sentry.logger.warn("AI image batch aborted", batchAttrs);
+      } else if (failedCount > 0 && succeededCount === 0) {
+        Sentry.logger.error("AI image batch failed", batchAttrs);
+      } else if (failedCount > 0) {
+        Sentry.logger.warn("AI image batch completed with partial failures", batchAttrs);
+      } else {
+        Sentry.logger.info("AI image batch completed", batchAttrs);
+      }
+
       sendEvent("done", { completedAt: Date.now() });
       try {
         controller.close();

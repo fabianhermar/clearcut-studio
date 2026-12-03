@@ -34,6 +34,7 @@ import {
   STYLE_PRESETS,
 } from "@/lib/ai-studio/providers";
 import { blobToDataUrl, downloadSingleAsset } from "@/lib/ai-studio/export-utils";
+import { streamAiImageBatch } from "@/lib/ai-studio/client-stream";
 import { ModelSelector } from "./model-selector";
 import type {
   ApiKeyVault,
@@ -160,83 +161,61 @@ export function CreateImagePanel({
 
     try {
       const entry = vault[selectedModel.provider];
-      const res = await fetch("/api/ai/stream", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": entry.apiKey.trim(),
+      await streamAiImageBatch(
+        {
+          apiKey: entry.apiKey.trim(),
+          body: {
+            provider: selectedModel.provider,
+            model: selectedModel.id,
+            prompt: composedPrompt,
+            negativePrompt: negativePrompt.trim() || undefined,
+            aspectRatio,
+            resolution,
+            count: 1,
+            seed: seedInput.trim() ? Number(seedInput) + slotIndex : undefined,
+            referenceImages: referenceImages.length > 0 ? referenceImages : undefined,
+            customBaseUrl: entry.baseUrl,
+            customModel: entry.customModel,
+          },
         },
-        body: JSON.stringify({
-          provider: selectedModel.provider,
-          model: selectedModel.id,
-          prompt: composedPrompt,
-          negativePrompt: negativePrompt.trim() || undefined,
-          aspectRatio,
-          resolution,
-          count: 1,
-          seed: seedInput.trim() ? Number(seedInput) + slotIndex : undefined,
-          referenceImages: referenceImages.length > 0 ? referenceImages : undefined,
-          customBaseUrl: entry.baseUrl,
-          customModel: entry.customModel,
-        }),
-      });
-      if (!res.ok || !res.body) {
-        const errBody = await res.json().catch(() => ({ error: res.statusText }));
-        throw new Error(errBody.error || `HTTP ${res.status}`);
-      }
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const frames = buffer.split("\n\n");
-        buffer = frames.pop() || "";
-        for (const frame of frames) {
-          let eventName = "";
-          let dataRaw = "";
-          for (const line of frame.split("\n")) {
-            if (line.startsWith("event:")) eventName = line.slice(6).trim();
-            if (line.startsWith("data:")) dataRaw += line.slice(5).trim();
-          }
-          if (!dataRaw) continue;
-          const payload = JSON.parse(dataRaw);
-          if (eventName === "item") {
-            const retriedAsset: GeneratedAsset = {
-              id: `retry-${Date.now()}-slot-${slotIndex}`,
-              kind: "image",
-              name: `clearcut-${selectedModel.provider}-${slotIndex + 1}`,
-              dataUrl: payload.dataUrl,
-              mimeType: payload.mimeType || "image/png",
-              prompt: prompt.trim(),
-              negativePrompt: negativePrompt.trim() || undefined,
-              provider: selectedModel.provider,
-              model:
-                selectedModel.provider === "custom" && entry.customModel
-                  ? entry.customModel
-                  : selectedModel.id,
-              aspectRatio,
-              width: payload.width,
-              height: payload.height,
-              sizeBytes: payload.sizeBytes,
-              createdAt: Date.now(),
-              slotIndex,
-              latencyMs: payload.latencyMs,
-            };
-            onAddAsset(retriedAsset);
-            setSlots((prev) =>
-              prev.map((s) =>
-                s.slotIndex === slotIndex
-                  ? { ...s, status: "done", asset: retriedAsset, finishedAt: Date.now() }
-                  : s
-              )
-            );
-          } else if (eventName === "slot_error") {
-            throw new Error(payload.error);
-          }
+        {
+          onEvent: (eventName, payload) => {
+            if (eventName === "item") {
+              const retriedAsset: GeneratedAsset = {
+                id: `retry-${Date.now()}-slot-${slotIndex}`,
+                kind: "image",
+                name: `clearcut-${selectedModel.provider}-${slotIndex + 1}`,
+                dataUrl: String(payload.dataUrl),
+                mimeType: String(payload.mimeType || "image/png"),
+                prompt: prompt.trim(),
+                negativePrompt: negativePrompt.trim() || undefined,
+                provider: selectedModel.provider,
+                model:
+                  selectedModel.provider === "custom" && entry.customModel
+                    ? entry.customModel
+                    : selectedModel.id,
+                aspectRatio,
+                width: payload.width as number | undefined,
+                height: payload.height as number | undefined,
+                sizeBytes: payload.sizeBytes as number | undefined,
+                createdAt: Date.now(),
+                slotIndex,
+                latencyMs: payload.latencyMs as number | undefined,
+              };
+              onAddAsset(retriedAsset);
+              setSlots((prev) =>
+                prev.map((s) =>
+                  s.slotIndex === slotIndex
+                    ? { ...s, status: "done", asset: retriedAsset, finishedAt: Date.now() }
+                    : s
+                )
+              );
+            } else if (eventName === "slot_error") {
+              throw new Error(String(payload.error || "Slot retry failed"));
+            }
+          },
         }
-      }
+      );
     } catch (err) {
       setSlots((prev) =>
         prev.map((s) =>
@@ -288,117 +267,84 @@ export function CreateImagePanel({
 
     try {
       const entry = vault[selectedModel.provider];
-      const res = await fetch("/api/ai/stream", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": entry.apiKey.trim(),
+      await streamAiImageBatch(
+        {
+          apiKey: entry.apiKey.trim(),
+          signal: controller.signal,
+          body: {
+            provider: selectedModel.provider,
+            model: selectedModel.id,
+            prompt: composedPrompt,
+            negativePrompt: negativePrompt.trim() || undefined,
+            aspectRatio,
+            resolution,
+            count: batchCount,
+            seed: seedInput.trim() ? Number(seedInput) : undefined,
+            referenceImages: referenceImages.length > 0 ? referenceImages : undefined,
+            customBaseUrl: entry.baseUrl,
+            customModel: entry.customModel,
+          },
         },
-        body: JSON.stringify({
-          provider: selectedModel.provider,
-          model: selectedModel.id,
-          prompt: composedPrompt,
-          negativePrompt: negativePrompt.trim() || undefined,
-          aspectRatio,
-          resolution,
-          count: batchCount,
-          seed: seedInput.trim() ? Number(seedInput) : undefined,
-          referenceImages: referenceImages.length > 0 ? referenceImages : undefined,
-          customBaseUrl: entry.baseUrl,
-          customModel: entry.customModel,
-        }),
-        signal: controller.signal,
-      });
+        {
+          onEvent: (eventName, payload) => {
+            const targetSlot = payload.slotIndex as number;
+            if (eventName === "slot_start") {
+              setSlots((prev) =>
+                prev.map((s) =>
+                  s.slotIndex === targetSlot
+                    ? { ...s, status: "streaming", startedAt: payload.startedAt as number }
+                    : s
+                )
+              );
+            } else if (eventName === "item") {
+              const createdAsset: GeneratedAsset = {
+                id: `${batchId}-slot-${targetSlot}`,
+                kind: "image",
+                name: `clearcut-${selectedModel.provider}-${targetSlot + 1}`,
+                dataUrl: String(payload.dataUrl),
+                mimeType: String(payload.mimeType || "image/png"),
+                prompt: prompt.trim(),
+                negativePrompt: negativePrompt.trim() || undefined,
+                provider: selectedModel.provider,
+                model:
+                  selectedModel.provider === "custom" && entry.customModel
+                    ? entry.customModel
+                    : selectedModel.id,
+                aspectRatio,
+                width: payload.width as number | undefined,
+                height: payload.height as number | undefined,
+                sizeBytes: payload.sizeBytes as number | undefined,
+                createdAt: Date.now(),
+                batchId,
+                slotIndex: targetSlot,
+                latencyMs: payload.latencyMs as number | undefined,
+              };
 
-      if (!res.ok || !res.body) {
-        const errBody = await res.json().catch(() => ({ error: res.statusText }));
-        throw new Error(errBody.error || `HTTP ${res.status}`);
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-
-        const frames = buffer.split("\n\n");
-        buffer = frames.pop() || "";
-
-        for (const frame of frames) {
-          const lines = frame.split("\n");
-          let eventName = "message";
-          let dataRaw = "";
-          for (const line of lines) {
-            if (line.startsWith("event:")) eventName = line.slice(6).trim();
-            if (line.startsWith("data:")) dataRaw += line.slice(5).trim();
-          }
-          if (!dataRaw) continue;
-          const payload = JSON.parse(dataRaw);
-
-          if (eventName === "slot_start") {
-            setSlots((prev) =>
-              prev.map((s) =>
-                s.slotIndex === payload.slotIndex
-                  ? { ...s, status: "streaming", startedAt: payload.startedAt }
-                  : s
-              )
-            );
-          } else if (eventName === "item") {
-            const createdAsset: GeneratedAsset = {
-              id: `${batchId}-slot-${payload.slotIndex}`,
-              kind: "image",
-              name: `clearcut-${selectedModel.provider}-${payload.slotIndex + 1}`,
-              dataUrl: payload.dataUrl,
-              mimeType: payload.mimeType || "image/png",
-              prompt: prompt.trim(),
-              negativePrompt: negativePrompt.trim() || undefined,
-              provider: selectedModel.provider,
-              model:
-                selectedModel.provider === "custom" && entry.customModel
-                  ? entry.customModel
-                  : selectedModel.id,
-              aspectRatio,
-              width: payload.width,
-              height: payload.height,
-              sizeBytes: payload.sizeBytes,
-              createdAt: Date.now(),
-              batchId,
-              slotIndex: payload.slotIndex,
-              latencyMs: payload.latencyMs,
-            };
-
-            onAddAsset(createdAsset);
-            setSlots((prev) =>
-              prev.map((s) =>
-                s.slotIndex === payload.slotIndex
-                  ? {
-                      ...s,
-                      status: "done",
-                      asset: createdAsset,
-                      finishedAt: Date.now(),
-                    }
-                  : s
-              )
-            );
-          } else if (eventName === "slot_error") {
-            setSlots((prev) =>
-              prev.map((s) =>
-                s.slotIndex === payload.slotIndex
-                  ? {
-                      ...s,
-                      status: "error",
-                      error: payload.error,
-                      finishedAt: Date.now(),
-                    }
-                  : s
-              )
-            );
-          }
+              onAddAsset(createdAsset);
+              setSlots((prev) =>
+                prev.map((s) =>
+                  s.slotIndex === targetSlot
+                    ? { ...s, status: "done", asset: createdAsset, finishedAt: Date.now() }
+                    : s
+                )
+              );
+            } else if (eventName === "slot_error") {
+              setSlots((prev) =>
+                prev.map((s) =>
+                  s.slotIndex === targetSlot
+                    ? {
+                        ...s,
+                        status: "error",
+                        error: String(payload.error || "Slot error"),
+                        finishedAt: Date.now(),
+                      }
+                    : s
+                )
+              );
+            }
+          },
         }
-      }
+      );
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
         setStreamError(err instanceof Error ? err.message : "Streaming error");

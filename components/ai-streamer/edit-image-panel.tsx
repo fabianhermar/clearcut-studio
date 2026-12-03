@@ -27,6 +27,7 @@ import {
   downloadSingleAsset,
 } from "@/lib/ai-studio/export-utils";
 import { getEditCapableModels, hasProviderKey } from "@/lib/ai-studio/providers";
+import { streamAiImageBatch } from "@/lib/ai-studio/client-stream";
 import { ModelSelector } from "./model-selector";
 import type {
   ApiKeyVault,
@@ -185,78 +186,52 @@ export function EditImagePanel({
         maskDataUrl = maskCanvasRef.current.toDataURL("image/png");
       }
 
-      const res = await fetch("/api/ai/stream", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": entry.apiKey.trim(),
+      await streamAiImageBatch(
+        {
+          apiKey: entry.apiKey.trim(),
+          body: {
+            provider: model.provider,
+            model: model.id,
+            prompt: aiPrompt.trim(),
+            aspectRatio: "1:1",
+            resolution: "1K",
+            count: 1,
+            referenceImages: [activeAsset.dataUrl],
+            maskImage: maskDataUrl,
+            customBaseUrl: entry.baseUrl,
+            customModel: entry.customModel,
+          },
         },
-        body: JSON.stringify({
-          provider: model.provider,
-          model: model.id,
-          prompt: aiPrompt.trim(),
-          aspectRatio: "1:1",
-          resolution: "1K",
-          count: 1,
-          referenceImages: [activeAsset.dataUrl],
-          maskImage: maskDataUrl,
-          customBaseUrl: entry.baseUrl,
-          customModel: entry.customModel,
-        }),
-      });
-
-      if (!res.ok || !res.body) {
-        const err = await res.json().catch(() => ({ error: res.statusText }));
-        throw new Error(err.error || `HTTP ${res.status}`);
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const frames = buffer.split("\n\n");
-        buffer = frames.pop() || "";
-
-        for (const frame of frames) {
-          let eventName = "";
-          let dataRaw = "";
-          for (const line of frame.split("\n")) {
-            if (line.startsWith("event:")) eventName = line.slice(6).trim();
-            if (line.startsWith("data:")) dataRaw += line.slice(5).trim();
-          }
-          if (!dataRaw) continue;
-          const payload = JSON.parse(dataRaw);
-          if (eventName === "item") {
-            const edited: GeneratedAsset = {
-              id: `ai-edit-${Date.now()}`,
-              kind: "image",
-              name: `${activeAsset.name.replace(/\.[^.]+$/, "")}-ai-edit`,
-              dataUrl: payload.dataUrl,
-              mimeType: payload.mimeType || "image/png",
-              prompt: aiPrompt.trim(),
-              provider: model.provider,
-              model: model.id,
-              width: payload.width,
-              height: payload.height,
-              sizeBytes: payload.sizeBytes,
-              createdAt: Date.now(),
-            };
-            onAddAsset(edited);
-            setActiveAsset(edited);
-            clearMask();
-            setSavedFeedback(
-              isEn ? "AI edit applied and saved!" : "¡Edición IA aplicada y guardada!"
-            );
-            setTimeout(() => setSavedFeedback(null), 2600);
-          } else if (eventName === "slot_error") {
-            throw new Error(payload.error);
-          }
+        {
+          onEvent: (eventName, payload) => {
+            if (eventName === "item") {
+              const edited: GeneratedAsset = {
+                id: `ai-edit-${Date.now()}`,
+                kind: "image",
+                name: `${activeAsset.name.replace(/\.[^.]+$/, "")}-ai-edit`,
+                dataUrl: String(payload.dataUrl),
+                mimeType: String(payload.mimeType || "image/png"),
+                prompt: aiPrompt.trim(),
+                provider: model.provider,
+                model: model.id,
+                width: payload.width as number | undefined,
+                height: payload.height as number | undefined,
+                sizeBytes: payload.sizeBytes as number | undefined,
+                createdAt: Date.now(),
+              };
+              onAddAsset(edited);
+              setActiveAsset(edited);
+              clearMask();
+              setSavedFeedback(
+                isEn ? "AI edit applied and saved!" : "¡Edición IA aplicada y guardada!"
+              );
+              setTimeout(() => setSavedFeedback(null), 2600);
+            } else if (eventName === "slot_error") {
+              throw new Error(String(payload.error || "AI edit failed"));
+            }
+          },
         }
-      }
+      );
     } catch (err) {
       setAiError(err instanceof Error ? err.message : "AI image edit failed");
     } finally {

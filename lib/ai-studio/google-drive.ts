@@ -12,7 +12,7 @@ export const GOOGLE_DRIVE_OAUTH_STATE_KEY = "clearcut_gdrive_oauth_state_v1";
 export const GOOGLE_DRIVE_RETURN_LANG_KEY = "clearcut_gdrive_return_lang_v1";
 export const GOOGLE_DRIVE_FOLDER_NAME = "ClearCut AI Studio";
 
-const GOOGLE_OAUTH_SCOPES = [
+export const GOOGLE_OAUTH_SCOPES = [
   "https://www.googleapis.com/auth/drive.file",
   "https://www.googleapis.com/auth/userinfo.profile",
   "https://www.googleapis.com/auth/userinfo.email",
