@@ -51,6 +51,7 @@
     "@radix-ui/react-toggle": "1.2.1",
     "@radix-ui/react-toggle-group": "1.2.1",
     "@radix-ui/react-tooltip": "1.4.1",
+    "@sentry/nextjs": "^11.22.0",
     "@serwist/next": "9.5.13",
     "@tailwindcss/typography": "0.5.20",
     "@types/colorthief": "2.6.1",

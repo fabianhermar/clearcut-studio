@@ -1,4 +1,5 @@
 import withSerwistInit from "@serwist/next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -59,4 +60,23 @@ const withSerwist = withSerwistInit({
   ],
 });
 
-export default withSerwist(nextConfig);
+export default withSentryConfig(withSerwist(nextConfig), {
+  org: "boxode",
+  project: "clearcut-studio",
+
+  // Only print logs for uploading source maps in CI
+  silent: !process.env.CI,
+
+  // Pass the auth token for source map uploads
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+
+  // Upload a larger set of source maps for prettier stack traces
+  widenClientFileUpload: true,
+
+  webpack: {
+    // Tree-shake Sentry debug logger statements to reduce bundle size
+    treeshake: {
+      removeDebugLogging: true,
+    },
+  },
+});

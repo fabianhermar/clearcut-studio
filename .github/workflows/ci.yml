@@ -72,6 +72,9 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Build production bundle
+        env:
+          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: pnpm build
 
       - name: Run Playwright E2E test suites
