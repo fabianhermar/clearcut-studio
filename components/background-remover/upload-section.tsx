@@ -1,7 +1,7 @@
 "use client";
 
-import { WorkspaceHeader } from "@/components/studio/workspace-header";
-import { StudioDropzone } from "@/components/studio/studio-dropzone";
+import { ToolUploadShell } from "@/components/studio/tool-upload-shell";
+import { resolveIsEnglish, t } from "@/lib/i18n";
 
 interface UploadSectionProps {
   onFileSelect: (file: File) => void;
@@ -20,57 +20,40 @@ export function UploadSection({
   lang = "es",
   errorMessage,
 }: UploadSectionProps) {
-  const isEn = lang === "en" || dict?.header?.features === "Features";
+  const isEn = resolveIsEnglish(lang, dict);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <WorkspaceHeader
-        slug="background-remover"
-        lang={lang}
-        onClose={onClose}
-        subtitle={
-          isEn
-            ? "Automatic subject segmentation & brush refinement"
-            : "Segmentación automática de sujetos y retoque con pincel"
-        }
-      />
-
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-10">
-        {errorMessage && (
-          <div
-            role="alert"
-            className="w-full max-w-2xl mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/25 text-destructive text-sm font-medium"
-          >
-            {errorMessage}
-          </div>
-        )}
-
-        <StudioDropzone
-          slug="background-remover"
-          lang={lang}
-          badgeText={isEn ? "In-Browser AI Engine" : "Motor IA en navegador"}
-          title={
-            isEn
-              ? "Remove image backgrounds with precision"
-              : "Elimina el fondo de tus imágenes con precisión"
-          }
-          description={
-            isEn
-              ? "Drop your image to isolate subjects automatically using our local ONNX/WebAssembly model, then refine edges with the recovery brush."
-              : "Sube tu imagen para aislar el sujeto automáticamente con nuestro modelo local ONNX/WebAssembly y retoca detalles con el pincel."
-          }
-          formats={["JPG", "PNG", "WebP", "AVIF"]}
-          maxSizeLabel={isEn ? "up to 25 MB" : "hasta 25 MB"}
-          privacyNote={
-            isEn
-              ? "First run caches the AI model (~40 MB) in your browser; your image never leaves your device."
-              : "La primera ejecución guarda el modelo IA (~40 MB) en caché local; tu imagen nunca sale de tu dispositivo."
-          }
-          onFileSelect={onFileSelect}
-          samples={["/demos/shoes.jpg", "/demos/coffee.jpg", "/demos/car.jpg", "/demos/cat.jpg"]}
-          onSampleSelect={onSampleSelect}
-        />
-      </main>
-    </div>
+    <ToolUploadShell
+      slug="background-remover"
+      lang={lang}
+      onClose={onClose}
+      errorMessage={errorMessage}
+      subtitle={t(
+        isEn,
+        "Segmentación automática de sujetos y retoque con pincel",
+        "Automatic subject segmentation & brush refinement"
+      )}
+      badgeText={t(isEn, "Motor IA en navegador", "In-Browser AI Engine")}
+      title={t(
+        isEn,
+        "Elimina el fondo de tus imágenes con precisión",
+        "Remove image backgrounds with precision"
+      )}
+      description={t(
+        isEn,
+        "Sube tu imagen para aislar el sujeto automáticamente con nuestro modelo local ONNX/WebAssembly y retoca detalles con el pincel.",
+        "Drop your image to isolate subjects automatically using our local ONNX/WebAssembly model, then refine edges with the recovery brush."
+      )}
+      formats={["JPG", "PNG", "WebP", "AVIF"]}
+      maxSizeLabel={t(isEn, "hasta 25 MB", "up to 25 MB")}
+      privacyNote={t(
+        isEn,
+        "La primera ejecución guarda el modelo IA (~40 MB) en caché local; tu imagen nunca sale de tu dispositivo.",
+        "First run caches the AI model (~40 MB) in your browser; your image never leaves your device."
+      )}
+      onFileSelect={onFileSelect}
+      samples={["/demos/shoes.jpg", "/demos/coffee.jpg", "/demos/car.jpg", "/demos/cat.jpg"]}
+      onSampleSelect={onSampleSelect}
+    />
   );
 }

@@ -31,6 +31,8 @@ export interface StudioDropzoneProps {
   onClose?: () => void;
   highlights?: { title: string; desc: string }[];
   customNotice?: string;
+  /** When true, renders inside a parent shell (no full-viewport min-height). */
+  embedded?: boolean;
 }
 
 export function StudioDropzone({
@@ -53,6 +55,7 @@ export function StudioDropzone({
   onClose,
   highlights,
   customNotice,
+  embedded = false,
 }: StudioDropzoneProps) {
   const isEs = lang === "es";
   const tool = getToolBySlug(slug);
@@ -105,17 +108,22 @@ export function StudioDropzone({
     }
   };
 
+  // Keep a ref to the latest dispatcher so the global paste listener binds only once
+  // (previously the effect had no dependency array and re-subscribed on every render).
+  const dispatchRef = useRef(validateAndDispatch);
+  dispatchRef.current = validateAndDispatch;
+
   // Support Ctrl+V image paste inside dropzone view
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const files = e.clipboardData?.files;
       if (files && files.length > 0) {
-        validateAndDispatch(files);
+        dispatchRef.current(files);
       }
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  });
+  }, []);
 
   const resolvedTitle = title || copy?.name || slug;
   const resolvedDesc = description || copy?.description || "";
@@ -160,7 +168,11 @@ export function StudioDropzone({
           ];
 
   return (
-    <div className="min-h-screen bg-background studio-grid px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col">
+    <div
+      className={`${
+        embedded ? "w-full" : "min-h-screen"
+      } bg-background studio-grid px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col`}
+    >
       <div className="max-w-5xl w-full mx-auto flex-1 flex flex-col justify-center">
         {/* Top instrument navigation bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
