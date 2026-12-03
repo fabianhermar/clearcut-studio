@@ -1364,7 +1364,7 @@ export function PrivacySandboxAnimation({
           ? "Animación interactiva de arquitectura local: tus archivos se procesan dentro del escudo WebAssembly en la memoria RAM de tu navegador mientras las conexiones a servidores en la nube como AWS, GCP y Azure permanecen bloqueadas con 0 bytes subidos."
           : "Interactive local-first architecture animation: your files are processed inside the browser WebAssembly sandbox shield in local RAM while connections to cloud servers such as AWS, GCP, and Azure remain blocked with 0 bytes uploaded.")
       }
-      className="relative w-full aspect-square min-h-[370px] sm:min-h-[450px] rounded-2xl overflow-hidden bg-[#080a0f] border border-white/10 select-none cursor-pointer group"
+      className="relative w-full max-w-full aspect-square min-h-[330px] sm:min-h-[450px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#080a0f] border border-white/10 select-none cursor-pointer group"
     >
       {/* Full-bleed HiDPI Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" aria-hidden="true" />
@@ -1388,9 +1388,9 @@ export function PrivacySandboxAnimation({
       />
 
       {/* Top HUD Bar */}
-      <div className="absolute top-3.5 inset-x-4 flex items-center justify-between gap-2 pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 font-mono text-[10px] text-slate-300 tracking-wider">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
+      <div className="absolute top-3 inset-x-3 sm:top-3.5 sm:inset-x-4 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pointer-events-none">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 font-mono text-[9px] sm:text-[10px] text-slate-300 tracking-wider">
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
           </span>
@@ -1403,7 +1403,7 @@ export function PrivacySandboxAnimation({
             e.stopPropagation();
             triggerBurst();
           }}
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 active:scale-95 text-slate-200 border border-white/15 font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer backdrop-blur-md"
+          className="pointer-events-auto inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 active:scale-95 text-slate-200 border border-white/15 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider transition-all cursor-pointer backdrop-blur-md shrink-0"
         >
           <Play className="w-2.5 h-2.5 text-emerald-400 fill-emerald-400" aria-hidden="true" />
           <span>{isEs ? "Probar flujo" : "Test flow"}</span>
@@ -1411,21 +1411,21 @@ export function PrivacySandboxAnimation({
       </div>
 
       {/* Bottom Live Telemetry Strip inside Canvas */}
-      <div className="pointer-events-none absolute bottom-3.5 inset-x-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tabular-nums">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-slate-300">
+      <div className="pointer-events-none absolute bottom-3 inset-x-3 sm:bottom-3.5 sm:inset-x-4 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 font-mono text-[9px] sm:text-[10px] tabular-nums">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-slate-300">
           <span className="text-emerald-400 font-semibold">
             {isEs ? "PROCESADOS" : "LOCAL OPS"}: {String(processedCount).padStart(2, "0")}
           </span>
           <span className="text-white/20">|</span>
           <span className="inline-flex items-center gap-1 text-red-300">
-            <ShieldAlert className="w-3 h-3 text-red-400" aria-hidden="true" />
+            <ShieldAlert className="w-3 h-3 text-red-400 shrink-0" aria-hidden="true" />
             <span>
               {isEs ? "BLOQUEADOS" : "BLOCKED"}: {String(blockedCount).padStart(2, "0")}
             </span>
           </span>
         </div>
 
-        <div className="px-2.5 py-1 rounded-md bg-emerald-950/75 backdrop-blur-md border border-emerald-400/30 text-emerald-300 font-semibold">
+        <div className="px-2 sm:px-2.5 py-1 rounded-md bg-emerald-950/75 backdrop-blur-md border border-emerald-400/30 text-emerald-300 font-semibold">
           NET OUT: 0 B
         </div>
       </div>

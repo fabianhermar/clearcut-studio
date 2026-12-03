@@ -9,7 +9,7 @@ function PrivacySandboxPlaceholder({ isEs }: { isEs: boolean }) {
   return (
     <div
       aria-hidden="true"
-      className="relative w-full aspect-square min-h-[370px] sm:min-h-[450px] rounded-2xl overflow-hidden bg-[#080a0f] border border-white/10 darkroom-grid flex flex-col items-center justify-center gap-3"
+      className="relative w-full aspect-square min-h-[330px] sm:min-h-[450px] rounded-2xl overflow-hidden bg-[#080a0f] border border-white/10 darkroom-grid flex flex-col items-center justify-center gap-3"
     >
       <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center">
         <Lock className="w-5 h-5 text-emerald-400/80" />
@@ -157,21 +157,26 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
   const t = dict?.about;
 
   return (
-    <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-card border-b border-border">
+    <section
+      id="about"
+      className="py-16 sm:py-28 px-4 sm:px-6 lg:px-8 bg-card border-b border-border overflow-x-clip"
+    >
       <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left: Privacy Manifesto & DevTools Trace */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-700 font-semibold flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>{t?.badge || (isEs ? "06 // PRIVACIDAD VERIFICABLE" : "06 // VERIFIABLE PRIVACY")}</span>
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 min-w-0">
+            <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-emerald-700 font-semibold flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">
+                {t?.badge || (isEs ? "06 // PRIVACIDAD VERIFICABLE" : "06 // VERIFIABLE PRIVACY")}
+              </span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-bold text-foreground font-heading tracking-tight leading-[1.06]">
+            <h2 className="text-[1.85rem] sm:text-5xl font-bold text-foreground font-heading tracking-tight leading-[1.08] break-words">
               {t?.title || (isEs ? "Tus archivos nunca salen de tu equipo" : "Your files never leave your device")}
             </h2>
 
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+            <p className="text-muted-foreground text-sm sm:text-lg leading-relaxed">
               {t?.p1 ||
                 (isEs
                   ? "A diferencia de los editores en la nube que suben tus fotografías originales a servidores de terceros, ClearCut Studio descarga los motores WebAssembly en tu caché local y ejecuta todo el procesamiento dentro de tu navegador."
@@ -179,25 +184,25 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
             </p>
 
             {/* DevTools Network Inspector Readout */}
-            <div className="rounded-2xl bg-darkroom text-darkroom-foreground border border-white/10 p-4 sm:p-5 font-mono text-xs space-y-2.5">
-              <div className="flex items-center justify-between pb-2.5 border-b border-white/10 text-[11px] text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                  <span>DevTools → Network Inspector</span>
+            <div className="rounded-2xl bg-darkroom text-darkroom-foreground border border-white/10 p-3.5 sm:p-5 font-mono text-[10px] sm:text-[11px] space-y-2.5 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-2.5 border-b border-white/10 text-slate-400">
+                <span className="inline-flex items-center gap-1.5 min-w-0">
+                  <Terminal className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <span className="truncate">DevTools → Network Inspector</span>
                 </span>
-                <span className="text-emerald-400 font-semibold">0 B UPLOADED</span>
+                <span className="text-emerald-400 font-semibold shrink-0">0 B UPLOADED</span>
               </div>
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-slate-300">POST /api/upload-image</span>
-                <span className="text-emerald-400">DISABLED // NONE</span>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <span className="text-slate-300 break-all sm:break-normal">POST /api/upload-image</span>
+                <span className="text-emerald-400 shrink-0">DISABLED // NONE</span>
               </div>
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-slate-300">WORKER onnx-wasm-thread</span>
-                <span className="text-slate-400">LOCAL MEMORY RAM</span>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <span className="text-slate-300 break-all sm:break-normal">WORKER onnx-wasm-thread</span>
+                <span className="text-slate-400 shrink-0">LOCAL MEMORY RAM</span>
               </div>
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-slate-300">CANVAS 2d-pixel-buffer</span>
-                <span className="text-slate-400">CLIENT SANDBOX</span>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <span className="text-slate-300 break-all sm:break-normal">CANVAS 2d-pixel-buffer</span>
+                <span className="text-slate-400 shrink-0">CLIENT SANDBOX</span>
               </div>
             </div>
 
@@ -206,7 +211,7 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
                 href={`/${lang}/privacy`}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors underline underline-offset-4"
               >
-                <Lock className="w-4 h-4 text-primary" aria-hidden="true" />
+                <Lock className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
                 <span>
                   {isEs ? "Leer arquitectura de privacidad y datos" : "Read privacy & data architecture"}
                 </span>
@@ -215,8 +220,8 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
           </div>
 
           {/* Right: Obsidian Framed Live Sandbox Plate */}
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl bg-darkroom p-3 sm:p-4 border border-border shadow-[0_28px_80px_-32px_rgba(12,14,18,0.45)]">
+          <div className="lg:col-span-6 min-w-0">
+            <div className="rounded-2xl sm:rounded-3xl bg-darkroom p-2.5 sm:p-4 border border-border shadow-[0_28px_80px_-32px_rgba(12,14,18,0.45)] overflow-hidden">
               <DeferredPrivacySandbox
                 lang={lang}
                 ariaLabel={
@@ -226,7 +231,7 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
                     : "Local browser-based secure processing architecture")
                 }
               />
-              <div className="flex items-center justify-between px-2 pt-3 font-mono text-[11px] text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1.5 sm:px-2 pt-3 font-mono text-[10px] sm:text-[11px] text-slate-400">
                 <span>LOCAL-FIRST // SANDBOXED RUNTIME</span>
                 <span className="text-emerald-400 font-semibold">VERIFIABLE ZERO-UPLOAD</span>
               </div>
