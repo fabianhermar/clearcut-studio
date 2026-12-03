@@ -1,7 +1,8 @@
 "use client";
 
-import { WorkspaceHeader } from "@/components/studio/workspace-header";
-import { StudioDropzone } from "@/components/studio/studio-dropzone";
+import { ToolUploadShell } from "@/components/studio/tool-upload-shell";
+import { readFileAsDataUrl } from "@/lib/download-utils";
+import { resolveIsEnglish, t } from "@/lib/i18n";
 
 interface UploadSectionProps {
   onUpload: (src: string) => void;
@@ -10,59 +11,35 @@ interface UploadSectionProps {
   lang?: string;
 }
 
-export function UploadSection({
-  onUpload,
-  onClose,
-  dict,
-  lang = "es",
-}: UploadSectionProps) {
-  const isEn = lang === "en" || dict?.header?.features === "Features";
-
-  const handleFileSelect = (file: File) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      if (e.target?.result) {
-        onUpload(e.target.result as string);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
+export function UploadSection({ onUpload, onClose, dict, lang = "es" }: UploadSectionProps) {
+  const isEn = resolveIsEnglish(lang, dict);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <WorkspaceHeader
-        slug="aspect-ratio-fitter"
-        lang={lang}
-        onClose={onClose}
-        subtitle={
-          isEn
-            ? "Fit images to 1:1, 4:5, 9:16, or 16:9 without cropping"
-            : "Adapta imágenes a proporciones 1:1, 4:5, 9:16 o 16:9 sin recortar"
-        }
-      />
-
-      <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <StudioDropzone
-          slug="aspect-ratio-fitter"
-          lang={lang}
-          badgeText={isEn ? "Non-Destructive Aspect Fitter" : "Ajuste de proporción sin recorte"}
-          title={
-            isEn
-              ? "Fit your image to any aspect ratio"
-              : "Adapta tus imágenes a cualquier formato y proporción"
-          }
-          description={
-            isEn
-              ? "Reframe photos for Instagram, Stories, Reels, YouTube, or e-commerce catalogs using ambient blur, solid color, or transparent backdrops."
-              : "Adapta fotografías para Instagram, Stories, Reels, YouTube o catálogos usando relleno desenfocado, color sólido o transparencia."
-          }
-          formats={["JPG", "PNG", "WebP", "AVIF"]}
-          maxSizeLabel={isEn ? "up to 25 MB" : "hasta 25 MB"}
-          onFileSelect={handleFileSelect}
-          samples={["/demos/shoes.jpg", "/demos/coffee.jpg", "/demos/car.jpg"]}
-          onSampleSelect={onUpload}
-        />
-      </main>
-    </div>
+    <ToolUploadShell
+      slug="aspect-ratio-fitter"
+      lang={lang}
+      onClose={onClose}
+      subtitle={t(
+        isEn,
+        "Adapta imágenes a proporciones 1:1, 4:5, 9:16 o 16:9 sin recortar",
+        "Fit images to 1:1, 4:5, 9:16, or 16:9 without cropping"
+      )}
+      badgeText={t(isEn, "Ajuste de proporción sin recorte", "Non-Destructive Aspect Fitter")}
+      title={t(
+        isEn,
+        "Adapta tus imágenes a cualquier formato y proporción",
+        "Fit your image to any aspect ratio"
+      )}
+      description={t(
+        isEn,
+        "Adapta fotografías para Instagram, Stories, Reels, YouTube o catálogos usando relleno desenfocado, color sólido o transparencia.",
+        "Reframe photos for Instagram, Stories, Reels, YouTube, or e-commerce catalogs using ambient blur, solid color, or transparent backdrops."
+      )}
+      formats={["JPG", "PNG", "WebP", "AVIF"]}
+      maxSizeLabel={t(isEn, "hasta 25 MB", "up to 25 MB")}
+      onFileSelect={(file) => readFileAsDataUrl(file).then(onUpload).catch(console.error)}
+      samples={["/demos/shoes.jpg", "/demos/coffee.jpg", "/demos/car.jpg"]}
+      onSampleSelect={onUpload}
+    />
   );
 }
