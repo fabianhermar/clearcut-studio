@@ -28,15 +28,17 @@ function Screen({ children, width, height, radius = 0 }: ScreenProps) {
   );
 }
 
-// ─── iPhone 15 Pro ────────────────────────────────────────────────────────────
+// ─── iPhone 15 Pro / iPhone 14 ───────────────────────────────────────────────
 export function IPhoneFrame({
   children,
   screenWidth = 260,
   color = "black",
+  variant = "dynamic-island",
 }: {
   children: React.ReactNode;
   screenWidth?: number;
   color?: "black" | "white";
+  variant?: "dynamic-island" | "notch";
 }) {
   const isBlack = color === "black";
   const screenHeight = Math.round(screenWidth * (19.5 / 9));
@@ -82,21 +84,57 @@ export function IPhoneFrame({
       >
         <div style={{ width: "100%", height: "100%", position: "relative" }}>
           {children}
-          {/* Dynamic Island */}
-          <div
-            style={{
-              position: "absolute",
-              top: 14,
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: screenWidth * 0.31,
-              height: 11,
-              background: "#000",
-              borderRadius: 999,
-              zIndex: 20,
-              boxShadow: "0 0 0 1px rgba(255,255,255,0.04)",
-            }}
-          />
+          {/* Dynamic Island or Classic Notch */}
+          {variant === "dynamic-island" ? (
+            <div
+              style={{
+                position: "absolute",
+                top: 12,
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: Math.round(screenWidth * 0.3),
+                height: Math.max(12, Math.round(screenWidth * 0.048)),
+                background: "#000",
+                borderRadius: 999,
+                zIndex: 20,
+                boxShadow: "0 0 0 1px rgba(255,255,255,0.06)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                paddingRight: 5,
+              }}
+            >
+              <div
+                style={{
+                  width: 5,
+                  height: 5,
+                  borderRadius: "50%",
+                  background: "radial-gradient(circle at 35% 35%, #2a3c6b, #080b14)",
+                }}
+              />
+            </div>
+          ) : (
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: Math.round(screenWidth * 0.44),
+                height: Math.max(16, Math.round(screenWidth * 0.065)),
+                background: "#000",
+                borderRadius: "0 0 14px 14px",
+                zIndex: 20,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+              }}
+            >
+              <div style={{ width: 28, height: 3, borderRadius: 99, background: "#1b1b1f" }} />
+              <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#1e2942" }} />
+            </div>
+          )}
           {/* Screen shine */}
           <div
             style={{
@@ -632,13 +670,15 @@ export function BrowserFrame({
   rounded = 12,
   shadow = "none",
   url = "yourapp.com",
+  theme = "light",
 }: {
   children: React.ReactNode;
   rounded?: number;
   shadow?: string;
   url?: string;
+  theme?: "light" | "dark";
 }) {
-  // Normalize URL display
+  const isDark = theme === "dark";
   const displayUrl = url.replace(/^https?:\/\//, "");
   const isHttps = !url.startsWith("http://");
 
@@ -648,8 +688,8 @@ export function BrowserFrame({
         borderRadius: rounded,
         boxShadow: shadow,
         overflow: "hidden",
-        background: "#f8fafc",
-        border: "1px solid #e2e8f0",
+        background: isDark ? "#181b22" : "#f8fafc",
+        border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(15,23,42,0.12)",
         maxWidth: "100%",
         flexShrink: 0,
       }}
@@ -657,8 +697,8 @@ export function BrowserFrame({
       {/* Tab bar */}
       <div
         style={{
-          background: "#eef0f4",
-          borderBottom: "1px solid #d8dde6",
+          background: isDark ? "#12141a" : "#eef0f4",
+          borderBottom: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid #d8dde6",
           padding: "8px 12px 0",
           display: "flex",
           alignItems: "flex-end",
@@ -668,15 +708,15 @@ export function BrowserFrame({
       >
         {/* Window controls */}
         <div style={{ display: "flex", gap: 6, marginBottom: 10, marginRight: 12 }}>
-          {[["#ef4444", "#dc2626"], ["#f59e0b", "#d97706"], ["#22c55e", "#16a34a"]].map(([base, dark], i) => (
+          {[["#ff5f57", "#e0443c"], ["#febc2e", "#dfa424"], ["#28c840", "#20a832"]].map(([base, dark], i) => (
             <div
               key={i}
               style={{
-                width: 12,
-                height: 12,
+                width: 11,
+                height: 11,
                 borderRadius: "50%",
                 background: `radial-gradient(circle at 35% 35%, ${base}, ${dark})`,
-                boxShadow: `0 0 0 0.5px rgba(0,0,0,0.15)`,
+                boxShadow: `0 0 0 0.5px rgba(0,0,0,0.2)`,
               }}
             />
           ))}
@@ -684,28 +724,28 @@ export function BrowserFrame({
         {/* Active tab */}
         <div
           style={{
-            background: "#f8fafc",
+            background: isDark ? "#1e222b" : "#f8fafc",
             borderRadius: "8px 8px 0 0",
-            padding: "6px 16px 8px",
+            padding: "6px 14px 8px",
             display: "flex",
             alignItems: "center",
             gap: 6,
             fontSize: 11,
-            color: "#374151",
-            minWidth: 140,
+            color: isDark ? "#e2e8f0" : "#374151",
+            minWidth: 130,
             maxWidth: 220,
-            border: "1px solid #e2e8f0",
-            borderBottom: "1px solid #f8fafc",
+            border: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid #e2e8f0",
+            borderBottom: isDark ? "1px solid #1e222b" : "1px solid #f8fafc",
             marginBottom: -1,
           }}
         >
           {/* Favicon dot */}
           <div
             style={{
-              width: 12,
-              height: 12,
+              width: 11,
+              height: 11,
               borderRadius: 3,
-              background: "linear-gradient(135deg, #4f46e5, #7c3aed)",
+              background: "linear-gradient(135deg, #1e40ff, #6366f1)",
               flexShrink: 0,
             }}
           />
@@ -713,7 +753,7 @@ export function BrowserFrame({
             {displayUrl}
           </span>
           <div style={{ width: 14, height: 14, display: "flex", alignItems: "center", justifyContent: "center", opacity: 0.5, flexShrink: 0 }}>
-            <svg viewBox="0 0 12 12" width="10" height="10" fill="none">
+            <svg viewBox="0 0 12 12" width="9" height="9" fill="none">
               <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </div>
@@ -727,8 +767,8 @@ export function BrowserFrame({
             alignItems: "center",
             justifyContent: "center",
             marginBottom: 2,
-            color: "#6b7280",
-            fontSize: 16,
+            color: isDark ? "#64748b" : "#6b7280",
+            fontSize: 15,
             cursor: "default",
           }}
         >
@@ -739,9 +779,9 @@ export function BrowserFrame({
       {/* Toolbar */}
       <div
         style={{
-          background: "#f8fafc",
-          borderBottom: "1px solid #e8ecf0",
-          padding: "8px 12px",
+          background: isDark ? "#1e222b" : "#f8fafc",
+          borderBottom: isDark ? "1px solid rgba(255,255,255,0.06)" : "1px solid #e8ecf0",
+          padding: "7px 12px",
           display: "flex",
           alignItems: "center",
           gap: 8,
@@ -754,48 +794,30 @@ export function BrowserFrame({
             <div
               key={i}
               style={{
-                width: 24,
-                height: 24,
+                width: 22,
+                height: 22,
                 borderRadius: 6,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 13,
-                color: i === 0 ? "#374151" : "#9ca3af",
+                fontSize: 12,
+                color: i === 0 ? (isDark ? "#cbd5e1" : "#374151") : (isDark ? "#475569" : "#9ca3af"),
                 cursor: "default",
               }}
             >
               {arrow}
             </div>
           ))}
-          {/* Refresh */}
-          <div
-            style={{
-              width: 24,
-              height: 24,
-              borderRadius: 6,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#6b7280",
-              cursor: "default",
-            }}
-          >
-            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M13.5 8A5.5 5.5 0 0 1 3 11.5m-.5-7A5.5 5.5 0 0 1 13 4.5" strokeLinecap="round" />
-              <path d="M2.5 1.5v3h3M13.5 14.5v-3h-3" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
         </div>
 
         {/* URL bar */}
         <div
           style={{
             flex: 1,
-            background: "#eef0f4",
-            border: "1px solid #d1d5db",
+            background: isDark ? "#12151c" : "#eef0f4",
+            border: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid #d1d5db",
             borderRadius: 8,
-            padding: "5px 10px",
+            padding: "4px 10px",
             display: "flex",
             alignItems: "center",
             gap: 6,
@@ -814,7 +836,7 @@ export function BrowserFrame({
           <span
             style={{
               fontSize: 11,
-              color: "#374151",
+              color: isDark ? "#cbd5e1" : "#374151",
               fontFamily: "system-ui, sans-serif",
               flex: 1,
               textOverflow: "ellipsis",
@@ -825,22 +847,6 @@ export function BrowserFrame({
             {isHttps ? "https://" : "http://"}
             {displayUrl}
           </span>
-        </div>
-
-        {/* Extensions area */}
-        <div style={{ display: "flex", gap: 2 }}>
-          {[1, 2].map((i) => (
-            <div
-              key={i}
-              style={{
-                width: 24,
-                height: 24,
-                borderRadius: 6,
-                background: "#eef0f4",
-                opacity: 0.7,
-              }}
-            />
-          ))}
         </div>
       </div>
 
@@ -858,12 +864,15 @@ export function MacOSFrame({
   rounded = 12,
   shadow = "none",
   url = "yourapp.com",
+  theme = "dark",
 }: {
   children: React.ReactNode;
   rounded?: number;
   shadow?: string;
   url?: string;
+  theme?: "light" | "dark";
 }) {
+  const isDark = theme === "dark";
   const displayUrl = url.replace(/^https?:\/\//, "");
   return (
     <div
@@ -871,8 +880,8 @@ export function MacOSFrame({
         borderRadius: rounded,
         boxShadow: shadow,
         overflow: "hidden",
-        background: "#1d2027",
-        border: "1px solid rgba(255,255,255,0.07)",
+        background: isDark ? "#1d2027" : "#ffffff",
+        border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(15,23,42,0.12)",
         maxWidth: "100%",
         flexShrink: 0,
       }}
@@ -880,9 +889,11 @@ export function MacOSFrame({
       {/* Title bar */}
       <div
         style={{
-          background: "linear-gradient(to bottom, #2d3240, #252a35)",
-          borderBottom: "1px solid rgba(255,255,255,0.07)",
-          padding: "11px 16px",
+          background: isDark
+            ? "linear-gradient(to bottom, #2d3240, #232732)"
+            : "linear-gradient(to bottom, #f8fafc, #edf0f4)",
+          borderBottom: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(15,23,42,0.08)",
+          padding: "10px 14px",
           display: "flex",
           alignItems: "center",
           gap: 8,
@@ -895,11 +906,11 @@ export function MacOSFrame({
             <div
               key={i}
               style={{
-                width: 12,
-                height: 12,
+                width: 11,
+                height: 11,
                 borderRadius: "50%",
                 background: `radial-gradient(circle at 35% 35%, ${base}, ${dark})`,
-                boxShadow: `0 0 0 0.5px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(255,255,255,0.1)`,
+                boxShadow: `0 0 0 0.5px rgba(0,0,0,0.22), inset 0 0 0 1px rgba(255,255,255,0.12)`,
               }}
             />
           ))}
@@ -909,14 +920,15 @@ export function MacOSFrame({
           style={{
             flex: 1,
             textAlign: "center",
-            fontSize: 12,
-            color: "#8b93a7",
+            fontSize: 11,
+            fontWeight: 500,
+            color: isDark ? "#94a3b8" : "#64748b",
             fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif",
             letterSpacing: "0.01em",
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
-            paddingRight: 50,
+            paddingRight: 44,
           }}
         >
           {displayUrl}
@@ -925,7 +937,7 @@ export function MacOSFrame({
       {/* Content */}
       <div style={{ position: "relative" }}>
         {children}
-        {/* Subtle shine */}
+        {/* Subtle hairline top highlight */}
         <div
           style={{
             position: "absolute",
@@ -933,7 +945,7 @@ export function MacOSFrame({
             left: 0,
             right: 0,
             height: 1,
-            background: "rgba(255,255,255,0.04)",
+            background: isDark ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.8)",
             pointerEvents: "none",
           }}
         />

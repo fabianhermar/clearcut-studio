@@ -63,6 +63,7 @@ export default function MockupGeneratorApp({
       originalImage={originalImage}
       onReset={handleReset}
       onNewImage={handleNewImage}
+      onReplaceImage={handleFileSelect}
       lang={lang}
     />
   );
