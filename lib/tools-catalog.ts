@@ -2,7 +2,14 @@ import type { StudioTool, ToolSlug } from "./catalog/types";
 import { STUDIO_TOOLS } from "./catalog/active-tools";
 import { UPCOMING_TOOLS } from "./catalog/upcoming-tools";
 
-export type { ToolSlug, ToolCategory, StudioTool } from "./catalog/types";
+export type {
+  ToolSlug,
+  ToolCategory,
+  ToolAudience,
+  AudienceGroupMeta,
+  StudioTool,
+} from "./catalog/types";
+export { AUDIENCE_GROUPS } from "./catalog/types";
 export { STUDIO_TOOLS } from "./catalog/active-tools";
 export { UPCOMING_TOOLS } from "./catalog/upcoming-tools";
 
