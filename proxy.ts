@@ -2,17 +2,49 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { match } from '@formatjs/intl-localematcher';
 import Negotiator from 'negotiator';
-import { locales, defaultLocale } from './lib/dictionaries';
+import { locales, defaultLocale, type Locale } from './lib/dictionaries';
 
-function getLocale(request: NextRequest) {
+function getLocale(request: NextRequest): Locale {
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value;
-  if (cookieLocale && locales.includes(cookieLocale as any)) {
-    return cookieLocale;
+  if (cookieLocale && locales.includes(cookieLocale as Locale)) {
+    return cookieLocale as Locale;
   }
-  
-  const headers = { 'accept-language': request.headers.get('accept-language') || '' };
-  const languages = new Negotiator({ headers }).languages();
-  return match(languages, locales, defaultLocale);
+
+  const acceptLanguage = request.headers.get('accept-language')?.trim();
+  if (!acceptLanguage || acceptLanguage === '*') {
+    return defaultLocale;
+  }
+
+  try {
+    const rawLanguages = new Negotiator({
+      headers: { 'accept-language': acceptLanguage },
+    }).languages();
+
+    const validLanguages: string[] = [];
+    for (const lang of rawLanguages) {
+      const trimmed = lang.trim();
+      if (!trimmed || trimmed === '*') {
+        continue;
+      }
+      try {
+        const canonical = Intl.getCanonicalLocales(trimmed);
+        if (canonical.length > 0) {
+          validLanguages.push(canonical[0]);
+        }
+      } catch {
+        // Ignore invalid locale tags
+      }
+    }
+
+    if (validLanguages.length === 0) {
+      return defaultLocale;
+    }
+
+    const matched = match(validLanguages, locales, defaultLocale);
+    return locales.includes(matched as Locale) ? (matched as Locale) : defaultLocale;
+  } catch {
+    return defaultLocale;
+  }
 }
 
 export function proxy(request: NextRequest) {
