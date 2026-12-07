@@ -89,4 +89,85 @@ test.describe("Routes, Blog, SEO & Security Headers", () => {
     expect(sitemapRes.status()).toBe(200);
     expect(await sitemapRes.text()).toContain("https://studio.fabianh.me/es");
   });
+
+  test("paginates Studio Lab to 10 items with expand/collapse toggle and renders 6 footer disciplines", async ({
+    page,
+  }) => {
+    await page.goto("/es");
+
+    const toolsSection = page.locator("#tools");
+    const expandBtn = toolsSection.getByRole("button", {
+      name: /Mostrar las 40 herramientas restantes/i,
+    });
+    await expect(expandBtn).toBeVisible();
+
+    // Expand all 50 modules and collapse back to 10
+    await expandBtn.click();
+    await expect(
+      toolsSection.getByRole("button", { name: /Mostrar menos \(primeras 10\)/i })
+    ).toBeVisible();
+    await toolsSection.getByRole("button", { name: /Mostrar menos \(primeras 10\)/i }).click();
+    await expect(expandBtn).toBeVisible();
+
+    // Verify all 6 editorial discipline headings exist in the Footer
+    const footer = page.locator("footer").first();
+    for (const heading of [
+      "01 // Uso Diario & Privacidad",
+      "02 // Academia & Documentos",
+      "03 // Comercio & Redes",
+      "04 // Cuarto Oscuro & Medios",
+      "05 // Taller de Diseño",
+      "06 // Ingeniería & Web",
+    ]) {
+      await expect(footer).toContainText(heading);
+    }
+  });
+
+  test("rejects unauthenticated and SSRF API probes cleanly without leaking stack traces", async ({
+    request,
+  }) => {
+    const streamRes = await request.post("/api/ai/stream", {
+      data: { provider: "gemini", model: "gemini", prompt: "hello" },
+    });
+    expect(streamRes.status()).toBe(401);
+
+    const ssrfRes = await request.post("/api/ai/validate", {
+      headers: { "x-api-key": "test-dummy-key-123456" },
+      data: { provider: "custom", customBaseUrl: "http://169.254.169.254/latest/meta-data" },
+    });
+    expect(ssrfRes.status()).toBeGreaterThanOrEqual(400);
+    const bodyText = await ssrfRes.text();
+    expect(bodyText).not.toMatch(/at\s+\w+\s+\(/); // No raw stack trace leakage
+  });
+
+  test("meets runtime performance, zero-error, and asset integrity budgets on landing page", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    const failedResponses: string[] = [];
+
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+    page.on("response", (res) => {
+      if (res.status() >= 400 && !res.url().includes("clarity.ms")) {
+        failedResponses.push(`${res.status()} ${res.url()}`);
+      }
+    });
+
+    const startedAt = Date.now();
+    await page.goto("/es", { waitUntil: "domcontentloaded" });
+    const domLoadMs = Date.now() - startedAt;
+
+    expect(domLoadMs, `DOMContentLoaded took too long: ${domLoadMs}ms`).toBeLessThan(8000);
+    expect(pageErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+
+    // Verify all non-lazy visible images load cleanly
+    const brokenImages = await page.evaluate(() => {
+      const imgs = Array.from(document.querySelectorAll("img"));
+      return imgs
+        .filter((img) => img.complete && img.naturalWidth === 0)
+        .map((img) => img.getAttribute("src"));
+    });
+    expect(brokenImages).toEqual([]);
+  });
 });
