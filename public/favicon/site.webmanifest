@@ -1,7 +1,7 @@
 {
-  "name": "CleanCut Studio",
-  "short_name": "CleanCut",
-  "description": "Elimina el fondo de tus imágenes automáticamente con inteligencia artificial. Totalmente local y privado.",
+  "name": "ClearCut Studio",
+  "short_name": "ClearCut",
+  "description": "Tu estudio local privacy-first de imagen, documentos y medios — 0 bytes subidos, directo en tu navegador.",
   "start_url": "/",
   "id": "/",
   "icons": [
