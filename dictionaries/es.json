@@ -12,10 +12,10 @@
     "startBtn": "Comenzar gratis"
   },
   "hero": {
-    "aiBadge": "Potenciado por Inteligencia Artificial",
-    "title": "Edita imágenes ",
-    "titleGradient": "con IA",
-    "description": "Elimina fondos con inteligencia artificial y optimiza el peso de tus imágenes. Edita, recorta y exporta en múltiples formatos — todo gratis y en tu navegador.",
+    "aiBadge": "Estudio Local WebAssembly & IA",
+    "title": "Tu suite local de imagen, documentos y medios ",
+    "titleGradient": "directo en tu pestaña.",
+    "description": "Herramientas de precisión en WebAssembly para uso diario, estudio, diseño, foto e ingeniería — 0 bytes subidos, sin registros ni marcas de agua.",
     "bgRemoverBtn": "Eliminar fondo",
     "optimizerBtn": "Optimizar imagen",
     "optimizerDesc": "WebP · AVIF · JPEG",
@@ -64,25 +64,25 @@
     }
   },
   "howItWorks": {
-    "title": "Cómo funciona el sistema",
-    "subtitle": "La magia ocurre en tu dispositivo",
-    "desc": "ClearCut utiliza WebAssembly y modelos de IA optimizados para el navegador. Esto significa que todo el procesamiento pesado ocurre en tu propia computadora, no en nuestros servidores.",
+    "title": "Cómo opera el estudio local",
+    "subtitle": "Un flujo continuo de cuatro fases ejecutado íntegramente en la memoria RAM de tu equipo para imágenes, documentos y medios.",
+    "desc": "ClearCut utiliza WebAssembly, Canvas 2D y modelos de IA optimizados para el navegador. Todo el procesamiento pesado ocurre en tu propia computadora, no en nuestros servidores.",
     "steps": [
       {
-        "title": "Selecciona o arrastra",
-        "desc": "Carga tu imagen en memoria local. Compatible con PNG, JPG, WebP y AVIF sin subidas externas."
+        "title": "Carga o arrastra tu archivo",
+        "desc": "Abre imágenes, capturas o documentos directamente en la memoria local de tu navegador con cero subidas externas."
       },
       {
         "title": "Procesamiento WebAssembly",
-        "desc": "El modelo neuronal ONNX o códec WASM procesa píxeles en paralelo sin bloquear la interfaz."
+        "desc": "Cada motor de la suite (IA ONNX, códecs WASM, Canvas o WebCodecs) procesa en paralelo sin bloquear la interfaz."
       },
       {
         "title": "Refina y calibra en vivo",
-        "desc": "Perfecciona bordes con el pincel manual, ajusta calidades AVIF/WebP o cambia el encuadre."
+        "desc": "Perfecciona bordes con pincel manual, calibra calidades AVIF/WebP, limpia metadatos o ajusta encuadres en tiempo real."
       },
       {
         "title": "Exportación limpia final",
-        "desc": "Descarga tu archivo en resolución completa sin marcas de agua ni límites artificiales."
+        "desc": "Descarga tus archivos listos para producción sin marcas de agua, sin cuotas diarias y sin creación de cuenta."
       }
     ]
   },
@@ -112,8 +112,8 @@
     ]
   },
   "cta": {
-    "title": "¿Listo para mejorar tus imágenes?",
-    "desc": "Únete a miles de creadores que ya están ahorrando tiempo y mejorando su flujo de trabajo con ClearCut Studio. Totalmente gratis, rápido y seguro.",
+    "title": "Tu estudio local está listo para trabajar",
+    "desc": "Accede a toda la suite de imagen, diseño, privacidad e IA — y a las nuevas disciplinas en integración — directo en tu navegador, sin registros ni marcas de agua.",
     "bgRemoverBtn": "Eliminar Fondos",
     "optimizerBtn": "Optimizar Imagen"
   },
@@ -150,7 +150,7 @@
     }
   },
   "footer": {
-    "desc": "ClearCut Studio es una suite gratuita y privada para edición y optimización de imágenes. Todo el procesamiento se realiza localmente en tu navegador.",
+    "desc": "ClearCut Studio es una suite web local-first de grado profesional para el procesamiento de imágenes, documentos, medios y activos digitales. Diseñada sobre WebAssembly y aislamiento en cliente para garantizar cero transferencia de datos (0 B subidos) y soberanía total sobre tus archivos.",
     "products": "Productos",
     "productsBg": "Eliminar Fondo",
     "productsOpt": "Optimizar Imagen",
