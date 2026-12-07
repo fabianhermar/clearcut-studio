@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Clock, CloudLightning } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronUp, Clock, CloudLightning } from "lucide-react";
 import {
   STUDIO_TOOLS,
   UPCOMING_TOOLS,
+  AUDIENCE_GROUPS,
+  type ToolAudience,
   type ToolCategory,
   type ToolSlug,
 } from "@/lib/tools-catalog";
@@ -193,6 +195,23 @@ function ToolSchematicPreview({ slug, isEn }: { slug: ToolSlug; isEn: boolean })
 export function ToolsCatalogSection({ lang = "es", onSelectTool }: ToolsCatalogSectionProps) {
   const isEn = lang === "en";
   const [activeFilter, setActiveFilter] = useState<FilterMode>("all");
+  const [labAudience, setLabAudience] = useState<"all" | ToolAudience>("all");
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
+
+  const INITIAL_UPCOMING_LIMIT = 10;
+
+  const visibleUpcomingTools =
+    labAudience === "all"
+      ? UPCOMING_TOOLS
+      : UPCOMING_TOOLS.filter((t) => t.audience === labAudience);
+
+  const displayedUpcomingTools = showAllUpcoming
+    ? visibleUpcomingTools
+    : visibleUpcomingTools.slice(0, INITIAL_UPCOMING_LIMIT);
+  const remainingUpcomingCount = Math.max(
+    0,
+    visibleUpcomingTools.length - INITIAL_UPCOMING_LIMIT
+  );
 
   const featuredTools = STUDIO_TOOLS.filter((t) => t.featured);
   const utilityTools = STUDIO_TOOLS.filter((t) => !t.featured);
@@ -241,8 +260,8 @@ export function ToolsCatalogSection({ lang = "es", onSelectTool }: ToolsCatalogS
             </div>
             <h2 className="text-3xl sm:text-5xl font-bold font-heading text-foreground tracking-[-0.03em] leading-[1.05]">
               {isEn
-                ? "Specialized image tools engineered for precision"
-                : "Herramientas especializadas diseñadas con precisión"}
+                ? "Specialized local tools engineered for precision"
+                : "Herramientas locales diseñadas con precisión"}
             </h2>
           </div>
 
@@ -473,7 +492,7 @@ export function ToolsCatalogSection({ lang = "es", onSelectTool }: ToolsCatalogS
             {/* Studio Lab: In Testing & Upcoming Tools */}
             {showUpcoming && (
               <div className="rounded-2xl border border-[#242936] bg-[#0c0e12] text-white p-6 sm:p-8 overflow-hidden">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#242936]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[#242936]">
                   <div>
                     <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.15em] text-[#ff4d00] mb-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#ff4d00]" />
@@ -485,13 +504,62 @@ export function ToolsCatalogSection({ lang = "es", onSelectTool }: ToolsCatalogS
                         : "Próximas herramientas en fase de prueba e integración"}
                     </h3>
                   </div>
-                  <span className="text-xs font-mono text-slate-400 bg-[#14171f] border border-[#242936] px-3 py-1.5 rounded-full self-start sm:self-auto">
-                    {UPCOMING_TOOLS.length} {isEn ? "modules queued" : "módulos en desarrollo"}
+                  <span className="text-xs font-mono text-slate-400 bg-[#14171f] border border-[#242936] px-3 py-1.5 rounded-full self-start sm:self-auto shrink-0">
+                    {visibleUpcomingTools.length} / {UPCOMING_TOOLS.length}{" "}
+                    {isEn ? "modules queued" : "módulos en desarrollo"}
                   </span>
                 </div>
 
+                {/* Studio Lab Discipline Filter Bar */}
+                <div
+                  role="tablist"
+                  aria-label={isEn ? "Filter upcoming tools by discipline" : "Filtrar próximas herramientas por disciplina"}
+                  className="flex flex-wrap items-center gap-1.5 mb-6"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={labAudience === "all"}
+                    onClick={() => {
+                      setLabAudience("all");
+                      setShowAllUpcoming(false);
+                    }}
+                    className={`px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer border ${
+                      labAudience === "all"
+                        ? "bg-white text-[#0c0e12] border-white font-bold"
+                        : "bg-[#14171f] text-slate-300 border-[#242936] hover:border-slate-500 hover:text-white"
+                    }`}
+                  >
+                    {isEn ? `All (${UPCOMING_TOOLS.length})` : `Todas (${UPCOMING_TOOLS.length})`}
+                  </button>
+                  {AUDIENCE_GROUPS.map((group) => {
+                    const count = UPCOMING_TOOLS.filter((t) => t.audience === group.id).length;
+                    const active = labAudience === group.id;
+                    const label = isEn ? group.en.title : group.es.title;
+                    return (
+                      <button
+                        key={group.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          setLabAudience(group.id);
+                          setShowAllUpcoming(false);
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer border ${
+                          active
+                            ? "bg-primary text-white border-primary font-bold"
+                            : "bg-[#14171f] text-slate-300 border-[#242936] hover:border-slate-500 hover:text-white"
+                        }`}
+                      >
+                        {label} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                  {UPCOMING_TOOLS.map((tool) => {
+                  {displayedUpcomingTools.map((tool) => {
                     const copy = isEn ? tool.en : tool.es;
                     return (
                       <div
@@ -541,6 +609,37 @@ export function ToolsCatalogSection({ lang = "es", onSelectTool }: ToolsCatalogS
                     );
                   })}
                 </div>
+
+                {remainingUpcomingCount > 0 && (
+                  <div className="mt-6 pt-5 border-t border-[#242936] flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllUpcoming((prev) => !prev)}
+                      aria-expanded={showAllUpcoming}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14171f] hover:bg-primary border border-[#242936] hover:border-primary text-xs font-mono font-semibold text-white transition-colors cursor-pointer"
+                    >
+                      {showAllUpcoming ? (
+                        <>
+                          <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                          <span>
+                            {isEn
+                              ? "Show fewer (first 10)"
+                              : "Mostrar menos (primeras 10)"}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                          <span>
+                            {isEn
+                              ? `Show all ${remainingUpcomingCount} remaining tools`
+                              : `Mostrar las ${remainingUpcomingCount} herramientas restantes`}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

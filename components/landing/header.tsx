@@ -219,7 +219,7 @@ export function Header({
                             {soonLabel}
                           </span>
                         </div>
-                        <div className="grid grid-cols-2 gap-1.5">
+                        <div className="grid grid-cols-2 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
                           {UPCOMING_TOOLS.map((tool) => {
                             const copy = isEs ? tool.es : tool.en;
                             return (

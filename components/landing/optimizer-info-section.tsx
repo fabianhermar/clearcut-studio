@@ -151,6 +151,31 @@ export function OptimizerInfoSection({ dict, lang }: OptimizerInfoSectionProps) 
                 );
               })}
             </div>
+
+            {/* Suite Runtime Extension Strip */}
+            <div className="mt-6 pt-5 border-t border-border">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-3">
+                {isEs
+                  ? "MISMO RUNTIME LOCAL PARA TODA LA SUITE"
+                  : "SHARED LOCAL RUNTIME ACROSS THE ENTIRE SUITE"}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: "ONNX IA", detail: isEs ? "Recorte & visión" : "Cutout & vision" },
+                  { label: "WASM Codecs", detail: "AVIF · WebP · MozJPEG" },
+                  { label: "Canvas / WebGL", detail: isEs ? "Color, marcos & EXIF" : "Color, frames & EXIF" },
+                  { label: "PDF / OCR / Media", detail: isEs ? "Expansión Studio Lab" : "Studio Lab expansion" },
+                ].map((mod) => (
+                  <span
+                    key={mod.label}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/60 border border-border text-[11px] font-mono text-foreground"
+                  >
+                    <span className="font-bold text-primary">{mod.label}</span>
+                    <span className="text-muted-foreground">· {mod.detail}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Right: Obsidian Darkroom Benchmark Console */}

@@ -9,11 +9,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEs = lang === "es";
   return {
     title: isEs
-      ? "Sobre ClearCut Studio — Arquitectura Local y Misión"
-      : "About ClearCut Studio — Local Architecture & Mission",
+      ? "Sobre ClearCut Studio — Tu Estudio Local de Precisión"
+      : "About ClearCut Studio — Your Privacy-First Local Studio",
     description: isEs
-      ? "Conoce la arquitectura WebAssembly de ClearCut Studio, nuestros principios de privacidad verificable y el equipo detrás del proyecto."
-      : "Learn about ClearCut Studio's WebAssembly architecture, verifiable privacy principles, and the team behind the project.",
+      ? "Conoce la arquitectura local WebAssembly de ClearCut Studio: herramientas privadas para imágenes, documentos, medios y diseño — 0 bytes subidos."
+      : "Learn about ClearCut Studio's local WebAssembly architecture: privacy-first tools for images, documents, media, and design — 0 bytes uploaded.",
     alternates: {
       canonical: `https://studio.fabianh.me/${lang}/about`,
       languages: {
@@ -95,13 +95,13 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading text-foreground tracking-tight leading-[1.05] mb-5">
               {isEs
-                ? "Herramientas visuales de precisión ejecutadas en tu navegador"
-                : "Precision visual tools executed right inside your browser"}
+                ? "Tu estudio local de precisión ejecutado en el navegador"
+                : "Your privacy-first local studio running right in the browser"}
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl">
               {isEs
-                ? "ClearCut Studio reúne utilidades especializadas para diseñadores, desarrolladores y creadores que exigen control técnico, velocidad WebAssembly y privacidad verificable."
-                : "ClearCut Studio brings together specialized utilities for designers, developers, and creators demanding technical control, WebAssembly speed, and verifiable privacy."}
+                ? "ClearCut Studio reúne herramientas locales para imágenes, documentos, medios y diseño pensadas para cualquier persona — estudiantes, fotógrafos, diseñadores, desarrolladores y uso diario — con velocidad WebAssembly y privacidad verificable (0 bytes subidos)."
+                : "ClearCut Studio brings together local tools for images, documents, media, and design built for everyone — students, photographers, designers, developers, and everyday use — with WebAssembly speed and verifiable privacy (0 bytes uploaded)."}
             </p>
           </div>
 
@@ -116,13 +116,13 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             <div className="grid md:grid-cols-2 gap-6 text-slate-300 text-sm sm:text-base leading-relaxed font-accent">
               <p>
                 {isEs
-                  ? "La mayoría de las utilidades web para imágenes obligan a subir fotografías a servidores remotos, imponiendo límites de resolución, marcas de agua o suscripciones mensuales para tareas cotidianas como recortar un fondo o limpiar coordenadas GPS."
-                  : "Most web image utilities force users to upload photographs to remote servers, imposing resolution caps, watermarks, or monthly paywalls for everyday tasks like background cutouts or stripping GPS metadata."}
+                  ? "La mayoría de las utilidades web obligan a subir tus fotos, capturas o documentos a servidores remotos, imponiendo límites, marcas de agua o suscripciones mensuales para tareas cotidianas como recortar un fondo, comprimir archivos o limpiar coordenadas GPS."
+                  : "Most web utilities force you to upload photos, screenshots, or documents to remote servers, imposing caps, watermarks, or monthly paywalls for everyday tasks like cutting out backgrounds, compressing files, or stripping GPS metadata."}
               </p>
               <p>
                 {isEs
-                  ? "ClearCut Studio invierte ese modelo: aprovechamos WebAssembly, Web Workers, Canvas 2D y caché local del navegador para ejecutar los motores directamente en tu dispositivo sin coste de servidor ni esperas de red."
-                  : "ClearCut Studio inverts that model: we harness WebAssembly, Web Workers, Canvas 2D, and local browser cache so the processing engine runs directly on your machine with zero upload queue."}
+                  ? "ClearCut Studio invierte ese modelo: «Clear» es privacidad transparente (0 bytes subidos) y «Cut» es precisión directa al grano. Aprovechamos WebAssembly, Web Workers, Canvas 2D y caché local para que tu navegador sea un estudio completo sin colas ni servidores."
+                  : "ClearCut Studio inverts that model: “Clear” means transparent privacy (0 bytes uploaded) and “Cut” means direct, zero-bloat precision. We harness WebAssembly, Web Workers, Canvas 2D, and local browser cache to turn your browser into a complete local studio."}
               </p>
             </div>
           </div>

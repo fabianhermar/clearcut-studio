@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Layers,
+  LayoutGrid,
 } from "lucide-react";
 
 interface FaqSectionProps {
@@ -18,7 +19,7 @@ interface FaqSectionProps {
   lang?: string;
 }
 
-type FaqCategory = "all" | "privacy" | "ai" | "performance";
+type FaqCategory = "all" | "suite" | "privacy" | "ai" | "performance";
 
 interface FaqEntry {
   id: string;
@@ -168,6 +169,63 @@ const FAQ_ENTRIES: FaqEntry[] = [
     highlightEs: "Cifrado local AES-256-GCM + PBKDF2 · Sin base de datos remota",
     highlightEn: "Local AES-256-GCM + PBKDF2 vault · Zero remote storage",
   },
+  {
+    id: "full-suite-disciplines",
+    number: "08",
+    category: "suite",
+    tagEs: "ESTUDIO // 6 DISCIPLINAS",
+    tagEn: "STUDIO // 6 DISCIPLINES",
+    qEs: "¿Qué herramientas ofrece ClearCut Studio más allá de editar imágenes?",
+    qEn: "What tools does ClearCut Studio offer beyond image editing?",
+    aEs: [
+      "ClearCut Studio evoluciona como un estudio local completo organizado en seis disciplinas dentro de un mismo dominio (ccut.app): Uso Diario & Privacidad, Academia & Documentos, Comercio & Redes, Cuarto Oscuro & Medios, Taller de Diseño e Ingeniería & Web.",
+      "Hoy ya cuentas con 7 herramientas de producción activas (recorte IA, compresión AVIF/WebP/MozJPEG, limpieza EXIF, encuadre 3D, degradados CSS, favicons PWA y Prompt Studio BYOK) y 50 módulos en expansión que abarcan PDF privado, escáner de documentos, OCR local, foto de pasaporte, video corto, audio, vectorización SVG y utilidades técnicas.",
+    ],
+    aEn: [
+      "ClearCut Studio is built as a unified local studio spanning six disciplines on a single domain (ccut.app): Everyday & Privacy, Study & Documents, Commerce & Social, Darkroom & Media, Design Atelier, and Engineering & Web.",
+      "Today 7 production tools are live (AI cutouts, AVIF/WebP/MozJPEG compression, EXIF sanitization, 3D framing, CSS gradients, PWA favicons, and BYOK Prompt Studio) alongside 50 Studio Lab modules expanding into private PDFs, document scanning, local OCR, ID photos, short video, audio, SVG vectorization, and developer utilities.",
+    ],
+    highlightEs: "Imágenes · Documentos · Medios · Diseño · Ingeniería",
+    highlightEn: "Images · Documents · Media · Design · Engineering",
+  },
+  {
+    id: "studio-lab-releases",
+    number: "09",
+    category: "suite",
+    tagEs: "STUDIO LAB // HOJA DE RUTA",
+    tagEn: "STUDIO LAB // ROADMAP",
+    qEs: "¿Cómo se lanzan las herramientas de Studio Lab y cómo puedo sugerir una?",
+    qEn: "How are Studio Lab tools released, and can I request a new one?",
+    aEs: [
+      "Cada módulo listado en Studio Lab pasa por pruebas internas de rendimiento en WebAssembly, compatibilidad móvil/PWA y auditoría de cero subidas (0 B) antes de activarse públicamente en el catálogo.",
+      "Los lanzamientos son progresivos y gratuitos para todos los usuarios. Si necesitas una utilidad específica para tu flujo de estudio, negocio o desarrollo, puedes proponerla o votar prioridades directamente en las discusiones del proyecto en GitHub.",
+    ],
+    aEn: [
+      "Every module queued in Studio Lab goes through internal WebAssembly performance testing, mobile/PWA QA, and a zero-upload (0 B) network audit before being activated publicly.",
+      "Releases ship progressively and remain free for everyone. If you need a specific local utility for study, business, photography, or engineering, you can propose or upvote priorities in our GitHub Discussions.",
+    ],
+    highlightEs: "Lanzamientos progresivos · Auditoría 0 B antes de publicar",
+    highlightEn: "Progressive releases · 0 B privacy audit before launch",
+  },
+  {
+    id: "chained-local-workflows",
+    number: "10",
+    category: "suite",
+    tagEs: "FLUJOS // MISMA PWA",
+    tagEn: "WORKFLOWS // SINGLE PWA",
+    qEs: "¿Por qué todas las disciplinas viven en el mismo dominio y PWA?",
+    qEn: "Why do all disciplines live on one domain and a single PWA?",
+    aEs: [
+      "Al reunir toda la suite bajo un solo origen (ccut.app), tu navegador comparte la caché offline de modelos WebAssembly, mantiene tu bóveda cifrada en un solo lugar y te permite instalar ClearCut Studio como una única aplicación en escritorio o celular.",
+      "Además, puedes encadenar varias herramientas en segundos —por ejemplo, quitar un fondo, ajustar proporciones para catálogo, limpiar metadatos EXIF y comprimir a AVIF/WebP— sin subir ni perder calidad en plataformas intermedias.",
+    ],
+    aEn: [
+      "Hosting the entire suite under a single origin (ccut.app) lets your browser share cached WebAssembly models offline, keep your encrypted vault unified, and install ClearCut Studio as one lightweight app on desktop or mobile.",
+      "It also lets you chain tools seamlessly—such as removing a background, fitting social or catalog ratios, stripping EXIF metadata, and compressing to AVIF/WebP—without uploading files across disconnected websites.",
+    ],
+    highlightEs: "Una sola PWA instalable · Caché compartida · Flujos encadenados",
+    highlightEn: "One installable PWA · Shared cache · Seamless tool chaining",
+  },
 ];
 
 export function FaqSection({ lang = "en" }: FaqSectionProps) {
@@ -181,6 +239,12 @@ export function FaqSection({ lang = "en" }: FaqSectionProps) {
       label: isEs ? "Todas" : "All",
       icon: Layers,
       count: FAQ_ENTRIES.length,
+    },
+    {
+      id: "suite",
+      label: isEs ? "Estudio & Suite" : "Suite & Tools",
+      icon: LayoutGrid,
+      count: FAQ_ENTRIES.filter((f) => f.category === "suite").length,
     },
     {
       id: "privacy",

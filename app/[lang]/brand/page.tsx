@@ -13,6 +13,11 @@ import {
   XCircle,
   Download,
   ArrowDownRight,
+  Camera,
+  FileText,
+  Film,
+  Palette,
+  Code2,
 } from "lucide-react";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
@@ -23,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Manifiesto y Sistema de Marca — ClearCut Studio"
       : "Manifesto & Brand System — ClearCut Studio",
     description: isEs
-      ? "Manual corporativo y sistema de marca de ClearCut Studio: dirección Optical Atelier & Tactile Darkroom, Brand Lab SVG interactivo, tokens WCAG, tipografía y directrices."
-      : "Enterprise brand manual and design system for ClearCut Studio: Optical Atelier & Tactile Darkroom direction, interactive SVG Brand Lab, WCAG tokens, typography, and guidelines.",
+      ? "Manual corporativo y sistema de marca de ClearCut Studio: el estudio local privacy-first para imágenes, documentos y medios. Dirección Optical Atelier, Brand Lab SVG, tokens WCAG y arquitectura de sub-estudios."
+      : "Brand manual and design system for ClearCut Studio: the privacy-first local studio for images, documents & media. Optical Atelier direction, interactive SVG Brand Lab, WCAG tokens, and sub-studio architecture.",
     alternates: {
       canonical: `https://studio.fabianh.me/${lang}/brand`,
       languages: {
@@ -58,6 +63,82 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
         { id: "typography", label: "05 Typography" },
         { id: "voice", label: "06 Voice & Tone" },
         { id: "surfaces", label: "07 Surfaces" },
+      ];
+
+  const subStudios = isEs
+    ? [
+        {
+          code: "01",
+          name: "ClearCut Photo",
+          icon: Camera,
+          status: "Activo",
+          scope: "Recorte con IA, compresión WASM, limpieza EXIF, foto de pasaporte y laboratorio de color.",
+        },
+        {
+          code: "02",
+          name: "ClearCut Docs",
+          icon: FileText,
+          status: "Expansión",
+          scope: "Suite PDF local, escáner de documentos y pizarrones, OCR en el navegador y firma privada.",
+        },
+        {
+          code: "03",
+          name: "ClearCut Media",
+          icon: Film,
+          status: "Expansión",
+          scope: "Recorte y compresión de video corto, extracción de fotogramas, audio limpio y grabador local.",
+        },
+        {
+          code: "04",
+          name: "ClearCut Design",
+          icon: Palette,
+          status: "Activo",
+          scope: "Degradados CSS, encuadre 3D, mockups, marcas de agua, vectorización y códigos QR estáticos.",
+        },
+        {
+          code: "05",
+          name: "ClearCut Dev",
+          icon: Code2,
+          status: "Activo",
+          scope: "Favicons PWA, Prompt Studio BYOK, Open Graph, capturas de código y utilidades técnicas.",
+        },
+      ]
+    : [
+        {
+          code: "01",
+          name: "ClearCut Photo",
+          icon: Camera,
+          status: "Active",
+          scope: "On-device AI cutout, WASM compression, EXIF sanitization, ID photos, and color darkroom.",
+        },
+        {
+          code: "02",
+          name: "ClearCut Docs",
+          icon: FileText,
+          status: "Expanding",
+          scope: "Private PDF suite, document & whiteboard scanner, in-browser OCR, and local signing.",
+        },
+        {
+          code: "03",
+          name: "ClearCut Media",
+          icon: Film,
+          status: "Expanding",
+          scope: "Short video trim & compression, HD frame grabber, audio cleanup, and local screen recorder.",
+        },
+        {
+          code: "04",
+          name: "ClearCut Design",
+          icon: Palette,
+          status: "Active",
+          scope: "CSS gradients, 3D framing, device mockups, watermarking, vectorization, and static QR codes.",
+        },
+        {
+          code: "05",
+          name: "ClearCut Dev",
+          icon: Code2,
+          status: "Active",
+          scope: "PWA favicons, BYOK Prompt Studio, Open Graph cards, code snapshots, and developer utilities.",
+        },
       ];
 
   const pillars = isEs
@@ -220,8 +301,8 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
                   </span>
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-accent">
                     {isEs
-                      ? "Estándar visual, gobernanza del logotipo vectorial, tokens cromáticos auditados en contraste y principios editoriales que definen la ingeniería de ClearCut Studio."
-                      : "Visual standard, pure-vector logomark governance, contrast-audited color tokens, and editorial principles defining ClearCut Studio's engineering."}
+                      ? "ClearCut Studio es el estudio local privacy-first para imágenes, documentos y medios — 0 bytes subidos. Este manual define la identidad visual, gobernanza del logotipo vectorial, tokens WCAG y la arquitectura de marca."
+                      : "ClearCut Studio is the privacy-first local studio for images, documents & media — 0 bytes uploaded. This manual defines our visual standard, vector logomark governance, WCAG tokens, and brand architecture."}
                   </p>
                 </div>
 
@@ -354,8 +435,8 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
                 </blockquote>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-accent">
                   {isEs
-                    ? "ClearCut Studio nace bajo la dirección Optical Atelier & Tactile Darkroom: combinamos papel editorial cálido para la claridad cognitiva con visores Darkroom calibrados donde la imagen, el video y el color son los protagonistas absolutos."
-                    : "ClearCut Studio is built on the Optical Atelier & Tactile Darkroom direction: warm editorial surfaces for cognitive clarity paired with calibrated darkroom viewports where images, video, and color take absolute center stage."}
+                    ? "En inglés, «clear-cut» significa claro, preciso y sin ambigüedades: Clear representa privacidad transparente (0 bytes subidos); Cut representa herramientas directas al grano, sin fricción ni bloat; y Studio es el paraguas que nos permite crecer más allá de la imagen hacia documentos, medios, diseño y desarrollo."
+                    : "In English, “clear-cut” means clear, precise, and unambiguous: Clear stands for verifiable transparency (0 bytes uploaded); Cut stands for direct, zero-bloat precision; and Studio is the umbrella built to grow beyond images into documents, media, design, and developer workflows."}
                 </p>
               </div>
               <div className="lg:col-span-5 grid grid-cols-2 gap-3">
@@ -397,6 +478,62 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
                   </div>
                 );
               })}
+            </div>
+
+            {/* Brand Umbrella Architecture (Sub-Studios) */}
+            <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-border">
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-primary block mb-1">
+                    {isEs ? "ARQUITECTURA DE MARCA // PARAGUAS CCUT.APP" : "BRAND ARCHITECTURE // CCUT.APP UMBRELLA"}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-heading font-bold text-foreground">
+                    {isEs
+                      ? "Un solo estudio local, cinco disciplinas"
+                      : "One local studio, five disciplines"}
+                  </h3>
+                </div>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {isEs
+                    ? "Estudiantes · Fotógrafos · Diseñadores · Devs · Uso diario"
+                    : "Students · Photographers · Designers · Devs · Everyday use"}
+                </span>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                {subStudios.map((studio) => {
+                  const Icon = studio.icon;
+                  const isActive = studio.status === "Activo" || studio.status === "Active";
+                  return (
+                    <div
+                      key={studio.code}
+                      className="p-4 rounded-2xl bg-muted/40 border border-border flex flex-col justify-between gap-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-background border border-border text-primary">
+                          <Icon className="w-4 h-4" aria-hidden="true" />
+                        </span>
+                        <span
+                          className={`font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                            isActive
+                              ? "bg-emerald-500/10 text-emerald-800 border-emerald-600/20"
+                              : "bg-primary/10 text-primary border-primary/20"
+                          }`}
+                        >
+                          {studio.status}
+                        </span>
+                      </div>
+                      <div>
+                        <div className="font-heading font-bold text-sm text-foreground mb-1">
+                          {studio.name}
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed font-accent">
+                          {studio.scope}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </section>
 

@@ -14,8 +14,8 @@ export function HowItWorksSection({ dict, lang }: HowItWorksSectionProps) {
         description: s.desc,
         runtime: [
           "CLIENT // INPUT",
-          "ONNX // WEBASSEMBLY",
-          "CANVAS // 2D RETOUCH",
+          "WASM // WORKERS",
+          "LIVE // CALIBRATE",
           "0 B // LOCAL EXPORT",
         ][idx] || "CLIENT // LOCAL",
       }))
@@ -94,15 +94,15 @@ export function HowItWorksSection({ dict, lang }: HowItWorksSectionProps) {
               {isEs ? "03 // ARQUITECTURA DE FLUJO" : "03 // PIPELINE ARCHITECTURE"}
             </div>
             <h2 className="text-3xl sm:text-5xl font-bold text-foreground font-heading tracking-tight leading-[1.05]">
-              {t?.title || (isEs ? "Cómo opera el motor local" : "How the local engine operates")}
+              {t?.title || (isEs ? "Cómo opera el estudio local" : "How the local studio operates")}
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
               {t?.subtitle ||
                 (isEs
-                  ? "Un flujo continuo de cuatro fases ejecutado íntegramente en la memoria RAM de tu equipo."
-                  : "A continuous four-stage pipeline executed end-to-end inside your device memory.")}
+                  ? "Un flujo continuo de cuatro fases ejecutado íntegramente en la memoria RAM de tu equipo para imágenes, documentos y medios."
+                  : "A continuous four-stage pipeline executed end-to-end inside your device RAM for images, documents, and media.")}
             </p>
           </div>
         </div>

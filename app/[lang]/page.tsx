@@ -12,12 +12,12 @@ export async function generateMetadata({
   const isEs = lang === "es";
 
   const title = isEs
-    ? "ClearCut Studio — Suite de Herramientas Web para Imágenes en el Navegador"
-    : "ClearCut Studio — Browser-First Image Tools & Creative Studio";
+    ? "ClearCut Studio — Tu Estudio Local de Imagen, Documentos y Medios"
+    : "ClearCut Studio — The Privacy-First Local Studio for Images, Documents & Media";
 
   const description = isEs
-    ? "Elimina fondos con IA WebAssembly, optimiza imágenes a WebP/AVIF, borra metadatos EXIF, extrae paletas CSS, genera favicons y crea mockups directamente en tu navegador sin subir archivos a servidores."
-    : "Remove image backgrounds with WebAssembly AI, compress to WebP/AVIF, strip EXIF metadata, extract CSS gradients, generate favicons, and build mockups directly in your browser without uploading files to external servers.";
+    ? "Tu estudio local privacy-first en el navegador (0 bytes subidos). Elimina fondos con IA WebAssembly, optimiza a WebP/AVIF, borra metadatos EXIF, extrae paletas CSS, genera favicons y crea sin registros ni marcas de agua."
+    : "The privacy-first local studio for images, documents & media (0 bytes uploaded). Remove backgrounds with WebAssembly AI, compress to WebP/AVIF, strip EXIF metadata, extract CSS gradients, and generate favicons directly in your browser.";
 
   return {
     title,

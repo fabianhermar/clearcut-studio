@@ -106,14 +106,15 @@ export function CtaSection({ onStartApp, onStartOptimizer, dict, lang }: CtaSect
               <h2 className="text-3xl sm:text-5xl font-bold text-white mb-5 font-heading tracking-tight leading-[1.06]">
                 {t?.title ||
                   (isEs
-                    ? "Empieza a procesar imágenes en segundos, directo en tu navegador"
-                    : "Start processing images in seconds, right in your browser")}
+                    ? "Tu estudio local está listo para trabajar"
+                    : "Your local studio is ready to work")}
               </h2>
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
                 {t?.subtitle ||
+                  t?.desc ||
                   (isEs
-                    ? "Abre cualquiera de nuestras utilidades especializadas y comprueba el procesamiento local sin marcas de agua ni límites artificiales."
-                    : "Open any of our specialized utilities and experience local processing without watermarks or artificial limits.")}
+                    ? "Accede a toda la suite de imagen, diseño, privacidad e IA — y a las nuevas disciplinas en integración — directo en tu navegador, sin registros ni marcas de agua."
+                    : "Access the complete suite for images, design, privacy, and AI — plus upcoming disciplines in Studio Lab — right in your browser with zero signups or watermarks.")}
               </p>
             </div>
 
@@ -179,8 +180,8 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
             <p className="text-muted-foreground text-sm sm:text-lg leading-relaxed">
               {t?.p1 ||
                 (isEs
-                  ? "A diferencia de los editores en la nube que suben tus fotografías originales a servidores de terceros, ClearCut Studio descarga los motores WebAssembly en tu caché local y ejecuta todo el procesamiento dentro de tu navegador."
-                  : "Unlike cloud editors that transmit your raw images to third-party servers, ClearCut Studio loads WebAssembly engines into local browser storage and processes every pixel on your device.")}
+                  ? "A diferencia de las plataformas en la nube que suben tus fotos, capturas o documentos a servidores de terceros, ClearCut Studio descarga los motores WebAssembly en tu caché local y ejecuta toda la suite dentro de tu navegador."
+                  : "Unlike cloud platforms that transmit your raw photos, captures, or documents to third-party servers, ClearCut Studio loads WebAssembly engines into local browser storage and runs the entire suite on your device.")}
             </p>
 
             {/* DevTools Network Inspector Readout */}
@@ -193,7 +194,7 @@ export function AboutSection({ dict, lang = "es" }: AboutSectionProps) {
                 <span className="text-emerald-400 font-semibold shrink-0">0 B UPLOADED</span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-                <span className="text-slate-300 break-all sm:break-normal">POST /api/upload-image</span>
+                <span className="text-slate-300 break-all sm:break-normal">POST /api/upload-file</span>
                 <span className="text-emerald-400 shrink-0">DISABLED // NONE</span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">

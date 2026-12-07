@@ -338,9 +338,11 @@ export function HeroSection({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
-            <span className="hidden sm:inline">06 {isEs ? "MOTORES ACTIVOS" : "ACTIVE ENGINES"}</span>
+            <span className="hidden sm:inline">
+              {isEs ? "07 ACTIVAS · 50 STUDIO LAB" : "07 LIVE · 50 STUDIO LAB"}
+            </span>
             <span className="hidden md:inline text-border">·</span>
-            <span className="hidden md:inline">ONNX + LIBAVIF WASM</span>
+            <span className="hidden md:inline">ONNX + WASM SUITE</span>
             <span className="hidden sm:inline text-border">·</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-800 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
@@ -355,12 +357,12 @@ export function HeroSection({
             <h1 className="text-[2.25rem] sm:text-5xl lg:text-[3.75rem] leading-[0.96] tracking-[-0.04em] font-heading font-bold text-foreground">
               {isEs ? (
                 <>
-                  Recorta, comprime y calibra píxeles{" "}
+                  Tu suite local de imagen, documentos y medios{" "}
                   <span className="text-primary">directo en tu pestaña.</span>
                 </>
               ) : (
                 <>
-                  Cut, compress &amp; calibrate pixels{" "}
+                  Your local suite for images, docs &amp; media{" "}
                   <span className="text-primary">right in your tab.</span>
                 </>
               )}
@@ -370,8 +372,8 @@ export function HeroSection({
           <div className="lg:col-span-4 flex flex-col gap-3.5 lg:pb-1">
             <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed font-accent">
               {isEs
-                ? "Seis instrumentos de precisión visual en WebAssembly. Explora cada lente abajo o arrastra una imagen directamente aquí."
-                : "Six visual precision instruments powered by WebAssembly. Explore each lens below or drop any image right here."}
+                ? "Herramientas de precisión en WebAssembly para uso diario, estudio, diseño, foto e ingeniería — 0 bytes subidos. Explora la mesa interactiva abajo o arrastra un archivo."
+                : "Precision WebAssembly tools for everyday work, study, design, photo, and engineering — 0 bytes uploaded. Explore the live bench below or drop a file."}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button
