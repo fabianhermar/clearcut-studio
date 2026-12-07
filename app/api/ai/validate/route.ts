@@ -83,7 +83,19 @@ export async function POST(req: NextRequest) {
         }
         const clean = customBaseUrl.replace(/\/+$/, "");
         const checkUrl = clean.endsWith("/models") ? clean : `${clean}/models`;
-        assertSafeExternalUrl(checkUrl);
+        try {
+          assertSafeExternalUrl(checkUrl);
+        } catch (urlErr) {
+          Sentry.logger.warn("Blocked unsafe custom provider URL", {
+            ai_provider: provider,
+            validation_result: "blocked_url",
+            duration_ms: Date.now() - startedAt,
+          });
+          return Response.json(
+            { ok: false, error: urlErr instanceof Error ? urlErr.message : "Invalid Custom Base URL." },
+            { status: 400 }
+          );
+        }
         res = await fetch(checkUrl, {
           headers: { Authorization: `Bearer ${apiKey}` },
           signal: AbortSignal.timeout(10_000),
