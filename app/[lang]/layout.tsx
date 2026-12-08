@@ -30,11 +30,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon/favicon.ico" },
       { url: "/favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon/favicon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180" }],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/favicon/site.webmanifest",
   applicationName: "ClearCut Studio",
@@ -74,9 +75,31 @@ interface RootLayoutProps {
 
 export default async function RootLayout({ children, params }: RootLayoutProps) {
   const { lang } = await params;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: "ClearCut Studio",
+        alternateName: "ccut.app",
+        url: "https://ccut.app",
+      },
+      {
+        "@type": "Organization",
+        name: "ClearCut Studio",
+        url: "https://ccut.app",
+        logo: "https://ccut.app/favicon/web-app-manifest-512x512.png",
+      },
+    ],
+  };
+
   return (
     <html lang={lang} className="scroll-smooth">
       <body className="antialiased min-h-screen flex flex-col font-accent text-foreground bg-[#f4f3ef]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <div className="flex-1 flex flex-col">{children}</div>
 
         <Script id="microsoft-clarity" strategy="afterInteractive">
