@@ -5,7 +5,7 @@ authorRole: "Founder"
 date: "2026-07-10"
 category: "Updates"
 summary: "A deep technical dive into ClearCut's four new utilities: EXIF Stripper, Gradient Extractor, Favicon Generator, and Aspect Ratio Fitter. Discover how we implemented advanced processing directly in your browser."
-image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/changelog-new-tools.webp"
 ---
 
 # ClearCut Studio: Expanding the Tool Ecosystem and Our Unwavering Commitment to Privacy

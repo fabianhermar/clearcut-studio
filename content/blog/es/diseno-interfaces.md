@@ -5,7 +5,7 @@ authorRole: "Product Designer"
 date: "2026-03-10"
 category: "Diseño"
 summary: "Una exploración profunda y práctica de las 8 tendencias que están redefiniendo el diseño de interfaces en 2026: desde el diseño adaptativo impulsado por IA hasta la accesibilidad como pilar de ingeniería, pasando por tipografías variables y sistemas de diseño vivos."
-image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/ui-design-2026.webp"
 ---
 
 # El diseño de interfaces en 2026: madurez, ética y precisión

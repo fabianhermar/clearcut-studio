@@ -5,7 +5,7 @@ authorRole: "Founder"
 date: "2026-07-10"
 category: "Actualizaciones"
 summary: "Una inmersión técnica profunda en las cuatro nuevas utilidades de ClearCut: Limpiador EXIF, Extractor de Gradientes, Generador de Favicons y Ajustador de Relación de Aspecto. Descubre cómo implementamos procesamiento avanzado directamente en tu navegador."
-image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/changelog-new-tools.webp"
 ---
 
 # ClearCut Studio: Expansión del Ecosistema de Herramientas y nuestro Compromiso Inquebrantable con la Privacidad

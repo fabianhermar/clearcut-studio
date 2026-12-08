@@ -5,7 +5,7 @@ authorRole: "Founder"
 date: "2026-04-20"
 category: "Updates"
 summary: "A deep, honest look at what ClearCut v2.0 brings: AI models running entirely in the browser, powerful new editing tools, and why the privacy of your creative work is non-negotiable."
-image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/updates-v2-local-ai.webp"
 ---
 
 # ClearCut v2.0: Building the Creative Studio of the Future

@@ -5,7 +5,7 @@ authorRole: "Product Designer"
 date: "2026-06-02"
 category: "Tutoriales"
 summary: "Una guía definitiva sobre cómo la segmentación semántica por IA ha transformado el recorte de imágenes. Aprende técnicas avanzadas, casos de uso reales y cómo obtener resultados de nivel profesional sin tocar Photoshop."
-image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/remove-backgrounds-ai.webp"
 ---
 
 # La nueva era de la edición de imágenes: IA al rescate

@@ -5,7 +5,7 @@ authorRole: "Frontend Developer"
 date: "2026-05-15"
 category: "Tips & Hacks"
 summary: "The most comprehensive technical guide to mastering visual resource optimization for the modern web. Next-generation formats, advanced delivery techniques, Core Web Vitals, and real strategies for achieving perfect PageSpeed scores."
-image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/advanced-optimization.webp"
 ---
 
 # Image Optimization: The Highest-ROI Investment in Web Performance

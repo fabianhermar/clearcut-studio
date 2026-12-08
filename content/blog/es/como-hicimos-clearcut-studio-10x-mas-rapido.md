@@ -5,7 +5,7 @@ authorRole: "Founder & Lead Developer"
 date: "2026-10-23"
 category: "Ingeniería y Rendimiento"
 summary: "Una autopsia técnica y accesible sobre cómo diagnosticamos tiempos de carga de 2 a 3 segundos en nuestra landing page, descubrimos un favicon accidental de 6 MB, desmantelamos un bundle monolítico con IA y convertimos ClearCut Studio en una experiencia ultrarrápida."
-image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
+image: "/blog/10x-faster-performance.webp"
 ---
 
 # De 3 Segundos a Carga Instantánea: Cómo Optimizamos ClearCut Studio y Eliminamos 35 MB de Sobrecarga Oculta

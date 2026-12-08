@@ -5,7 +5,7 @@ authorRole: "Founder & Lead Developer"
 date: "2026-10-23"
 category: "Engineering & Performance"
 summary: "A technical yet accessible post-mortem on how we diagnosed 2-3 second load times on our landing page, discovered an accidental 6 MB favicon, dismantled a monolithic AI bundle, and turned ClearCut Studio into an ultra-fast web experience."
-image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
+image: "/blog/10x-faster-performance.webp"
 ---
 
 # From 3 Seconds to Instant Load: How We Optimized ClearCut Studio and Cut 35 MB of Hidden Overhead

@@ -5,7 +5,7 @@ authorRole: "Product Designer"
 date: "2026-06-02"
 category: "Tutorials"
 summary: "A definitive guide on how AI-powered semantic segmentation has transformed image cutouts. Learn advanced techniques, real-world use cases, and how to achieve professional-level results without ever touching Photoshop."
-image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/remove-backgrounds-ai.webp"
 ---
 
 # The New Era of Image Editing: AI to the Rescue

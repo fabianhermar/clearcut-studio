@@ -5,7 +5,7 @@ authorRole: "Founder"
 date: "2026-04-20"
 category: "Novedades"
 summary: "Una mirada profunda y honesta a lo que ClearCut v2.0 traerá: modelos de IA ejecutados completamente en el navegador, nuevas herramientas de edición avanzada, y por qué la privacidad de tu trabajo creativo no es negociable."
-image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop"
+image: "/blog/updates-v2-local-ai.webp"
 ---
 
 # ClearCut v2.0: Construyendo el estudio de edición del futuro
