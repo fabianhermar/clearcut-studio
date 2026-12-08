@@ -133,4 +133,15 @@ describe("Static Security & Code-Hygiene Audit", () => {
       expect(fs.existsSync(diskPath), `Manifest icon missing on disk: ${icon.src}`).toBe(true);
     }
   });
+
+  it("ships a local 1920x1080 Open Graph image wired into both layout.tsx and page.tsx", () => {
+    const ogPath = path.join(ROOT, "public", "og-image.png");
+    expect(fs.existsSync(ogPath)).toBe(true);
+    expect(fs.statSync(ogPath).size).toBeGreaterThan(50_000);
+
+    const layoutSrc = fs.readFileSync(path.join(ROOT, "app", "[lang]", "layout.tsx"), "utf8");
+    const pageSrc = fs.readFileSync(path.join(ROOT, "app", "[lang]", "page.tsx"), "utf8");
+    expect(layoutSrc).toContain("/og-image.png");
+    expect(pageSrc).toContain("/og-image.png");
+  });
 });

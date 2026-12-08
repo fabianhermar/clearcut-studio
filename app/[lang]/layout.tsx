@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Estudio local privacy-first en tu navegador (0 bytes subidos): elimina fondos con IA, comprime a WebP/AVIF, limpia metadatos EXIF, extrae paletas CSS, genera favicons y edita activos visuales sin registros ni marcas de agua.",
   keywords:
     "eliminar fondo, remover fondo, fondo transparente, background remover, optimizador de imágenes, webp, avif, limpiar exif, generador de favicons, extraer colores, clearcut studio",
-  metadataBase: new URL("https://studio.fabianh.me"),
+  metadataBase: new URL("https://ccut.app"),
   alternates: {
     canonical: "/es",
     languages: {
@@ -43,15 +43,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    siteName: "ClearCut Studio",
     title: "ClearCut Studio — Tu Estudio Local de Imagen, Documentos y Medios",
     description:
       "Estudio local en tu navegador con 0 bytes subidos: IA WebAssembly, compresión AVIF/WebP, limpieza EXIF, paletas CSS y herramientas creativas sin marcas de agua.",
-    url: "https://studio.fabianh.me",
+    url: "https://ccut.app",
     images: [
       {
-        url: "https://res.cloudinary.com/dvjzjasfg/image/upload/v1780438455/CleanCut-OpenGraph_oabyky.png",
-        width: 1280,
-        height: 720,
+        url: "/og-image.png",
+        width: 1920,
+        height: 1080,
+        type: "image/png",
         alt: "ClearCut Studio — Estudio Local de Precisión en el Navegador",
       },
     ],
@@ -61,9 +63,7 @@ export const metadata: Metadata = {
     title: "ClearCut Studio — Tu Estudio Local de Imagen, Documentos y Medios",
     description:
       "Tu estudio local privacy-first (0 bytes subidos): recorta fondos con IA WebAssembly, optimiza a AVIF/WebP y protege tu privacidad directo en el navegador.",
-    images: [
-      "https://res.cloudinary.com/dvjzjasfg/image/upload/v1780438455/CleanCut-OpenGraph_oabyky.png",
-    ],
+    images: ["/og-image.png"],
   },
 };
 

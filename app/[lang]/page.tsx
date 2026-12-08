@@ -33,15 +33,25 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `https://studio.fabianh.me/${lang}`,
+      url: `https://ccut.app/${lang}`,
       siteName: "ClearCut Studio",
       locale: isEs ? "es_ES" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1920,
+          height: 1080,
+          type: "image/png",
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: ["/og-image.png"],
     },
   };
 }
