@@ -88,10 +88,10 @@ export function FaviconPwaLens({
               </div>
               <div className="min-w-0">
                 <div className="text-[11px] font-bold truncate">
-                  studio.fabianh.me
+                  ccut.app
                 </div>
                 <div className="text-[10px] opacity-60 font-mono truncate">
-                  https://studio.fabianh.me/{lang}
+                  https://ccut.app/{lang}
                 </div>
               </div>
             </div>

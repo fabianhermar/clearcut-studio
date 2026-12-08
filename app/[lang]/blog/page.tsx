@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Guías técnicas sobre optimización de imágenes (AVIF, WebP), privacidad EXIF, WebAssembly en el navegador y diseño de producto."
       : "Technical guides on image optimization (AVIF, WebP), EXIF privacy, in-browser WebAssembly, and product design.",
     alternates: {
-      canonical: `https://studio.fabianh.me/${lang}/blog`,
+      canonical: `https://ccut.app/${lang}/blog`,
       languages: {
-        es: "https://studio.fabianh.me/es/blog",
-        en: "https://studio.fabianh.me/en/blog",
+        es: "https://ccut.app/es/blog",
+        en: "https://ccut.app/en/blog",
       },
     },
   };

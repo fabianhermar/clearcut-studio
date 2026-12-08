@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/blog";
 
-const BASE_URL = "https://studio.fabianh.me";
+const BASE_URL = "https://ccut.app";
 const LOCALES = ["es", "en"] as const;
 const STATIC_ROUTES = [
   "",

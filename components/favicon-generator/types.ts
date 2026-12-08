@@ -26,7 +26,7 @@ export const DEFAULT_FAVICON_SETTINGS: FaviconSettings = {
   path: "/favicon/",
   appName: "ClearCut Web App",
   shortName: "ClearCut",
-  siteUrl: "studio.fabianh.me",
+  siteUrl: "ccut.app",
   display: "standalone",
   startUrl: "/",
   includeWindowsTile: true,

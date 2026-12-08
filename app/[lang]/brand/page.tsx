@@ -31,10 +31,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Manual corporativo y sistema de marca de ClearCut Studio: el estudio local privacy-first para imágenes, documentos y medios. Dirección Optical Atelier, Brand Lab SVG, tokens WCAG y arquitectura de sub-estudios."
       : "Brand manual and design system for ClearCut Studio: the privacy-first local studio for images, documents & media. Optical Atelier direction, interactive SVG Brand Lab, WCAG tokens, and sub-studio architecture.",
     alternates: {
-      canonical: `https://studio.fabianh.me/${lang}/brand`,
+      canonical: `https://ccut.app/${lang}/brand`,
       languages: {
-        es: "https://studio.fabianh.me/es/brand",
-        en: "https://studio.fabianh.me/en/brand",
+        es: "https://ccut.app/es/brand",
+        en: "https://ccut.app/en/brand",
       },
     },
   };

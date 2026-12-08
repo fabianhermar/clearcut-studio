@@ -436,7 +436,7 @@ export function FaviconSidebar({
               onChange={(e) =>
                 onSettingsChange((s) => ({ ...s, siteUrl: e.target.value }))
               }
-              placeholder="studio.fabianh.me"
+              placeholder="ccut.app"
               className="w-full text-xs font-mono bg-background border border-border rounded-lg px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>

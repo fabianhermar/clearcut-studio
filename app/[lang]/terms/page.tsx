@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Condiciones transparentes de uso de ClearCut Studio para proyectos personales y comerciales."
       : "Transparent terms of use for ClearCut Studio across personal and commercial projects.",
     alternates: {
-      canonical: `https://studio.fabianh.me/${lang}/terms`,
+      canonical: `https://ccut.app/${lang}/terms`,
       languages: {
-        es: "https://studio.fabianh.me/es/terms",
-        en: "https://studio.fabianh.me/en/terms",
+        es: "https://ccut.app/es/terms",
+        en: "https://ccut.app/en/terms",
       },
     },
   };

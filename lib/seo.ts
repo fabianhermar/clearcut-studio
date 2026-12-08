@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://studio.fabianh.me";
+export const SITE_URL = "https://ccut.app";
 
 interface LocalizedMetadataOptions {
   lang: string;

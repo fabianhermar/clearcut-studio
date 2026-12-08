@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Política de privacidad verificable de ClearCut Studio: procesamiento 100% local de imágenes en el navegador sin subidas ni rastreo de archivos."
       : "Verifiable privacy policy for ClearCut Studio: 100% in-browser local image processing with zero file uploads or tracking.",
     alternates: {
-      canonical: `https://studio.fabianh.me/${lang}/privacy`,
+      canonical: `https://ccut.app/${lang}/privacy`,
       languages: {
-        es: "https://studio.fabianh.me/es/privacy",
-        en: "https://studio.fabianh.me/en/privacy",
+        es: "https://ccut.app/es/privacy",
+        en: "https://ccut.app/en/privacy",
       },
     },
   };

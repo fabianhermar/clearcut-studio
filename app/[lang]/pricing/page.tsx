@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "ClearCut Studio es 100% gratis para procesamiento local. Conoce nuestro acceso libre, cómo apoyar el proyecto y el modelo futuro BYOK."
       : "ClearCut Studio is 100% free for local processing. Explore our free studio access, voluntary sponsorship, and upcoming BYOK transparency.",
     alternates: {
-      canonical: `https://studio.fabianh.me/${lang}/pricing`,
+      canonical: `https://ccut.app/${lang}/pricing`,
       languages: {
-        es: "https://studio.fabianh.me/es/pricing",
-        en: "https://studio.fabianh.me/en/pricing",
+        es: "https://ccut.app/es/pricing",
+        en: "https://ccut.app/en/pricing",
       },
     },
   };

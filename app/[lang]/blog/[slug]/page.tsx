@@ -35,7 +35,7 @@ export async function generateMetadata({
     title: `${post.metadata.title} | ClearCut Studio`,
     description: post.metadata.summary,
     alternates: {
-      canonical: `https://studio.fabianh.me/${lang}/blog/${slug}`,
+      canonical: `https://ccut.app/${lang}/blog/${slug}`,
     },
     openGraph: {
       title: post.metadata.title,

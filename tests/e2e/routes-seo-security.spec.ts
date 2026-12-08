@@ -83,11 +83,11 @@ test.describe("Routes, Blog, SEO & Security Headers", () => {
   test("serves valid robots.txt and sitemap.xml", async ({ request }) => {
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);
-    expect(await robotsRes.text()).toContain("Sitemap: https://studio.fabianh.me/sitemap.xml");
+    expect(await robotsRes.text()).toContain("Sitemap: https://ccut.app/sitemap.xml");
 
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
-    expect(await sitemapRes.text()).toContain("https://studio.fabianh.me/es");
+    expect(await sitemapRes.text()).toContain("https://ccut.app/es");
   });
 
   test("paginates Studio Lab to 10 items with expand/collapse toggle and renders 6 footer disciplines", async ({

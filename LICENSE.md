@@ -1,4 +1,4 @@
-Required Notice: Copyright Fabian Herrera (https://studio.fabianh.me)
+Required Notice: Copyright Fabian Herrera (https://ccut.app)
 
 # PolyForm Noncommercial License 1.0.0
 

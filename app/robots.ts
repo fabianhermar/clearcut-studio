@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://studio.fabianh.me/sitemap.xml",
-    host: "https://studio.fabianh.me",
+    sitemap: "https://ccut.app/sitemap.xml",
+    host: "https://ccut.app",
   };
 }

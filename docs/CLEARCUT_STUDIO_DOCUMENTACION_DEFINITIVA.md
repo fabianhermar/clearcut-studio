@@ -1015,7 +1015,7 @@ function ToolQuerySync({ onSync }: { onSync: (slug: ToolSlug | null) => void }) 
 
 #### Módulo 7.1.5 — `lib/tools-catalog.ts` + `lib/catalog/*` y `lib/seo.ts`
 
-- **Propósito y responsabilidad:** `lib/tools-catalog.ts` (34 líneas) re-exporta los tipos (`lib/catalog/types.ts`), las 7 herramientas activas (`active-tools.ts`) y las 9 del roadmap (`upcoming-tools.ts`), y expone `resolveToolSlug()` y `getToolBySlug()`. `lib/seo.ts` (51 líneas) centraliza `SITE_URL = "https://studio.fabianh.me"` y `buildLocalizedMetadata()`.
+- **Propósito y responsabilidad:** `lib/tools-catalog.ts` (34 líneas) re-exporta los tipos (`lib/catalog/types.ts`), las 7 herramientas activas (`active-tools.ts`) y las 9 del roadmap (`upcoming-tools.ts`), y expone `resolveToolSlug()` y `getToolBySlug()`. `lib/seo.ts` (51 líneas) centraliza `SITE_URL = "https://ccut.app"` y `buildLocalizedMetadata()`.
 - **Extracto real (`lib/tools-catalog.ts:11-34`):**
 
 ```ts
@@ -1049,11 +1049,11 @@ export function resolveToolSlug(param: string | null): ToolSlug | null {
 
 - **Propósito y responsabilidad:**
   - `app/sw.ts` (31 líneas): configura `Serwist` con `precacheEntries: self.__SW_MANIFEST`, `skipWaiting: true`, `clientsClaim: true`, `navigationPreload: true`, `runtimeCaching: defaultCache` y fallback de documentos a `/~offline`.
-  - `app/robots.ts` (13 líneas): permite `userAgent: "*"` en `/` y declara `sitemap: "https://studio.fabianh.me/sitemap.xml"`.
+  - `app/robots.ts` (13 líneas): permite `userAgent: "*"` en `/` y declara `sitemap: "https://ccut.app/sitemap.xml"`.
   - `app/sitemap.ts` (44 líneas): recorre `["es", "en"]` para las 7 rutas estáticas más `getBlogPosts(lang)` generando `alternates.languages` por cada ruta.
 - 🟢 **Junior:** `sw.ts` es el guardia offline de tu navegador; `robots.ts` y `sitemap.ts` son el mapa que le dice a Google qué páginas existen para indexarlas.
 - 🟡 **Mid:** `skipWaiting: true` + `clientsClaim: true` garantizan que una nueva versión del Service Worker tome control en cuanto se instala, evitando versiones antiguas atrapadas en caché.
-- 🔴 **Senior:** `app/robots.ts` y `app/sitemap.ts` todavía tienen `"https://studio.fabianh.me"` literal; pueden importar `SITE_URL` desde `lib/seo.ts` para tener un único punto de cambio si el dominio oficial migra a `ccut.app`.
+- 🔴 **Senior:** `app/robots.ts` y `app/sitemap.ts` todavía tienen `"https://ccut.app"` literal; pueden importar `SITE_URL` desde `lib/seo.ts` para tener un único punto de cambio si el dominio oficial migra a `ccut.app`.
 
 
 ---

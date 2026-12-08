@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Conoce la arquitectura local WebAssembly de ClearCut Studio: herramientas privadas para imágenes, documentos, medios y diseño — 0 bytes subidos."
       : "Learn about ClearCut Studio's local WebAssembly architecture: privacy-first tools for images, documents, media, and design — 0 bytes uploaded.",
     alternates: {
-      canonical: `https://studio.fabianh.me/${lang}/about`,
+      canonical: `https://ccut.app/${lang}/about`,
       languages: {
-        es: "https://studio.fabianh.me/es/about",
-        en: "https://studio.fabianh.me/en/about",
+        es: "https://ccut.app/es/about",
+        en: "https://ccut.app/en/about",
       },
     },
   };
