@@ -148,7 +148,7 @@ test.describe("Routes, Blog, SEO & Security Headers", () => {
 
     page.on("pageerror", (err) => pageErrors.push(err.message));
     page.on("response", (res) => {
-      if (res.status() >= 400 && !res.url().includes("clarity.ms")) {
+      if (res.status() >= 400 && !res.url().includes("umbral.boxode.org")) {
         failedResponses.push(`${res.status()} ${res.url()}`);
       }
     });
