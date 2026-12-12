@@ -126,7 +126,44 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ received: true });
   }
 
-  // 2. Subscription Lifecycle Sync
+  // 2. Order Refunded (automatically claw back credits granted by that order, idempotently)
+  if (eventType === "order.refunded") {
+    if (dataId) {
+      const originalKey = `polar_order_${dataId}`;
+      const { data: originalGrant } = await admin
+        .from("credit_ledger")
+        .select("user_id, delta")
+        .eq("idempotency_key", originalKey)
+        .maybeSingle();
+
+      if (originalGrant && originalGrant.delta > 0) {
+        const refundKey = `polar_refund_${dataId}`;
+        const { error } = await admin.from("credit_ledger").upsert(
+          {
+            user_id: originalGrant.user_id,
+            delta: -originalGrant.delta,
+            reason: "manual_adjustment",
+            idempotency_key: refundKey,
+            metadata: {
+              provider: "polar",
+              order_id: dataId,
+              refund_of: originalKey,
+              event: "order.refunded",
+            },
+          },
+          { onConflict: "idempotency_key", ignoreDuplicates: true }
+        );
+
+        if (error) {
+          return NextResponse.json({ error: error.message }, { status: 500 });
+        }
+      }
+    }
+
+    return NextResponse.json({ received: true });
+  }
+
+  // 3. Subscription Lifecycle Sync
   if (
     eventType === "subscription.created" ||
     eventType === "subscription.updated" ||
