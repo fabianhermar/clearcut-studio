@@ -266,10 +266,17 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Credits Card */}
         <div className="rounded-2xl bg-[#0c0e12] text-white border border-[#242936] p-6 flex flex-col justify-between space-y-5">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-white/60">
-              {isEs ? "Billetera de créditos" : "Credit Wallet"}
-            </span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-white/60">
+                {isEs ? "Billetera de créditos" : "Credit Wallet"}
+              </span>
+              {process.env.NEXT_PUBLIC_CREDITS_PURCHASE_ENABLED !== "true" && (
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[9px] font-mono font-bold uppercase tracking-wider">
+                  Experimental
+                </span>
+              )}
+            </div>
             <Coins className="w-4 h-4 text-[#58ceff]" />
           </div>
           <div>

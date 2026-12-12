@@ -58,6 +58,20 @@ export async function POST(request: NextRequest) {
   }
 
   const { productCode, lang } = parsed.data;
+
+  if (process.env.NEXT_PUBLIC_CREDITS_PURCHASE_ENABLED !== "true") {
+    return NextResponse.json(
+      {
+        error:
+          lang === "es"
+            ? "El sistema de créditos está en fase experimental y las compras están temporalmente pausadas. Puedes usar Prompt Studio gratis en modo BYOK."
+            : "The credit system is currently in experimental preview and purchases are temporarily paused. You can use Prompt Studio for free in BYOK mode.",
+        code: "CREDITS_EXPERIMENTAL_PAUSED",
+      },
+      { status: 503 }
+    );
+  }
+
   const product = getBillingProduct(productCode);
   if (!product) {
     return NextResponse.json({ error: "Unknown product" }, { status: 404 });

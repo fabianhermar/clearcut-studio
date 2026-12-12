@@ -235,12 +235,18 @@ export default function AiStreamerApp({
                     showToast(
                       "info",
                       isEn
-                        ? "Sign in to use ClearCut Credits, or stay in free BYOK mode."
-                        : "Inicia sesión para usar Créditos ClearCut, o continúa gratis en modo BYOK."
+                        ? "Credits are in experimental preview. Sign in or stay in free BYOK mode."
+                        : "Créditos en fase experimental. Inicia sesión o continúa gratis en modo BYOK."
                     );
                     return;
                   }
                   setBillingMode("credits");
+                  showToast(
+                    "info",
+                    isEn
+                      ? "Experimental Credits mode active. Providers without a server key stay free in BYOK."
+                      : "Modo Créditos (experimental) activo. Los proveedores sin llave en servidor siguen gratis en BYOK."
+                  );
                 }}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
                   billingMode === "credits"
@@ -255,6 +261,9 @@ export default function AiStreamerApp({
                     : isEn
                     ? "Credits"
                     : "Créditos"}
+                </span>
+                <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-500 text-[9px] font-bold uppercase tracking-wider">
+                  EXP
                 </span>
               </button>
               <button

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   Check,
   Coins,
+  FlaskConical,
   KeyRound,
   Loader2,
   Sparkles,
@@ -26,11 +27,14 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
   const { user } = useAuth();
   const [loadingCode, setLoadingCode] = useState<BillingProductCode | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const purchasesEnabled =
+    process.env.NEXT_PUBLIC_CREDITS_PURCHASE_ENABLED === "true";
 
   const packs = BILLING_PRODUCTS.filter((p) => p.type === "pack");
   const subscription = BILLING_PRODUCTS.find((p) => p.type === "subscription");
 
   const startCheckout = async (productCode: BillingProductCode) => {
+    if (!purchasesEnabled) return;
     setErrorMessage(null);
 
     if (!user) {
@@ -74,12 +78,20 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
 
   return (
     <div id="prompt-studio-plans" className="mb-20 scroll-mt-24">
-      <div className="grid lg:grid-cols-12 gap-6 items-end mb-8">
+      <div className="grid lg:grid-cols-12 gap-6 items-end mb-6">
         <div className="lg:col-span-7">
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-primary mb-2.5">
-            {isEs
-              ? "02 // PROMPT STUDIO · CLOUD AI OPCIONAL"
-              : "02 // PROMPT STUDIO · OPTIONAL CLOUD AI"}
+          <div className="flex flex-wrap items-center gap-2 mb-2.5">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+              {isEs
+                ? "02 // PROMPT STUDIO · CLOUD AI OPCIONAL"
+                : "02 // PROMPT STUDIO · OPTIONAL CLOUD AI"}
+            </span>
+            {!purchasesEnabled && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-600/30 text-amber-800 font-mono text-[10px] font-bold uppercase tracking-wider">
+                <FlaskConical className="w-3 h-3" aria-hidden="true" />
+                {isEs ? "Experimental · Próximamente" : "Experimental · Coming Soon"}
+              </span>
+            )}
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold font-heading text-foreground tracking-tight leading-[1.08]">
             {isEs
@@ -95,6 +107,30 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
           </p>
         </div>
       </div>
+
+      {!purchasesEnabled && (
+        <div
+          role="status"
+          className="mb-6 rounded-2xl border border-amber-600/30 bg-amber-500/10 px-5 py-4 flex items-start gap-3 text-xs sm:text-sm text-foreground font-accent"
+        >
+          <FlaskConical
+            className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div className="space-y-1">
+            <div className="font-semibold text-foreground">
+              {isEs
+                ? "Sistema de créditos en fase experimental — Compras pausadas temporalmente"
+                : "Credit system in experimental preview — Purchases temporarily paused"}
+            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              {isEs
+                ? "Estamos terminando de activar los proveedores gestionados en la nube para garantizar disponibilidad al 100% antes de abrir cobros. Mientras tanto, puedes usar todas las herramientas locales y Prompt Studio con tu propia API key (BYOK) completamente gratis."
+                : "We are finishing activation of managed cloud providers to guarantee 100% availability before opening purchases. Meanwhile, all local tools and Prompt Studio with your own API key (BYOK) are completely free."}
+            </p>
+          </div>
+        </div>
+      )}
 
       {errorMessage && (
         <div
@@ -149,12 +185,17 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
           <div className="lg:col-span-4 flex flex-col gap-2.5 relative z-10">
             <button
               type="button"
-              disabled={loadingCode !== null}
+              disabled={!purchasesEnabled || loadingCode !== null}
               onClick={() => startCheckout(subscription.code)}
-              className="w-full py-3.5 px-5 rounded-full bg-primary hover:bg-primary-hover text-white font-semibold text-sm font-accent flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
+              className="w-full py-3.5 px-5 rounded-full bg-primary hover:bg-primary-hover text-white font-semibold text-sm font-accent flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
             >
               {loadingCode === subscription.code ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
+              ) : !purchasesEnabled ? (
+                <>
+                  <FlaskConical className="w-4 h-4" />
+                  <span>{isEs ? "Próximamente (Experimental)" : "Coming soon (Experimental)"}</span>
+                </>
               ) : (
                 <>
                   <span>{isEs ? subscription.es.cta : subscription.en.cta}</span>
@@ -163,7 +204,11 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
               )}
             </button>
             <span className="text-[11px] font-mono text-white/50 text-center">
-              {isEs
+              {!purchasesEnabled
+                ? isEs
+                  ? "Compras deshabilitadas temporalmente durante la fase experimental"
+                  : "Purchases temporarily disabled during experimental preview"
+                : isEs
                 ? "Checkout seguro con impuestos incluidos vía Polar"
                 : "Secure tax-handled checkout via Polar"}
             </span>
@@ -226,9 +271,9 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
 
               <button
                 type="button"
-                disabled={loadingCode !== null}
+                disabled={!purchasesEnabled || loadingCode !== null}
                 onClick={() => startCheckout(pack.code)}
-                className={`w-full py-3 px-4 rounded-full text-sm font-semibold font-accent flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 ${
+                className={`w-full py-3 px-4 rounded-full text-sm font-semibold font-accent flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
                   pack.popular
                     ? "bg-[#0c0e12] hover:bg-primary text-white tactile-button"
                     : "bg-muted hover:bg-foreground hover:text-white text-foreground border border-border"
@@ -236,6 +281,11 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
               >
                 {isLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
+                ) : !purchasesEnabled ? (
+                  <>
+                    <FlaskConical className="w-3.5 h-3.5" />
+                    <span>{isEs ? "Próximamente" : "Coming soon"}</span>
+                  </>
                 ) : (
                   <>
                     <span>{copy.cta}</span>

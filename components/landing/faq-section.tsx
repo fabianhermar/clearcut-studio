@@ -170,8 +170,27 @@ const FAQ_ENTRIES: FaqEntry[] = [
     highlightEn: "Local AES-256-GCM + PBKDF2 vault · Zero remote storage",
   },
   {
-    id: "full-suite-disciplines",
+    id: "optional-credits-subscription",
     number: "08",
+    category: "ai",
+    tagEs: "CRÉDITOS Y PRO // EXPERIMENTAL · OPCIONAL",
+    tagEn: "CREDITS & PRO // EXPERIMENTAL · OPTIONAL",
+    qEs: "¿Es obligatorio pagar una suscripción o comprar créditos para usar Prompt Studio?",
+    qEn: "Do I have to pay for a subscription or buy credits to use Prompt Studio?",
+    aEs: [
+      "No, en absoluto. Todas las herramientas locales de ClearCut Studio son 100% gratuitas para siempre, y Prompt Studio también sigue siendo completamente gratis en modo BYOK si prefieres conectar tu propia API key sin intermediarios.",
+      "El nuevo sistema de paquetes de créditos prepago y la suscripción opcional ClearCut Pro se encuentran actualmente en fase experimental (con compras pausadas hasta su activación completa) y existen únicamente como una alternativa cómoda para quienes no desean sacar sus propias API keys o no saben cómo configurarlas en cada proveedor de IA.",
+    ],
+    aEn: [
+      "Not at all. Every local tool in ClearCut Studio is 100% free forever, and Prompt Studio also remains completely free in BYOK mode if you prefer connecting your own API keys directly.",
+      "The new prepaid credit packs and optional ClearCut Pro subscription are currently in experimental preview (with purchases paused until full rollout) and exist solely as a convenient alternative for users who prefer not to obtain or configure their own API keys across multiple AI providers.",
+    ],
+    highlightEs: "100% opcional · Fase experimental · BYOK sigue siendo gratis",
+    highlightEn: "100% optional · Experimental preview · BYOK stays free",
+  },
+  {
+    id: "full-suite-disciplines",
+    number: "09",
     category: "suite",
     tagEs: "ESTUDIO // 6 DISCIPLINAS",
     tagEn: "STUDIO // 6 DISCIPLINES",
@@ -190,7 +209,7 @@ const FAQ_ENTRIES: FaqEntry[] = [
   },
   {
     id: "studio-lab-releases",
-    number: "09",
+    number: "10",
     category: "suite",
     tagEs: "STUDIO LAB // HOJA DE RUTA",
     tagEn: "STUDIO LAB // ROADMAP",
@@ -209,7 +228,7 @@ const FAQ_ENTRIES: FaqEntry[] = [
   },
   {
     id: "chained-local-workflows",
-    number: "10",
+    number: "11",
     category: "suite",
     tagEs: "FLUJOS // MISMA PWA",
     tagEn: "WORKFLOWS // SINGLE PWA",
