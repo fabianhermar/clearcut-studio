@@ -7,6 +7,10 @@ import {
   type ClearCutLogoVariant,
 } from "@/components/studio/clearcut-logo";
 import {
+  ClearCutSubBrandLogo,
+  type ClearCutSubBrandId,
+} from "@/components/studio/clearcut-subbrand-logo";
+import {
   Download,
   Copy,
   Check,
@@ -17,6 +21,7 @@ import {
 } from "lucide-react";
 
 type SurfacePreset = "paper" | "white" | "darkroom" | "checker" | "cobalt";
+type BrandSelection = "studio" | ClearCutSubBrandId;
 
 const SURFACE_CLASSES: Record<SurfacePreset, string> = {
   paper: "bg-[#f4f3ef] studio-grid",
@@ -26,68 +31,124 @@ const SURFACE_CLASSES: Record<SurfacePreset, string> = {
   cobalt: "bg-[#1e40ff]",
 };
 
-const DOWNLOAD_ASSETS = [
+const BRAND_OPTIONS: {
+  id: BrandSelection;
+  short: string;
+  full: string;
+  code: string;
+}[] = [
+  { id: "studio", short: "Studio", full: "ClearCut Studio", code: "00" },
+  { id: "photo", short: "Photo", full: "ClearCut Photo", code: "01" },
+  { id: "docs", short: "Docs", full: "ClearCut Docs", code: "02" },
+  { id: "media", short: "Media", full: "ClearCut Media", code: "03" },
+  { id: "design", short: "Design", full: "ClearCut Design", code: "04" },
+  { id: "dev", short: "Dev", full: "ClearCut Dev", code: "05" },
+];
+
+const MATRIX_PRESETS = [
   {
     id: "full-light",
-    file: "/logos/clearcut-logo.svg",
-    filename: "clearcut-logo.svg",
     variant: "full" as ClearCutLogoVariant,
     theme: "light" as ClearCutLogoTheme,
     surface: "bg-card border-border",
     titleEs: "Principal · Fondo Claro",
     titleEn: "Primary · Light Surface",
-    spec: "460 × 128 · Full Color SVG",
+    specFull: "Full Color SVG",
+    dark: false,
   },
   {
     id: "full-dark",
-    file: "/logos/clearcut-logo-dark.svg",
-    filename: "clearcut-logo-dark.svg",
     variant: "full" as ClearCutLogoVariant,
     theme: "dark" as ClearCutLogoTheme,
     surface: "bg-darkroom border-white/10",
     titleEs: "Principal · Darkroom",
     titleEn: "Primary · Darkroom",
-    spec: "460 × 128 · Darkroom SVG",
+    specFull: "Darkroom SVG",
     dark: true,
   },
   {
-    id: "icon",
-    file: "/logos/clearcut-icon.svg",
-    filename: "clearcut-icon.svg",
+    id: "icon-color",
     variant: "icon" as ClearCutLogoVariant,
     theme: "light" as ClearCutLogoTheme,
     surface: "bg-card border-border",
-    titleEs: "Isotipo · App & Favicon",
-    titleEn: "Isotype · App & Favicon",
-    spec: "128 × 128 · Standalone SVG",
+    titleEs: "Isotipo · Sin Texto",
+    titleEn: "Isotype · Mark Only",
+    specFull: "128 × 128 · Standalone SVG",
+    dark: false,
   },
   {
     id: "mono-dark",
-    file: "/logos/clearcut-logo-mono-dark.svg",
-    filename: "clearcut-logo-mono-dark.svg",
     variant: "full" as ClearCutLogoVariant,
     theme: "mono-dark" as ClearCutLogoTheme,
     surface: "bg-card border-border",
-    titleEs: "Monocromático Obsidian",
-    titleEn: "Monochrome Obsidian",
-    spec: "460 × 128 · 1-Ink #0C0E12",
+    titleEs: "Monocromático Negro",
+    titleEn: "Monochrome Black",
+    specFull: "1-Ink #0C0E12 SVG",
+    dark: false,
   },
   {
     id: "mono-light",
-    file: "/logos/clearcut-logo-mono-light.svg",
-    filename: "clearcut-logo-mono-light.svg",
     variant: "full" as ClearCutLogoVariant,
     theme: "mono-light" as ClearCutLogoTheme,
     surface: "bg-darkroom border-white/10",
     titleEs: "Monocromático Blanco",
     titleEn: "Monochrome White",
-    spec: "460 × 128 · 1-Ink #FFFFFF",
+    specFull: "1-Ink #FFFFFF SVG",
     dark: true,
+  },
+  {
+    id: "icon-mono-dark",
+    variant: "icon" as ClearCutLogoVariant,
+    theme: "mono-dark" as ClearCutLogoTheme,
+    surface: "bg-card border-border",
+    titleEs: "Isotipo · Monocromático",
+    titleEn: "Isotype · Monochrome",
+    specFull: "128 × 128 · 1-Ink SVG",
+    dark: false,
   },
 ];
 
+function renderBrandSvg(
+  brand: BrandSelection,
+  variant: ClearCutLogoVariant,
+  theme: ClearCutLogoTheme,
+  className: string
+) {
+  if (brand === "studio") {
+    return <ClearCutLogo variant={variant} theme={theme} className={className} />;
+  }
+  return (
+    <ClearCutSubBrandLogo
+      brand={brand}
+      variant={variant}
+      theme={theme}
+      className={className}
+    />
+  );
+}
+
+function serializeSvgElement(svgEl: SVGSVGElement | null): string | null {
+  if (!svgEl) return null;
+  const clone = svgEl.cloneNode(true) as SVGSVGElement;
+  clone.removeAttribute("class");
+  clone.removeAttribute("style");
+  const serializer = new XMLSerializer();
+  return serializer.serializeToString(clone);
+}
+
+function triggerSvgDownload(markup: string, filename: string) {
+  const blob = new Blob([markup], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
   const isEs = lang === "es";
+  const [selectedBrand, setSelectedBrand] = useState<BrandSelection>("studio");
   const [variant, setVariant] = useState<ClearCutLogoVariant>("full");
   const [theme, setTheme] = useState<ClearCutLogoTheme>("light");
   const [surface, setSurface] = useState<SurfacePreset>("paper");
@@ -95,9 +156,15 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
   const [heightPx, setHeightPx] = useState(72);
   const [copiedSvg, setCopiedSvg] = useState(false);
   const [exportingPng, setExportingPng] = useState(false);
+
+  const labContainerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const matrixCardRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const isDarkSurface = surface === "darkroom" || surface === "cobalt";
+  const brandSlug = selectedBrand === "studio" ? "clearcut" : `clearcut-${selectedBrand}`;
+  const activeBrandMeta =
+    BRAND_OPTIONS.find((b) => b.id === selectedBrand) ?? BRAND_OPTIONS[0];
 
   const handleSurfaceChange = (next: SurfacePreset) => {
     setSurface(next);
@@ -111,13 +178,8 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
   };
 
   const getSerializedSvg = (): string | null => {
-    const svgEl = stageRef.current?.querySelector("svg");
-    if (!svgEl) return null;
-    const clone = svgEl.cloneNode(true) as SVGSVGElement;
-    clone.removeAttribute("class");
-    clone.removeAttribute("style");
-    const serializer = new XMLSerializer();
-    return serializer.serializeToString(clone);
+    const svgEl = stageRef.current?.querySelector("svg") ?? null;
+    return serializeSvgElement(svgEl);
   };
 
   const handleCopySvg = async () => {
@@ -135,13 +197,7 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
   const handleDownloadCurrentSvg = () => {
     const markup = getSerializedSvg();
     if (!markup) return;
-    const blob = new Blob([markup], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `clearcut-${variant}-${theme}.svg`;
-    a.click();
-    URL.revokeObjectURL(url);
+    triggerSvgDownload(markup, `${brandSlug}-${variant}-${theme}.svg`);
   };
 
   const handleDownloadPng4x = async () => {
@@ -172,7 +228,7 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
         const pngUrl = canvas.toDataURL("image/png");
         const a = document.createElement("a");
         a.href = pngUrl;
-        a.download = `clearcut-${variant}-${theme}-4x.png`;
+        a.download = `${brandSlug}-${variant}-${theme}-4x.png`;
         a.click();
       }
       URL.revokeObjectURL(url);
@@ -183,10 +239,71 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
     }
   };
 
+  const handleDownloadMatrixCard = (presetId: string, filename: string) => {
+    const container = matrixCardRefs.current[presetId];
+    const svgEl = container?.querySelector("svg") ?? null;
+    const markup = serializeSvgElement(svgEl);
+    if (!markup) return;
+    triggerSvgDownload(markup, filename);
+  };
+
+  const inspectInLab = (
+    brand: BrandSelection,
+    nextVariant: ClearCutLogoVariant = "full",
+    nextTheme: ClearCutLogoTheme = "light"
+  ) => {
+    setSelectedBrand(brand);
+    setVariant(nextVariant);
+    setTheme(nextTheme);
+    if (nextTheme === "dark" || nextTheme === "mono-light") {
+      setSurface("darkroom");
+    } else {
+      setSurface("paper");
+    }
+    labContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="space-y-6">
+    <div ref={labContainerRef} className="space-y-8 scroll-mt-28">
       {/* Interactive Enterprise Brand Lab */}
       <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-soft">
+        {/* Brand Selector Bar */}
+        <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-border bg-card flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              {isEs ? "IDENTIDAD ACTIVA" : "ACTIVE IDENTITY"}
+            </span>
+          </div>
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="tablist"
+            aria-label={isEs ? "Seleccionar marca" : "Select brand"}
+          >
+            {BRAND_OPTIONS.map((b) => {
+              const active = selectedBrand === b.id;
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedBrand(b.id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors cursor-pointer border ${
+                    active
+                      ? "bg-foreground text-white border-foreground"
+                      : "bg-muted/40 text-muted-foreground border-border hover:text-foreground hover:bg-muted"
+                  }`}
+                >
+                  <span className={active ? "text-white/60" : "text-muted-foreground/60"}>
+                    {b.code}
+                  </span>
+                  <span>{b.short}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Control Bar */}
         <div className="p-4 sm:p-5 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -220,8 +337,8 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
                 [
                   { id: "light", es: "Claro", en: "Light" },
                   { id: "dark", es: "Darkroom", en: "Darkroom" },
-                  { id: "mono-dark", es: "Mono Dark", en: "Mono Dark" },
-                  { id: "mono-light", es: "Mono Light", en: "Mono Light" },
+                  { id: "mono-dark", es: "Mono Negro", en: "Mono Black" },
+                  { id: "mono-light", es: "Mono Blanco", en: "Mono White" },
                 ] as const
               ).map((t) => (
                 <button
@@ -295,7 +412,7 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
               isDarkSurface ? "text-white/45" : "text-foreground/45"
             }`}
           >
-            {`LIVE VIEWPORT // ${variant.toUpperCase()} · ${theme.toUpperCase()}`}
+            {`LIVE VIEWPORT // ${activeBrandMeta.full.toUpperCase()} · ${variant.toUpperCase()} · ${theme.toUpperCase()}`}
           </div>
           <div
             className={`absolute top-4 right-4 font-mono text-[10px] uppercase tracking-widest tabular-nums ${
@@ -309,7 +426,6 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
           <div className="relative inline-flex items-center justify-center max-w-full">
             {showGrid && (
               <>
-                {/* Outer 1x Clearspace Box */}
                 <div
                   className={`absolute -inset-6 sm:-inset-8 border border-dashed pointer-events-none ${
                     isDarkSurface ? "border-sky-400/45" : "border-primary/45"
@@ -326,14 +442,12 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
                     1x SAFE ZONE
                   </span>
                 </div>
-                {/* Tight Bounding Box */}
                 <div
                   className={`absolute inset-0 border pointer-events-none ${
                     isDarkSurface ? "border-white/20" : "border-foreground/20"
                   }`}
                   aria-hidden="true"
                 />
-                {/* Crosshair Centerlines */}
                 <div
                   className={`absolute left-1/2 -top-10 -bottom-10 w-px pointer-events-none ${
                     isDarkSurface ? "bg-sky-400/20" : "bg-primary/20"
@@ -350,12 +464,12 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
             )}
 
             <div ref={stageRef} className="brand-lab-stage max-w-full flex items-center justify-center">
-              <ClearCutLogo
-                variant={variant}
-                theme={theme}
-                className="w-auto max-w-full transition-all duration-150"
-                // Controlled optical scale via inline style
-              />
+              {renderBrandSvg(
+                selectedBrand,
+                variant,
+                theme,
+                "w-auto max-w-full transition-all duration-150"
+              )}
               <style>{`
                 .brand-lab-stage svg { height: ${
                   variant === "stacked" ? Math.round(heightPx * 1.45) : heightPx
@@ -363,7 +477,6 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
               `}</style>
             </div>
           </div>
-          {/* Apply height reliably via wrapper class */}
           <div className="sr-only" />
         </div>
 
@@ -430,56 +543,81 @@ export function BrandLogoPlayground({ lang = "es" }: { lang?: string }) {
         </div>
       </div>
 
-      {/* Complete Official Asset Matrix */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {DOWNLOAD_ASSETS.map((asset) => (
-          <div
-            key={asset.id}
-            className={`p-6 rounded-2xl border flex flex-col justify-between gap-6 min-h-[185px] ${asset.surface}`}
-          >
-            <div className="flex-1 flex items-center justify-center py-2">
-              <ClearCutLogo
-                variant={asset.variant}
-                theme={asset.theme}
-                className={asset.variant === "icon" ? "h-16 w-16" : "h-11 w-auto max-w-full"}
-              />
-            </div>
-            <div
-              className={`pt-4 border-t flex items-center justify-between gap-2 ${
-                asset.dark ? "border-white/10" : "border-border/70"
-              }`}
-            >
-              <div className="min-w-0">
-                <p
-                  className={`text-xs font-heading font-bold truncate ${
-                    asset.dark ? "text-white" : "text-foreground"
-                  }`}
-                >
-                  {isEs ? asset.titleEs : asset.titleEn}
-                </p>
-                <p
-                  className={`font-mono text-[10px] truncate mt-0.5 ${
-                    asset.dark ? "text-slate-400" : "text-muted-foreground"
-                  }`}
-                >
-                  {asset.spec}
-                </p>
-              </div>
-              <a
-                href={asset.file}
-                download={asset.filename}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold transition-colors shrink-0 ${
-                  asset.dark
-                    ? "bg-white/10 hover:bg-white hover:text-darkroom text-white"
-                    : "bg-muted hover:bg-foreground hover:text-white text-foreground"
-                }`}
+      {/* Official Asset Matrix for Active Identity */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            {isEs
+              ? `MATRIZ VECTORIAL // ${activeBrandMeta.full.toUpperCase()}`
+              : `VECTOR ASSET MATRIX // ${activeBrandMeta.full.toUpperCase()}`}
+          </p>
+          <span className="font-mono text-[11px] text-muted-foreground">
+            {isEs ? "6 variantes oficiales · SVG directo" : "6 official variants · Direct SVG"}
+          </span>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {MATRIX_PRESETS.map((asset) => {
+            const filename = `${brandSlug}-${asset.variant}-${asset.theme}.svg`;
+            return (
+              <div
+                key={`${selectedBrand}-${asset.id}`}
+                className={`p-6 rounded-2xl border flex flex-col justify-between gap-6 min-h-[185px] ${asset.surface}`}
               >
-                <Download className="w-3 h-3" aria-hidden="true" />
-                <span>SVG</span>
-              </a>
-            </div>
-          </div>
-        ))}
+                <button
+                  type="button"
+                  onClick={() => inspectInLab(selectedBrand, asset.variant, asset.theme)}
+                  ref={(el) => {
+                    matrixCardRefs.current[asset.id] = el;
+                  }}
+                  className="flex-1 flex items-center justify-center py-2 cursor-pointer"
+                  title={isEs ? "Inspeccionar en el Brand Lab" : "Inspect in Brand Lab"}
+                >
+                  {renderBrandSvg(
+                    selectedBrand,
+                    asset.variant,
+                    asset.theme,
+                    asset.variant === "icon" ? "h-16 w-16" : "h-11 w-auto max-w-full"
+                  )}
+                </button>
+                <div
+                  className={`pt-4 border-t flex items-center justify-between gap-2 ${
+                    asset.dark ? "border-white/10" : "border-border/70"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p
+                      className={`text-xs font-heading font-bold truncate ${
+                        asset.dark ? "text-white" : "text-foreground"
+                      }`}
+                    >
+                      {isEs ? asset.titleEs : asset.titleEn}
+                    </p>
+                    <p
+                      className={`font-mono text-[10px] truncate mt-0.5 ${
+                        asset.dark ? "text-slate-400" : "text-muted-foreground"
+                      }`}
+                    >
+                      {asset.specFull}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadMatrixCard(asset.id, filename)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold transition-colors shrink-0 cursor-pointer ${
+                      asset.dark
+                        ? "bg-white/10 hover:bg-white hover:text-darkroom text-white"
+                        : "bg-muted hover:bg-foreground hover:text-white text-foreground"
+                    }`}
+                  >
+                    <Download className="w-3 h-3" aria-hidden="true" />
+                    <span>SVG</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

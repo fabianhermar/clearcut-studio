@@ -3,6 +3,10 @@ import { Footer } from "@/components/landing/footer";
 import { BrandSwatches } from "@/components/studio/brand-swatches";
 import { BrandLogoPlayground } from "@/components/studio/brand-logo-playground";
 import { ClearCutLogo } from "@/components/studio/clearcut-logo";
+import {
+  ClearCutSubBrandLogo,
+  type ClearCutSubBrandId,
+} from "@/components/studio/clearcut-subbrand-logo";
 import { getDictionary, Locale } from "@/lib/dictionaries";
 import {
   ShieldCheck,
@@ -65,79 +69,96 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
         { id: "surfaces", label: "07 Surfaces" },
       ];
 
-  const subStudios = isEs
+  const subStudios: Array<{
+    id: ClearCutSubBrandId;
+    code: string;
+    name: string;
+    status: string;
+    scope: string;
+    motto: string;
+  }> = isEs
     ? [
         {
+          id: "photo",
           code: "01",
           name: "ClearCut Photo",
-          icon: Camera,
           status: "Activo",
+          motto: "Óptica & Precisión",
           scope: "Recorte con IA, compresión WASM, limpieza EXIF, foto de pasaporte y laboratorio de color.",
         },
         {
+          id: "docs",
           code: "02",
           name: "ClearCut Docs",
-          icon: FileText,
           status: "Expansión",
+          motto: "Documentos Privados",
           scope: "Suite PDF local, escáner de documentos y pizarrones, OCR en el navegador y firma privada.",
         },
         {
+          id: "media",
           code: "03",
           name: "ClearCut Media",
-          icon: Film,
           status: "Expansión",
+          motto: "Video & Audio Local",
           scope: "Recorte y compresión de video corto, extracción de fotogramas, audio limpio y grabador local.",
         },
         {
+          id: "design",
           code: "04",
           name: "ClearCut Design",
-          icon: Palette,
           status: "Activo",
+          motto: "Taller Visual",
           scope: "Degradados CSS, encuadre 3D, mockups, marcas de agua, vectorización y códigos QR estáticos.",
         },
         {
+          id: "dev",
           code: "05",
           name: "ClearCut Dev",
-          icon: Code2,
           status: "Activo",
-          scope: "Favicons PWA, Prompt Studio BYOK, Open Graph, capturas de código y utilidades técnicas.",
+          motto: "Ingeniería & Latent",
+          scope: "Favicons PWA, Latent BYOK, Open Graph, capturas de código y utilidades técnicas.",
         },
       ]
     : [
         {
+          id: "photo",
           code: "01",
           name: "ClearCut Photo",
-          icon: Camera,
           status: "Active",
+          motto: "Optics & Precision",
           scope: "On-device AI cutout, WASM compression, EXIF sanitization, ID photos, and color darkroom.",
         },
         {
+          id: "docs",
           code: "02",
           name: "ClearCut Docs",
-          icon: FileText,
           status: "Expanding",
+          motto: "Private Documents",
           scope: "Private PDF suite, document & whiteboard scanner, in-browser OCR, and local signing.",
         },
         {
+          id: "media",
           code: "03",
           name: "ClearCut Media",
-          icon: Film,
           status: "Expanding",
+          motto: "Local Video & Audio",
           scope: "Short video trim & compression, HD frame grabber, audio cleanup, and local screen recorder.",
         },
         {
+          id: "design",
           code: "04",
           name: "ClearCut Design",
-          icon: Palette,
           status: "Active",
+          motto: "Visual Atelier",
           scope: "CSS gradients, 3D framing, device mockups, watermarking, vectorization, and static QR codes.",
         },
         {
+          id: "dev",
           code: "05",
           name: "ClearCut Dev",
-          icon: Code2,
           status: "Active",
-          scope: "PWA favicons, BYOK Prompt Studio, Open Graph cards, code snapshots, and developer utilities.",
+          motto: "Engineering & Latent",
+          scope: "PWA favicons, BYOK Latent, Open Graph cards, code snapshots, and developer utilities.",
         },
       ];
 
@@ -499,36 +520,66 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
                     : "Students · Photographers · Designers · Devs · Everyday use"}
                 </span>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {subStudios.map((studio) => {
-                  const Icon = studio.icon;
                   const isActive = studio.status === "Activo" || studio.status === "Active";
                   return (
                     <div
                       key={studio.code}
-                      className="p-4 rounded-2xl bg-muted/40 border border-border flex flex-col justify-between gap-3"
+                      className="rounded-2xl bg-background border border-border overflow-hidden flex flex-col justify-between shadow-2xs hover:border-foreground/25 transition-all"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-background border border-border text-primary">
-                          <Icon className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                        <span
-                          className={`font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
-                            isActive
-                              ? "bg-emerald-500/10 text-emerald-800 border-emerald-600/20"
-                              : "bg-primary/10 text-primary border-primary/20"
-                          }`}
-                        >
-                          {studio.status}
-                        </span>
-                      </div>
-                      <div>
-                        <div className="font-heading font-bold text-sm text-foreground mb-1">
-                          {studio.name}
+                      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div className="space-y-4">
+                          {/* Code + Status */}
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              {studio.code}
+                            </span>
+                            <span
+                              className={`font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                                isActive
+                                  ? "bg-emerald-500/10 text-emerald-800 border-emerald-600/20"
+                                  : "bg-primary/10 text-primary border-primary/20"
+                              }`}
+                            >
+                              {studio.status}
+                            </span>
+                          </div>
+
+                          {/* Dual Specimen Stage: Light Full Lockup + Darkroom Isotype */}
+                          <div className="grid grid-cols-12 gap-2 items-stretch">
+                            <div className="col-span-8 rounded-xl bg-card border border-border p-3 flex items-center justify-center min-h-[76px]">
+                              <ClearCutSubBrandLogo
+                                brand={studio.id}
+                                variant="full"
+                                theme="light"
+                                className="h-10 w-auto max-w-full"
+                              />
+                            </div>
+                            <div className="col-span-4 rounded-xl bg-[#0c0e12] border border-[#242936] p-2.5 flex items-center justify-center min-h-[76px]">
+                              <ClearCutSubBrandLogo
+                                brand={studio.id}
+                                variant="icon"
+                                theme="dark"
+                                className="h-11 w-11"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <div className="flex items-baseline justify-between gap-2 mb-1">
+                              <div className="font-heading font-bold text-base text-foreground">
+                                {studio.name}
+                              </div>
+                              <span className="font-mono text-[10px] text-muted-foreground">
+                                {studio.motto}
+                              </span>
+                            </div>
+                            <p className="text-xs text-muted-foreground leading-relaxed font-accent">
+                              {studio.scope}
+                            </p>
+                          </div>
                         </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed font-accent">
-                          {studio.scope}
-                        </p>
                       </div>
                     </div>
                   );
@@ -553,6 +604,14 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
                   ? "Tanto el isotipo como el wordmark geométrico están trazados al 100 % en curvas Bézier (<path>), sin dependencia de fuentes instaladas."
                   : "Both the isotype and geometric wordmark are 100% outlined Bézier <path> geometry—rendering identically everywhere with zero font dependencies."}
               </p>
+              <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-xs font-mono text-primary">
+                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {isEs
+                    ? "Usa los botones superiores del Lab (Studio · Photo · Docs · Media · Design · Dev) para alternar entre los 6 logotipos y ver sus 6 variantes."
+                    : "Use the Lab selector pills (Studio · Photo · Docs · Media · Design · Dev) to switch across all 6 logos and inspect their 6 variants."}
+                </span>
+              </div>
             </div>
             <BrandLogoPlayground lang={lang} />
           </section>
@@ -843,8 +902,8 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
                 </span>
                 <p className="text-sm sm:text-base text-foreground leading-relaxed font-accent">
                   {isEs
-                    ? "ClearCut Studio es una suite web de precisión para producción visual, optimización de imágenes y generación creativa BYOK. Combina ejecución local en navegador (WebAssembly y Canvas API) con privacidad verificable y exportaciones sin marcas de agua."
-                    : "ClearCut Studio is a precision web suite for visual production, image optimization, and BYOK creative generation. It combines on-device browser execution (WebAssembly and Canvas API) with verifiable privacy and watermark-free exports."}
+                    ? "ClearCut Studio (ccut.app) es un estudio web independiente, gratuito y privacy-first que reúne cinco disciplinas digitales —Photo, Docs, Media, Design y Dev— en un solo entorno de precisión ejecutado directamente en el navegador mediante WebAssembly y APIs nativas, sin subir archivos a servidores ni imponer marcas de agua. Diseñado para creadores, diseñadores, fotógrafos, estudiantes y equipos de ingeniería, integra además a Latent, su estudio opcional de IA generativa multi-proveedor (en modo BYOK o créditos gestionados) para producción visual y multimedia de nueva generación."
+                    : "ClearCut Studio (ccut.app) is an independent, free, privacy-first web studio uniting five digital disciplines—Photo, Docs, Media, Design, and Dev—inside a single precision workspace powered directly in the browser via WebAssembly and native APIs, with zero mandatory server uploads and watermark-free exports. Built for creators, designers, photographers, students, and engineering teams, it also features Latent, its optional multi-provider generative AI studio (supporting BYOK or managed credits) for next-generation visual and multimedia production."}
                 </p>
               </div>
               <a
