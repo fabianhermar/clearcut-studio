@@ -1,0 +1,6 @@
+# ClearCut Studio — Security Vulnerability Disclosure (RFC 9116)
+Contact: mailto:support@ccut.app
+Expires: 2027-12-11T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://ccut.app/.well-known/security.txt
+Policy: https://ccut.app/en/privacy
