@@ -17,6 +17,7 @@ export const RESOLUTION_TIERS: Array<{
   { id: "1K", label: "1K", pxHint: "1024px" },
   { id: "2K", label: "2K", pxHint: "2048px" },
   { id: "4K", label: "4K", pxHint: "4096px" },
+  { id: "8K", label: "8K", pxHint: "8192px" },
 ];
 
 export const ASPECT_RATIO_OPTIONS: Array<{
@@ -125,7 +126,15 @@ export function getDimensionsForRatio(
 ): { width: number; height: number } {
   const found = ASPECT_RATIO_OPTIONS.find((r) => r.id === ratio) || ASPECT_RATIO_OPTIONS[0];
   const scale =
-    resolution === "0.5K" ? 0.5 : resolution === "2K" ? 1.5 : resolution === "4K" ? 2 : 1;
+    resolution === "0.5K"
+      ? 0.5
+      : resolution === "2K"
+      ? 2
+      : resolution === "4K"
+      ? 4
+      : resolution === "8K"
+      ? 8
+      : 1;
   return {
     width: Math.round((found.w * scale) / 64) * 64,
     height: Math.round((found.h * scale) / 64) * 64,

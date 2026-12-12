@@ -568,7 +568,7 @@ export function CreateImagePanel({
                 MAX {imageSpec.resolutions[imageSpec.resolutions.length - 1]}
               </span>
             </div>
-            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-background border border-border">
+            <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-background border border-border">
               {RESOLUTION_TIERS.map((tier) => {
                 const supported = imageSpec.resolutions.includes(tier.id);
                 const active = resolution === tier.id;

@@ -131,16 +131,16 @@ test.describe("Studio Tools E2E Workflows", () => {
     await expect(page.getByText(/Genera Lotes de Imágenes en Streaming/i)).toBeVisible();
 
     // Open grouped Model Selector Modal and verify provider/family sections + image resolution locking
-    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeDisabled();
-    await page.getByRole("button", { name: /Nano Banana 2/i }).click();
+    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeEnabled();
+    await page.getByRole("button", { name: /Nano Banana 3/i }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(page.getByText(/01 \/\/ Google · Nano Banana/i)).toBeVisible();
     await expect(page.getByText(/OpenAI · GPT Image/i)).toBeVisible();
     await expect(page.getByText(/Black Forest Labs · FLUX/i)).toBeVisible();
     await expect(page.getByText(/ByteDance · Seedream/i)).toBeVisible();
     await expect(page.getByText(/Midjourney · Custom API/i)).toBeVisible();
-    await page.getByRole("option", { name: /Nano Banana Pro/i }).click();
-    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeEnabled();
+    await page.getByRole("option", { name: /Nano Banana 2 \(Gemini 3\.1 Flash Image\)/i }).click();
+    await expect(page.getByRole("button", { name: "4K", exact: true })).toBeDisabled();
 
     // Switch to Session Library, load the 4 demo assets, and verify click-to-open + click-image-to-close lightbox
     await page.getByRole("button", { name: /Sesión Local/i }).first().click();

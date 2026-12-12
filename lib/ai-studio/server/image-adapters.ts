@@ -37,7 +37,102 @@ function getOpenAiSize(aspectRatio: AspectRatioPreset): "1024x1024" | "1536x1024
   return opt?.openAiSize || "1024x1024";
 }
 
-function getFalImageSize(aspectRatio: AspectRatioPreset): string {
+function clampDimensionsToMaxEdge(
+  width: number,
+  height: number,
+  maxEdge: number,
+  multipleOf = 64
+): { width: number; height: number } {
+  const longest = Math.max(width, height);
+  if (longest <= maxEdge) {
+    return {
+      width: Math.max(multipleOf, Math.round(width / multipleOf) * multipleOf),
+      height: Math.max(multipleOf, Math.round(height / multipleOf) * multipleOf),
+    };
+  }
+  const factor = maxEdge / longest;
+  return {
+    width: Math.max(multipleOf, Math.round((width * factor) / multipleOf) * multipleOf),
+    height: Math.max(multipleOf, Math.round((height * factor) / multipleOf) * multipleOf),
+  };
+}
+
+/**
+ * Reads actual pixel dimensions from PNG or JPEG binary buffers so the UI
+ * reports the true resolution returned by the upstream AI provider.
+ */
+function readImageDimensionsFromBuffer(
+  buf: Buffer
+): { width: number; height: number } | null {
+  if (buf.length < 24) return null;
+
+  // PNG signature: 89 50 4E 47 0D 0A 1A 0A -> IHDR width/height at bytes 16..23
+  if (
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47
+  ) {
+    const w = buf.readUInt32BE(16);
+    const h = buf.readUInt32BE(20);
+    if (w > 0 && h > 0 && w < 32768 && h < 32768) {
+      return { width: w, height: h };
+    }
+  }
+
+  // JPEG SOI: FF D8 -> scan SOF0/SOF2 markers
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < buf.length) {
+      if (buf[offset] !== 0xff) break;
+      const marker = buf[offset + 1];
+      offset += 2;
+      if (marker === 0xd9 || marker === 0xda) break;
+      const length = buf.readUInt16BE(offset);
+      if (length < 2 || offset + length > buf.length) break;
+      if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+        const h = buf.readUInt16BE(offset + 3);
+        const w = buf.readUInt16BE(offset + 5);
+        if (w > 0 && h > 0 && w < 32768 && h < 32768) {
+          return { width: w, height: h };
+        }
+        break;
+      }
+      offset += length;
+    }
+  }
+
+  return null;
+}
+
+function getRealDimensionsFromDataUrl(
+  dataUrl: string,
+  fallbackW: number,
+  fallbackH: number
+): { width: number; height: number } {
+  try {
+    const { base64 } = stripDataUrlPrefix(dataUrl);
+    // Only decode the first ~32KB (more than enough for PNG IHDR or JPEG SOF)
+    const headerSlice = base64.slice(0, 44_000);
+    const buf = Buffer.from(headerSlice, "base64");
+    const parsed = readImageDimensionsFromBuffer(buf);
+    if (parsed) return parsed;
+  } catch {
+    // Fallback to requested dimensions
+  }
+  return { width: fallbackW, height: fallbackH };
+}
+
+function getFalImageSize(
+  aspectRatio: AspectRatioPreset,
+  resolution: ResolutionTier,
+  width: number,
+  height: number
+): string | { width: number; height: number } {
+  // For 0.5K, 2K, 4K, 8K pass explicit pixel dimensions so Fal/Seedream/FLUX honor the chosen resolution
+  if (resolution !== "1K") {
+    return clampDimensionsToMaxEdge(width, height, 4096, 64);
+  }
   switch (aspectRatio) {
     case "1:1":
       return "square_hd";
@@ -144,11 +239,15 @@ export async function generateSingleImage(
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       input.model
     )}:generateContent`;
+    const geminiTimeoutMs =
+      input.resolution === "8K" || input.resolution === "4K" ? 115_000 : 75_000;
     const combinedSignal = input.signal
-      ? AbortSignal.any([input.signal, AbortSignal.timeout(70_000)])
-      : AbortSignal.timeout(70_000);
+      ? AbortSignal.any([input.signal, AbortSignal.timeout(geminiTimeoutMs)])
+      : AbortSignal.timeout(geminiTimeoutMs);
     const geminiImageSize =
-      input.resolution === "4K"
+      input.resolution === "8K"
+        ? "8K"
+        : input.resolution === "4K"
         ? "4K"
         : input.resolution === "2K"
         ? "2K"
@@ -194,11 +293,13 @@ export async function generateSingleImage(
     }
     const mimeType = imgPart.inlineData.mimeType || "image/png";
     const base64 = imgPart.inlineData.data;
+    const dataUrl = `data:${mimeType};base64,${base64}`;
+    const realDims = getRealDimensionsFromDataUrl(dataUrl, width, height);
     return {
-      dataUrl: `data:${mimeType};base64,${base64}`,
+      dataUrl,
       mimeType,
-      width,
-      height,
+      width: realDims.width,
+      height: realDims.height,
       sizeBytes: Math.round((base64.length * 3) / 4),
     };
   }
@@ -271,12 +372,15 @@ export async function generateSingleImage(
 
     if (input.model === "dall-e-3") {
       bodyPayload.response_format = "b64_json";
-      bodyPayload.quality = input.resolution === "2K" || input.resolution === "4K" ? "hd" : "standard";
+      bodyPayload.quality =
+        input.resolution === "2K" || input.resolution === "4K" || input.resolution === "8K"
+          ? "hd"
+          : "standard";
     } else {
       bodyPayload.quality =
         input.resolution === "0.5K"
           ? "low"
-          : input.resolution === "2K" || input.resolution === "4K"
+          : input.resolution === "2K" || input.resolution === "4K" || input.resolution === "8K"
           ? "high"
           : "medium";
     }
@@ -311,46 +415,74 @@ export async function generateSingleImage(
 
   // --- 3. xAI GROK ---
   if (input.provider === "xai") {
+    const xaiRatio =
+      input.aspectRatio === "21:9"
+        ? "16:9"
+        : input.aspectRatio === "4:5"
+        ? "3:4"
+        : input.aspectRatio;
+    const xaiPayload: Record<string, unknown> = {
+      model: input.model,
+      prompt: fullPrompt,
+      n: 1,
+      response_format: "b64_json",
+    };
+    if (input.model.includes("imagine")) {
+      xaiPayload.aspect_ratio = xaiRatio;
+      xaiPayload.resolution =
+        input.resolution === "2K" || input.resolution === "4K" || input.resolution === "8K"
+          ? "2k"
+          : "1k";
+    }
+
     const res = await fetch("https://api.x.ai/v1/images/generations", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${input.apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        model: input.model,
-        prompt: fullPrompt,
-        n: 1,
-        response_format: "b64_json",
-      }),
+      body: JSON.stringify(xaiPayload),
       signal: AbortSignal.timeout(60_000),
     });
     if (!res.ok) throw new Error(await parseUpstreamError(res));
     const data = (await res.json()) as { data?: Array<{ b64_json?: string; url?: string }> };
     const first = data.data?.[0];
     if (first?.b64_json) {
+      const dataUrl = `data:image/jpeg;base64,${first.b64_json}`;
+      const realDims = getRealDimensionsFromDataUrl(dataUrl, width, height);
       return {
-        dataUrl: `data:image/jpeg;base64,${first.b64_json}`,
+        dataUrl,
         mimeType: "image/jpeg",
-        width,
-        height,
+        width: realDims.width,
+        height: realDims.height,
         sizeBytes: Math.round((first.b64_json.length * 3) / 4),
       };
     }
     if (first?.url) {
       const fetched = await fetchRemoteMediaAsDataUrl(first.url, undefined, "image/jpeg");
-      return { ...fetched, width, height };
+      const realDims = getRealDimensionsFromDataUrl(fetched.dataUrl, width, height);
+      return { ...fetched, width: realDims.width, height: realDims.height };
     }
     throw new Error("xAI Grok returned no image");
   }
 
   // --- 4. BLACK FOREST LABS (FLUX) ---
   if (input.provider === "bfl") {
+    const isUltra = input.model.includes("ultra");
+    const isFlux2 = input.model.includes("flux-2");
+    const bflMaxEdge = isFlux2 ? 2048 : 1440;
+    const bflDims = clampDimensionsToMaxEdge(width, height, bflMaxEdge, 32);
+
     const payload: Record<string, unknown> = {
       prompt: fullPrompt,
-      aspect_ratio: input.aspectRatio,
       output_format: "png",
     };
+    if (isUltra) {
+      payload.aspect_ratio = input.aspectRatio;
+    } else {
+      payload.width = bflDims.width;
+      payload.height = bflDims.height;
+    }
     if (input.seed !== undefined) payload.seed = input.seed + input.slotIndex;
     if (input.model.includes("kontext") && input.referenceImages?.[0]) {
       payload.input_image = stripDataUrlPrefix(input.referenceImages[0]).base64;
@@ -400,7 +532,7 @@ export async function generateSingleImage(
   if (input.provider === "fal") {
     const payload: Record<string, unknown> = {
       prompt: fullPrompt,
-      image_size: getFalImageSize(input.aspectRatio),
+      image_size: getFalImageSize(input.aspectRatio, input.resolution, width, height),
       num_images: 1,
       output_format: "png",
     };
@@ -488,7 +620,10 @@ export async function generateSingleImage(
         model: input.customModel?.trim() || input.model,
         prompt: fullPrompt,
         n: 1,
-        size: getOpenAiSize(input.aspectRatio),
+        size:
+          input.resolution === "1K"
+            ? getOpenAiSize(input.aspectRatio)
+            : `${width}x${height}`,
         response_format: "b64_json",
       }),
       signal: AbortSignal.timeout(70_000),

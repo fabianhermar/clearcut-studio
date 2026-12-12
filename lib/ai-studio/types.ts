@@ -33,7 +33,7 @@ export type AspectRatioPreset =
   | "3:4"
   | "21:9";
 
-export type ResolutionTier = "0.5K" | "1K" | "2K" | "4K";
+export type ResolutionTier = "0.5K" | "1K" | "2K" | "4K" | "8K";
 
 export type BatchCount = 1 | 2 | 4 | 6 | 8;
 

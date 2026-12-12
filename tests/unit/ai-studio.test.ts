@@ -94,6 +94,11 @@ describe("ai-studio providers & models", () => {
       "1K",
       "2K",
     ]);
+    expect(getImageModelSpec(getModelById("gemini-nano-banana-3")).resolutions).toContain("8K");
+    expect(getImageModelSpec(getModelById("gpt-image-2.6-sunburst")).resolutions).toContain("4K");
+    expect(getImageModelSpec(getModelById("grok-imagine-image-2.0")).resolutions).toContain("2K");
+    expect(getImageModelSpec(getModelById("flux-2-max")).resolutions).toContain("4K");
+    expect(getImageModelSpec(getModelById("fal-ai/bytedance/seedream/v5.5")).resolutions).toContain("4K");
     expect(getImageModelSpec(getModelById("gemini-3-pro-image")).resolutions).toContain("4K");
     expect(getImageModelSpec(getModelById("fal-ai/flux/schnell")).resolutions).not.toContain("2K");
   });
@@ -114,11 +119,17 @@ describe("ai-studio providers & models", () => {
   });
 
   it("computes scaled pixel dimensions cleanly for aspect ratios and resolutions", () => {
+    const sq05k = getDimensionsForRatio("1:1", "0.5K");
     const sq1k = getDimensionsForRatio("1:1", "1K");
+    const sq2k = getDimensionsForRatio("1:1", "2K");
     const sq4k = getDimensionsForRatio("1:1", "4K");
+    const sq8k = getDimensionsForRatio("1:1", "8K");
     const wide = getDimensionsForRatio("16:9", "1K");
+    expect(sq05k).toEqual({ width: 512, height: 512 });
     expect(sq1k).toEqual({ width: 1024, height: 1024 });
-    expect(sq4k).toEqual({ width: 2048, height: 2048 });
+    expect(sq2k).toEqual({ width: 2048, height: 2048 });
+    expect(sq4k).toEqual({ width: 4096, height: 4096 });
+    expect(sq8k).toEqual({ width: 8192, height: 8192 });
     expect(wide.width).toBeGreaterThan(wide.height);
   });
 });

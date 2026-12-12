@@ -10,11 +10,11 @@ export const IMAGE_MODELS: AiModelSpec[] = [
     kinds: ["image"],
     supportsEdit: true,
     supportsReference: true,
-    featureTags: ["4K", "Edit", "Ref", "New"],
-    badgeEs: "Nuevo · Insignia",
-    badgeEn: "New · Flagship",
-    descriptionEs: "Nueva generación de imagen y edición multimodal de Google con detalle 4K, máxima fidelidad y consistencia de sujetos.",
-    descriptionEn: "Google's next-generation multimodal image & editing model with 4K detail, top fidelity, and subject consistency.",
+    featureTags: ["8K", "Edit", "Ref", "New"],
+    badgeEs: "Nuevo · 8K",
+    badgeEn: "New · 8K",
+    descriptionEs: "Nueva generación de imagen y edición multimodal de Google hasta 8K con máxima fidelidad y consistencia de sujetos.",
+    descriptionEn: "Google's next-generation multimodal image & editing model up to 8K with top fidelity and subject consistency.",
   },
   {
     id: "gemini-3.1-flash-image",
@@ -87,6 +87,34 @@ export const IMAGE_MODELS: AiModelSpec[] = [
   },
 
   // --- OPENAI · GPT IMAGE ---
+  {
+    id: "gpt-image-2.6-sunburst",
+    name: "GPT Image 2.6 Sunburst",
+    provider: "openai",
+    family: "OpenAI · GPT Image",
+    kinds: ["image"],
+    supportsEdit: true,
+    supportsReference: true,
+    featureTags: ["4K", "Edit", "Ref", "New"],
+    badgeEs: "Nuevo · 2.6 Pro",
+    badgeEn: "New · 2.6 Pro",
+    descriptionEs: "Última generación insignia de OpenAI con detalle 4K, edición multi-referencia y tipografía editorial impecable.",
+    descriptionEn: "OpenAI's latest flagship with 4K detail, multi-reference editing, and crisp editorial typography.",
+  },
+  {
+    id: "gpt-image-2.6-flare",
+    name: "GPT Image 2.6 Flare",
+    provider: "openai",
+    family: "OpenAI · GPT Image",
+    kinds: ["image"],
+    supportsEdit: true,
+    supportsReference: true,
+    featureTags: ["Fast", "Edit", "Ref", "New"],
+    badgeEs: "Nuevo · Rápido",
+    badgeEn: "New · Fast",
+    descriptionEs: "Variante veloz de GPT Image 2.6 para iteración rápida y ediciones consistentes con baja latencia.",
+    descriptionEn: "Fast GPT Image 2.6 variant built for rapid prototyping and low-latency consistent edits.",
+  },
   {
     id: "gpt-image-2.5-sunburst",
     name: "GPT Image 2.5 Sunburst",
@@ -171,6 +199,18 @@ export const IMAGE_MODELS: AiModelSpec[] = [
 
   // --- xAI · GROK ---
   {
+    id: "grok-imagine-image-2.0",
+    name: "Grok Imagine 2.0",
+    provider: "xai",
+    family: "xAI · Grok",
+    kinds: ["image"],
+    featureTags: ["2K", "Cinema", "New"],
+    badgeEs: "Nuevo · 2K",
+    badgeEn: "New · 2K",
+    descriptionEs: "Nueva generación visual de xAI con soporte nativo de proporciones y resolución 2K.",
+    descriptionEn: "xAI's next-gen image model with native aspect ratios and 2K resolution support.",
+  },
+  {
     id: "grok-imagine-image",
     name: "Grok Imagine Image",
     provider: "xai",
@@ -195,6 +235,32 @@ export const IMAGE_MODELS: AiModelSpec[] = [
   },
 
   // --- BLACK FOREST LABS · FLUX ---
+  {
+    id: "flux-2-max",
+    name: "FLUX.2 [max]",
+    provider: "bfl",
+    family: "Black Forest Labs · FLUX",
+    kinds: ["image"],
+    supportsReference: true,
+    featureTags: ["4K", "Pro", "New"],
+    badgeEs: "Nuevo · FLUX.2 Max",
+    badgeEn: "New · FLUX.2 Max",
+    descriptionEs: "Modelo insignia FLUX.2 de Black Forest Labs con máxima fidelidad fotográfica y control de escena.",
+    descriptionEn: "Black Forest Labs flagship FLUX.2 tier with maximum photographic fidelity and scene control.",
+  },
+  {
+    id: "flux-2-pro",
+    name: "FLUX.2 [pro]",
+    provider: "bfl",
+    family: "Black Forest Labs · FLUX",
+    kinds: ["image"],
+    supportsReference: true,
+    featureTags: ["2K", "New"],
+    badgeEs: "Nuevo · FLUX.2 Pro",
+    badgeEn: "New · FLUX.2 Pro",
+    descriptionEs: "FLUX.2 equilibrado para producción comercial con gran adherencia al prompt y velocidad.",
+    descriptionEn: "Production-grade FLUX.2 balancing prompt fidelity, crisp detail, and fast renders.",
+  },
   {
     id: "flux-pro-1.1-ultra",
     name: "FLUX 1.1 [pro] Ultra",
@@ -245,6 +311,20 @@ export const IMAGE_MODELS: AiModelSpec[] = [
   },
 
   // --- BYTEDANCE · SEEDREAM (VIA FAL.AI) ---
+  {
+    id: "fal-ai/bytedance/seedream/v5.5",
+    name: "Seedream 5.5",
+    provider: "fal",
+    family: "ByteDance · Seedream",
+    kinds: ["image"],
+    supportsEdit: true,
+    supportsReference: true,
+    featureTags: ["4K", "Edit", "Ref", "New"],
+    badgeEs: "Nuevo · 5.5",
+    badgeEn: "New · 5.5",
+    descriptionEs: "Última generación de ByteDance Seedream hasta 4K con tipografía multilingüe nativa y múltiples referencias.",
+    descriptionEn: "Latest ByteDance Seedream generation up to 4K with native multilingual typography and multi-reference support.",
+  },
   {
     id: "fal-ai/bytedance/seedream/v5/pro-ultra",
     name: "Seedream 5.0 Pro Ultra",
@@ -454,7 +534,7 @@ export const DEFAULT_IMAGE_SPEC: ImageModelCapabilities = {
 
 const IMAGE_MODEL_SPECS: Record<string, ImageModelCapabilities> = {
   // Google Nano Banana
-  "gemini-nano-banana-3": { resolutions: ["0.5K", "1K", "2K", "4K"], defaultResolution: "2K" },
+  "gemini-nano-banana-3": { resolutions: ["0.5K", "1K", "2K", "4K", "8K"], defaultResolution: "2K" },
   "gemini-3.1-flash-image": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
   "gemini-3-pro-image": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
   "gemini-nano-banana-2.1": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
@@ -462,6 +542,8 @@ const IMAGE_MODEL_SPECS: Record<string, ImageModelCapabilities> = {
   "gemini-2.5-flash-image": { resolutions: ["0.5K", "1K"], defaultResolution: "1K" },
 
   // OpenAI GPT Image
+  "gpt-image-2.6-sunburst": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
+  "gpt-image-2.6-flare": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
   "gpt-image-2.5-sunburst": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
   "gpt-image-2.5-flare": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
   "gpt-image-2": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
@@ -470,16 +552,20 @@ const IMAGE_MODEL_SPECS: Record<string, ImageModelCapabilities> = {
   "dall-e-3": { resolutions: ["1K"], defaultResolution: "1K" },
 
   // xAI Grok
+  "grok-imagine-image-2.0": { resolutions: ["1K", "2K"], defaultResolution: "2K" },
   "grok-imagine-image": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
   "grok-2-image-1212": { resolutions: ["0.5K", "1K"], defaultResolution: "1K" },
 
   // Black Forest Labs FLUX
+  "flux-2-max": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
+  "flux-2-pro": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
   "flux-pro-1.1-ultra": { resolutions: ["1K", "2K"], defaultResolution: "2K" },
   "flux-pro-1.1": { resolutions: ["0.5K", "1K"], defaultResolution: "1K" },
   "flux-dev": { resolutions: ["0.5K", "1K"], defaultResolution: "1K" },
   "flux-kontext-pro": { resolutions: ["0.5K", "1K"], defaultResolution: "1K" },
 
   // ByteDance Seedream
+  "fal-ai/bytedance/seedream/v5.5": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
   "fal-ai/bytedance/seedream/v5/pro-ultra": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
   "fal-ai/bytedance/seedream/v5/pro": { resolutions: ["1K", "2K"], defaultResolution: "2K" },
   "fal-ai/bytedance/seedream/v5/lite": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
