@@ -46,6 +46,8 @@ import type {
 
 interface CreateVideoPanelProps {
   vault: ApiKeyVault;
+  billingMode?: "byok" | "credits";
+  onBalanceUpdated?: (balance: number) => void;
   assets: GeneratedAsset[];
   initialReferenceAsset?: GeneratedAsset | null;
   initialExtendVideo?: GeneratedAsset | null;
@@ -75,6 +77,8 @@ const ALL_BITRATES: Array<{
 
 export function CreateVideoPanel({
   vault,
+  billingMode = "byok",
+  onBalanceUpdated,
   assets,
   initialReferenceAsset,
   initialExtendVideo,
@@ -175,7 +179,8 @@ export function CreateVideoPanel({
   }, [initialExtendVideo?.id]);
 
   const providerMeta = getProviderMeta(selectedModel.provider);
-  const providerReady = hasProviderKey(vault, selectedModel.provider);
+  const providerReady =
+    billingMode === "credits" ? true : hasProviderKey(vault, selectedModel.provider);
   const videoAssets = assets.filter((a) => a.kind === "video");
   const sessionImages = assets.filter((a) => a.kind === "image");
 
@@ -329,7 +334,8 @@ export function CreateVideoPanel({
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-api-key": entry.apiKey.trim(),
+          "x-billing-mode": billingMode,
+          ...(billingMode !== "credits" ? { "x-api-key": entry.apiKey.trim() } : {}),
         },
         body: JSON.stringify({
           action: "start",
@@ -361,6 +367,9 @@ export function CreateVideoPanel({
       const startData = await startRes.json();
       if (!startRes.ok || startData.error) {
         throw new Error(startData.error || `HTTP ${startRes.status}`);
+      }
+      if (typeof startData.creditsRemaining === "number") {
+        onBalanceUpdated?.(startData.creditsRemaining);
       }
 
       const saveCompletedVideo = (dataUrl: string, mimeType: string, sizeBytes?: number) => {
@@ -412,7 +421,8 @@ export function CreateVideoPanel({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-api-key": entry.apiKey.trim(),
+            "x-billing-mode": billingMode,
+            ...(billingMode !== "credits" ? { "x-api-key": entry.apiKey.trim() } : {}),
           },
           body: JSON.stringify({
             action: "poll",

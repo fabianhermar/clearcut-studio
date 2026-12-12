@@ -12,17 +12,23 @@ export interface StreamBatchCallbacks {
 export async function streamAiImageBatch(
   options: {
     apiKey: string;
+    billingMode?: "byok" | "credits";
     body: Record<string, unknown>;
     signal?: AbortSignal;
   },
   callbacks: StreamBatchCallbacks
 ): Promise<void> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "x-billing-mode": options.billingMode || "byok",
+  };
+  if (options.billingMode !== "credits" && options.apiKey) {
+    headers["x-api-key"] = options.apiKey;
+  }
+
   const res = await fetch("/api/ai/stream", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": options.apiKey,
-    },
+    headers,
     body: JSON.stringify(options.body),
     signal: options.signal,
   });

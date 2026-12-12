@@ -1,6 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 import { NextRequest } from "next/server";
 import { generateSingleImage } from "@/lib/ai-studio/server-providers";
+import { resolveAiExecutionAuth } from "@/lib/billing/managed-credits";
 import type { AiProviderId, AspectRatioPreset, ResolutionTier } from "@/lib/ai-studio/types";
 
 export const runtime = "nodejs";
@@ -22,14 +23,6 @@ interface StreamRequestBody {
 }
 
 export async function POST(req: NextRequest) {
-  const apiKey = (req.headers.get("x-api-key") || "").trim();
-  if (!apiKey) {
-    return Response.json(
-      { error: "Missing API key header (x-api-key)." },
-      { status: 401 }
-    );
-  }
-
   let body: StreamRequestBody;
   try {
     body = (await req.json()) as StreamRequestBody;
@@ -42,6 +35,28 @@ export async function POST(req: NextRequest) {
   }
 
   const count = Math.max(1, Math.min(8, Number(body.count || 1)));
+  const auth = await resolveAiExecutionAuth({
+    req,
+    provider: body.provider,
+    kind: "image",
+    modelId: body.customModel || body.model,
+    quantity: count,
+  });
+
+  if (!auth.ok) {
+    return Response.json(
+      {
+        error: auth.error,
+        code: auth.code,
+        ...(auth.balance !== undefined ? { balance: auth.balance } : {}),
+        ...(auth.required !== undefined ? { required: auth.required } : {}),
+      },
+      { status: auth.status }
+    );
+  }
+
+  const apiKey = auth.context.apiKey;
+  const managedContext = auth.context.mode === "credits" ? auth.context : null;
   const aspectRatio: AspectRatioPreset = body.aspectRatio || "1:1";
   const resolution: ResolutionTier = body.resolution || "1K";
   const encoder = new TextEncoder();
@@ -146,6 +161,30 @@ export async function POST(req: NextRequest) {
         Sentry.logger.warn("AI image batch completed with partial failures", batchAttrs);
       } else {
         Sentry.logger.info("AI image batch completed", batchAttrs);
+      }
+
+      // Refund proportional credits for any failed or aborted slots
+      if (managedContext) {
+        const unfulfilled = Math.max(0, count - succeededCount);
+        let finalBalance = managedContext.remainingBalance;
+        let refunded = 0;
+
+        if (unfulfilled > 0) {
+          refunded = Math.round((managedContext.cost * unfulfilled) / count);
+          const updated = await managedContext.refund(
+            refunded,
+            req.signal.aborted ? "client_aborted" : "partial_or_full_failure"
+          );
+          if (typeof updated === "number") {
+            finalBalance = updated;
+          }
+        }
+
+        sendEvent("credits_updated", {
+          charged: managedContext.cost - refunded,
+          refunded,
+          remainingBalance: finalBalance,
+        });
       }
 
       sendEvent("done", { completedAt: Date.now() });

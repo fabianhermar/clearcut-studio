@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
   HardDrive,
@@ -10,8 +11,10 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
+  Coins,
 } from "lucide-react";
 import { WorkspaceHeader } from "@/components/studio/workspace-header";
+import { useAuth } from "@/components/auth/auth-provider";
 import { PROVIDERS } from "@/lib/ai-studio/providers";
 import { downloadAssetsAsZip, formatFileSize } from "@/lib/ai-studio/export-utils";
 import type { GeneratedAsset, StudioSectionId } from "@/lib/ai-studio/types";
@@ -82,8 +85,33 @@ export default function AiStreamerApp({
   lang = "es",
 }: AiStreamerAppProps) {
   const isEn = lang === "en";
+  const { user } = useAuth();
 
+  const [billingMode, setBillingMode] = useState<"byok" | "credits">("byok");
+  const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [activeSection, setActiveSection] = useState<StudioSectionId>("create-image");
+
+  useEffect(() => {
+    if (!user) {
+      setCreditBalance(null);
+      setBillingMode("byok");
+      return;
+    }
+
+    let active = true;
+    fetch("/api/billing/balance")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { balance?: number } | null) => {
+        if (active && typeof data?.balance === "number") {
+          setCreditBalance(data.balance);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [user]);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const [assets, setAssets] = useState<GeneratedAsset[]>([]);
@@ -194,6 +222,64 @@ export default function AiStreamerApp({
         }
         rightSlot={
           <div className="flex items-center gap-2">
+            {/* Hybrid Execution Mode Switch: Credits vs BYOK */}
+            <div
+              role="group"
+              aria-label={isEn ? "Execution mode" : "Modo de ejecución"}
+              className="inline-flex items-center p-0.5 rounded-full bg-muted border border-border text-[11px] font-mono font-semibold"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  if (!user) {
+                    showToast(
+                      "info",
+                      isEn
+                        ? "Sign in to use ClearCut Credits, or stay in free BYOK mode."
+                        : "Inicia sesión para usar Créditos ClearCut, o continúa gratis en modo BYOK."
+                    );
+                    return;
+                  }
+                  setBillingMode("credits");
+                }}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                  billingMode === "credits"
+                    ? "bg-[#0c0e12] text-white"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Coins className="w-3 h-3 text-[#58ceff]" />
+                <span>
+                  {user && creditBalance !== null
+                    ? `${creditBalance.toLocaleString()} cr`
+                    : isEn
+                    ? "Credits"
+                    : "Créditos"}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setBillingMode("byok")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                  billingMode === "byok"
+                    ? "bg-card text-foreground shadow-2xs border border-border/70"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <KeyRound className="w-3 h-3" />
+                <span>BYOK</span>
+              </button>
+            </div>
+
+            {billingMode === "credits" && user && (
+              <Link
+                href={`/${lang}/pricing#prompt-studio-plans`}
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-primary/10 hover:bg-primary/15 border border-primary/25 text-primary text-[11px] font-mono font-semibold transition-colors"
+              >
+                <span>{isEn ? "+ Top up" : "+ Recargar"}</span>
+              </Link>
+            )}
+
             {/* API Vault Status Pill */}
             <button
               type="button"
@@ -293,6 +379,8 @@ export default function AiStreamerApp({
           {activeSection === "create-image" && (
             <CreateImagePanel
               vault={vault}
+              billingMode={billingMode}
+              onBalanceUpdated={setCreditBalance}
               assets={assets}
               selectedIds={selectedIds}
               onToggleSelect={handleToggleSelect}
@@ -320,6 +408,8 @@ export default function AiStreamerApp({
           {activeSection === "create-video" && (
             <CreateVideoPanel
               vault={vault}
+              billingMode={billingMode}
+              onBalanceUpdated={setCreditBalance}
               assets={assets}
               initialReferenceAsset={videoRefTarget}
               initialExtendVideo={videoExtendTarget}
@@ -339,6 +429,8 @@ export default function AiStreamerApp({
           {activeSection === "create-audio" && (
             <CreateAudioPanel
               vault={vault}
+              billingMode={billingMode}
+              onBalanceUpdated={setCreditBalance}
               assets={assets}
               onAddAsset={handleAddAsset}
               onSaveToDrive={handleSaveSingleToDrive}
@@ -361,6 +453,8 @@ export default function AiStreamerApp({
           {activeSection === "edit-image" && (
             <EditImagePanel
               vault={vault}
+              billingMode={billingMode}
+              onBalanceUpdated={setCreditBalance}
               assets={assets}
               initialAsset={editImageTarget}
               onAddAsset={handleAddAsset}

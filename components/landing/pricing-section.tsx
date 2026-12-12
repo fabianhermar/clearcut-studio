@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { ApiDisclaimer } from "./api-disclaimer";
+import { PromptStudioPlans } from "@/components/billing/prompt-studio-plans";
 
 interface PricingSectionProps {
   dict?: any;
@@ -252,6 +253,9 @@ export function PricingSection({ dict, lang = "es" }: PricingSectionProps) {
             </a>
           </div>
         </div>
+
+        {/* Prompt Studio Cloud AI — Credit Packs & Optional Subscription */}
+        <PromptStudioPlans lang={lang} />
 
         {/* Philosophy & 3 Pillars (Swiss Hairline Grid) */}
         <div className="mb-16">

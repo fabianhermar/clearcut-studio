@@ -23,6 +23,8 @@ import type { ApiKeyVault, GeneratedAsset } from "@/lib/ai-studio/types";
 
 interface CreateAudioPanelProps {
   vault: ApiKeyVault;
+  billingMode?: "byok" | "credits";
+  onBalanceUpdated?: (balance: number) => void;
   assets: GeneratedAsset[];
   onAddAsset: (asset: GeneratedAsset) => void;
   onSaveToDrive: (asset: GeneratedAsset) => Promise<void>;
@@ -32,6 +34,8 @@ interface CreateAudioPanelProps {
 
 export function CreateAudioPanel({
   vault,
+  billingMode = "byok",
+  onBalanceUpdated,
   assets,
   onAddAsset,
   onSaveToDrive,
@@ -50,7 +54,8 @@ export function CreateAudioPanel({
 
   const selectedModel = audioModels.find((m) => m.id === selectedModelId) || audioModels[0];
   const providerMeta = getProviderMeta(selectedModel.provider);
-  const providerReady = hasProviderKey(vault, selectedModel.provider);
+  const providerReady =
+    billingMode === "credits" ? true : hasProviderKey(vault, selectedModel.provider);
   const audioAssets = assets.filter((a) => a.kind === "audio");
 
   const isLyriaMusic = selectedModel.id.startsWith("lyria-");
@@ -93,7 +98,8 @@ export function CreateAudioPanel({
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-api-key": entry.apiKey.trim(),
+          "x-billing-mode": billingMode,
+          ...(billingMode !== "credits" ? { "x-api-key": entry.apiKey.trim() } : {}),
         },
         body: JSON.stringify({
           provider: selectedModel.provider,
@@ -108,6 +114,9 @@ export function CreateAudioPanel({
       const data = await res.json();
       if (!res.ok || data.error) {
         throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      if (typeof data.creditsRemaining === "number") {
+        onBalanceUpdated?.(data.creditsRemaining);
       }
 
       onAddAsset({

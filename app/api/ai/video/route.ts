@@ -5,23 +5,43 @@ import {
   startVideoJob,
   type VideoRequestBody,
 } from "@/lib/ai-studio/server/video-adapters";
+import { resolveAiExecutionAuth } from "@/lib/billing/managed-credits";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
 export async function POST(req: NextRequest) {
   const startedAt = Date.now();
-  const apiKey = (req.headers.get("x-api-key") || "").trim();
-  if (!apiKey) {
-    return Response.json({ error: "Missing x-api-key header." }, { status: 401 });
-  }
-
   let body: VideoRequestBody;
   try {
     body = (await req.json()) as VideoRequestBody;
   } catch {
     return Response.json({ error: "Invalid JSON body." }, { status: 400 });
   }
+
+  const auth = await resolveAiExecutionAuth({
+    req,
+    provider: body.provider,
+    kind: "video",
+    modelId: body.customModel || body.model,
+    quantity: 1,
+    chargeCredits: body.action === "start",
+  });
+
+  if (!auth.ok) {
+    return Response.json(
+      {
+        error: auth.error,
+        code: auth.code,
+        ...(auth.balance !== undefined ? { balance: auth.balance } : {}),
+        ...(auth.required !== undefined ? { required: auth.required } : {}),
+      },
+      { status: auth.status }
+    );
+  }
+
+  const apiKey = auth.context.apiKey;
+  const managedContext = auth.context.mode === "credits" ? auth.context : null;
 
   const baseAttrs = {
     media_type: "video",
@@ -51,7 +71,19 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      return Response.json(result.payload, { status: result.status });
+      if (result.status >= 400 && managedContext && managedContext.cost > 0) {
+        await managedContext.refund(managedContext.cost, `http_${result.status}`);
+      }
+
+      return Response.json(
+        managedContext && result.status < 400
+          ? {
+              ...result.payload,
+              creditsRemaining: managedContext.remainingBalance,
+            }
+          : result.payload,
+        { status: result.status }
+      );
     }
     if (body.action === "poll") {
       const result = await pollVideoJob(body, apiKey);
@@ -75,10 +107,25 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      return Response.json(result.payload, { status: result.status });
+      if (result.status >= 400 && managedContext && managedContext.cost > 0) {
+        await managedContext.refund(managedContext.cost, `http_${result.status}`);
+      }
+
+      return Response.json(
+        managedContext && result.status < 400
+          ? {
+              ...result.payload,
+              creditsRemaining: managedContext.remainingBalance,
+            }
+          : result.payload,
+        { status: result.status }
+      );
     }
     return Response.json({ error: "Invalid action." }, { status: 400 });
   } catch (err) {
+    if (managedContext && managedContext.cost > 0) {
+      await managedContext.refund(managedContext.cost, "exception");
+    }
     Sentry.captureException(err);
     Sentry.logger.error("AI video request failed", {
       ...baseAttrs,

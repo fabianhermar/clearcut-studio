@@ -47,6 +47,8 @@ import type {
 
 interface CreateImagePanelProps {
   vault: ApiKeyVault;
+  billingMode?: "byok" | "credits";
+  onBalanceUpdated?: (balance: number) => void;
   assets: GeneratedAsset[];
   selectedIds: Set<string>;
   onToggleSelect: (id: string) => void;
@@ -77,6 +79,8 @@ const PROMPT_INSPIRATIONS_EN = [
 
 export function CreateImagePanel({
   vault,
+  billingMode = "byok",
+  onBalanceUpdated,
   assets,
   selectedIds,
   onToggleSelect,
@@ -115,7 +119,8 @@ export function CreateImagePanel({
   const selectedModel = imageModels.find((m) => m.id === selectedModelId) || imageModels[0];
   const imageSpec = getImageModelSpec(selectedModel);
   const providerMeta = getProviderMeta(selectedModel.provider);
-  const providerReady = hasProviderKey(vault, selectedModel.provider);
+  const providerReady =
+    billingMode === "credits" ? true : hasProviderKey(vault, selectedModel.provider);
   const imageAssets = assets.filter((a) => a.kind === "image");
 
   // Auto-clamp resolution when switching image models
@@ -164,6 +169,7 @@ export function CreateImagePanel({
       await streamAiImageBatch(
         {
           apiKey: entry.apiKey.trim(),
+          billingMode,
           body: {
             provider: selectedModel.provider,
             model: selectedModel.id,
@@ -180,6 +186,9 @@ export function CreateImagePanel({
         },
         {
           onEvent: (eventName, payload) => {
+            if (eventName === "credits_updated" && typeof payload.remainingBalance === "number") {
+              onBalanceUpdated?.(payload.remainingBalance);
+            }
             if (eventName === "item") {
               const retriedAsset: GeneratedAsset = {
                 id: `retry-${Date.now()}-slot-${slotIndex}`,
@@ -270,6 +279,7 @@ export function CreateImagePanel({
       await streamAiImageBatch(
         {
           apiKey: entry.apiKey.trim(),
+          billingMode,
           signal: controller.signal,
           body: {
             provider: selectedModel.provider,
@@ -287,6 +297,9 @@ export function CreateImagePanel({
         },
         {
           onEvent: (eventName, payload) => {
+            if (eventName === "credits_updated" && typeof payload.remainingBalance === "number") {
+              onBalanceUpdated?.(payload.remainingBalance);
+            }
             const targetSlot = payload.slotIndex as number;
             if (eventName === "slot_start") {
               setSlots((prev) =>

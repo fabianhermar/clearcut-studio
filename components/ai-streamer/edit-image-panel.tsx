@@ -37,6 +37,8 @@ import type {
 
 interface EditImagePanelProps {
   vault: ApiKeyVault;
+  billingMode?: "byok" | "credits";
+  onBalanceUpdated?: (balance: number) => void;
   assets: GeneratedAsset[];
   initialAsset?: GeneratedAsset | null;
   onAddAsset: (asset: GeneratedAsset) => void;
@@ -47,6 +49,8 @@ interface EditImagePanelProps {
 
 export function EditImagePanel({
   vault,
+  billingMode = "byok",
+  onBalanceUpdated,
   assets,
   initialAsset,
   onAddAsset,
@@ -171,7 +175,7 @@ export function EditImagePanel({
   const handleRunAiEdit = async () => {
     if (!activeAsset || !aiPrompt.trim()) return;
     const model = aiEditModels.find((m) => m.id === aiModelId) || aiEditModels[0];
-    if (!hasProviderKey(vault, model.provider)) {
+    if (billingMode !== "credits" && !hasProviderKey(vault, model.provider)) {
       onOpenApiVault();
       return;
     }
@@ -189,6 +193,7 @@ export function EditImagePanel({
       await streamAiImageBatch(
         {
           apiKey: entry.apiKey.trim(),
+          billingMode,
           body: {
             provider: model.provider,
             model: model.id,
@@ -204,6 +209,9 @@ export function EditImagePanel({
         },
         {
           onEvent: (eventName, payload) => {
+            if (eventName === "credits_updated" && typeof payload.remainingBalance === "number") {
+              onBalanceUpdated?.(payload.remainingBalance);
+            }
             if (eventName === "item") {
               const edited: GeneratedAsset = {
                 id: `ai-edit-${Date.now()}`,
@@ -240,7 +248,8 @@ export function EditImagePanel({
   };
 
   const selectedAiModel = aiEditModels.find((m) => m.id === aiModelId) || aiEditModels[0];
-  const aiModelReady = hasProviderKey(vault, selectedAiModel.provider);
+  const aiModelReady =
+    billingMode === "credits" ? true : hasProviderKey(vault, selectedAiModel.provider);
 
   return (
     <div className="space-y-5">
