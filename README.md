@@ -115,10 +115,10 @@ ClearCut Studio currently ships **7 production-ready workspaces** in **English (
 | **04** | **Aspect Ratio & 3D Fitter** (`?tool=aspect-ratio-fitter`) | `Canvas 2D` + WebGL perspective compositor | `1:1`, `4:5`, `9:16`, `16:9` no-crop framing & Smart Blur/Mesh | `0 B` Local |
 | **05** | **CSS Gradient & Chroma Studio** (`?tool=gradient-extractor`) | `colorthief` + live canvas pixel eyedropper | WCAG contrast ratios, `HEX`/`RGB`/`HSL`, CSS & Tailwind v4 | `0 B` Local |
 | **06** | **Favicon & PWA Bundler** (`?tool=favicon-generator`) | Local Canvas resizer + `JSZip` | 12-file `.zip` (`favicon.ico`, Apple/Android icons, manifest) | `0 B` Local |
-| **07** | **Prompt Studio (Multimodal AI)** (`?tool=ai-image-streamer`) | Opt-in Cloud **BYOK** + `AES-256-GCM` Local Vault | `2–8×` batch image streaming, AI video/audio, ZIP & Google Drive | Opt-In BYOK |
+| **07** | **Latent (Multimodal AI)** (`?tool=ai-image-streamer`) | Opt-in Cloud **BYOK** + `AES-256-GCM` Local Vault | `2–8×` batch image streaming, AI video/audio, ZIP & Google Drive | Opt-In BYOK |
 
 > [!WARNING]
-> **Opt-In Cloud Exception (`Prompt Studio` Only):** Frontier multimodal generative models exceed local browser hardware limits. **Prompt Studio** connects directly to your chosen AI providers (Google Gemini, OpenAI, xAI Grok, Black Forest Labs FLUX, Fal.ai, Seedream, etc.) using **your own API keys (BYOK)** encrypted locally with `AES-256-GCM + PBKDF2`, plus optional Google Drive OAuth. ClearCut Studio charges `0%` markup and stores no prompts or media.
+> **Opt-In Cloud Exception (`Latent` Only):** Frontier multimodal generative models exceed local browser hardware limits. **Latent** connects directly to your chosen AI providers (Google Gemini, OpenAI, xAI Grok, Black Forest Labs FLUX, Fal.ai, Seedream, etc.) using **your own API keys (BYOK)** encrypted locally with `AES-256-GCM + PBKDF2`, plus optional Google Drive OAuth. ClearCut Studio charges `0%` markup and stores no prompts or media.
 
 ---
 
@@ -271,13 +271,13 @@ Real-time `AVIF`, `WebP`, `MozJPEG`, and `PNG` encoding inside a dedicated Web W
   </tr>
 </table>
 
-### Prompt Studio — Opt-In Multimodal AI Workspace (`BYOK`)
+### Latent — Opt-In Multimodal AI Workspace (`BYOK`)
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://ccut.app/en?tool=ai-image-streamer">
-        <img src="docs/screenshots/03-prompt-studio-workspace.webp" alt="Prompt Studio Batch Image Streaming Bench" width="100%" />
+        <img src="docs/screenshots/03-prompt-studio-workspace.webp" alt="Latent Batch Image Streaming Bench" width="100%" />
       </a>
       <p align="center">
         <strong>Real-Time Batch Streaming Bench</strong><br />
@@ -286,7 +286,7 @@ Real-time `AVIF`, `WebP`, `MozJPEG`, and `PNG` encoding inside a dedicated Web W
     </td>
     <td width="50%" valign="top">
       <a href="https://ccut.app/en?tool=ai-image-streamer">
-        <img src="docs/screenshots/03b-prompt-studio-library.webp" alt="Prompt Studio Unified Session Library" width="100%" />
+        <img src="docs/screenshots/03b-prompt-studio-library.webp" alt="Latent Unified Session Library" width="100%" />
       </a>
       <p align="center">
         <strong>Unified Session Media Library</strong><br />
@@ -323,9 +323,9 @@ Built responsive-first and installable as a single **Progressive Web App (PWA)**
       </p>
     </td>
     <td width="25%" valign="top">
-      <img src="docs/screenshots/mobile-04-prompt-studio.webp" alt="Mobile Prompt Studio" width="100%" />
+      <img src="docs/screenshots/mobile-04-prompt-studio.webp" alt="Mobile Latent" width="100%" />
       <p align="center">
-        <strong>Mobile Prompt Studio</strong><br />
+        <strong>Mobile Latent</strong><br />
         <sub>Stream multimodal batches &amp; sync to Drive from any phone</sub>
       </p>
     </td>
@@ -354,7 +354,7 @@ flowchart LR
         Worker --> Export
     end
 
-    subgraph OptIn["Optional Opt-In Cloud (Prompt Studio Only)"]
+    subgraph OptIn["Optional Opt-In Cloud (Latent Only)"]
         BYOK["External AI Providers (User BYOK API Key)"]
         Drive["Google Drive Sync (Optional User OAuth)"]
     end
@@ -392,7 +392,7 @@ Every tool's runtime behavior is transparent and directly auditable via **DevToo
 | **CSS Gradient & Chroma Studio** | Local (`Canvas` Pixel Buffer) | `0 bytes` sent | No |
 | **Favicon & PWA Bundler** | Local (`Canvas` + `JSZip`) | `0 bytes` sent | No |
 | **Studio Lab Modules (50 Queued)** | Local (`WASM` / `Canvas` / `WebCodecs`) | `0 bytes` sent | No |
-| **Prompt Studio (Multimodal AI)** | Cloud BYOK (`AES-256-GCM` Local Vault) | Direct to user's chosen AI provider / Drive | Optional OAuth |
+| **Latent (Multimodal AI)** | Cloud BYOK (`AES-256-GCM` Local Vault) | Direct to user's chosen AI provider / Drive | Optional OAuth |
 
 ---
 
@@ -431,7 +431,7 @@ Every tool's runtime behavior is transparent and directly auditable via **DevToo
    ```
 
 3. **Configure environment variables *(optional)*:**
-   All local suite tools run out of the box with zero configuration. To test **Google Drive OAuth sync** inside *Prompt Studio*, copy `.env.example` to `.env.local` and set `GOOGLE_CLIENT_ID`:
+   All local suite tools run out of the box with zero configuration. To test **Google Drive OAuth sync** inside *Latent*, copy `.env.example` to `.env.local` and set `GOOGLE_CLIENT_ID`:
    ```bash
    cp .env.example .env.local
    ```
@@ -485,10 +485,10 @@ clearcut-studio/
 │   │   ├── pricing/            # Free forever & community sponsorship model
 │   │   ├── privacy/            # Verifiable per-tool privacy specification
 │   │   └── terms/              # Terms of use
-│   ├── api/                    # Opt-in Prompt Studio AI & Google Drive OAuth routes
+│   ├── api/                    # Opt-in Latent AI & Google Drive OAuth routes
 │   └── offline/                # Offline PWA fallback route
 ├── components/
-│   ├── ai-streamer/            # Prompt Studio (BYOK multimodal workspace & AES-256 Vault)
+│   ├── ai-streamer/            # Latent (BYOK multimodal workspace & AES-256 Vault)
 │   ├── aspect-ratio-fitter/    # Aspect Ratio & 3D Canvas Fitter workspace
 │   ├── background-remover/     # ONNX AI Background Remover + manual brush editor
 │   ├── batch-watermarker/      # Studio Lab QA: Bulk watermarking module
