@@ -117,7 +117,7 @@ export function Footer({ dict, lang = "es", onSelectTool }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="mailto:soporte@clearcut.studio"
+                  href="mailto:support@ccut.app"
                   className="hover:text-white transition-colors"
                 >
                   {isEs ? "Soporte y Contacto" : "Support & Contact"}

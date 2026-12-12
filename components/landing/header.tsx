@@ -359,36 +359,26 @@ export function Header({
               </button>
             </div>
 
-            {/* Subtle Optional Account Entry */}
+            {/* Account Entry (Sign in / User Pill) */}
             {user ? (
               <Link
                 href={`/${lang}/account`}
-                className="hidden lg:inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-semibold transition-colors font-accent shadow-2xs"
+                className="hidden sm:inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-semibold transition-colors font-accent shadow-2xs"
               >
                 <span className="w-6 h-6 rounded-full bg-[#0c0e12] text-white text-[10px] font-mono font-bold flex items-center justify-center">
                   {userInitials || "CC"}
                 </span>
-                <span className="max-w-[110px] truncate">{userDisplayName || (isEs ? "Mi cuenta" : "Account")}</span>
+                <span className="max-w-[120px] truncate">{userDisplayName || (isEs ? "Mi cuenta" : "Account")}</span>
               </Link>
             ) : (
               <Link
                 href={`/${lang}/login`}
-                className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-semibold transition-colors font-accent shadow-2xs"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#0c0e12] hover:bg-primary text-white text-xs sm:text-sm font-semibold rounded-full transition-all tactile-button font-accent"
               >
-                <LogIn className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{signInLabel}</span>
               </Link>
             )}
-
-            {/* Tactile Studio Action */}
-            <Link
-              href={`/${lang}/?tool=background-remover`}
-              onClick={(e) => handleToolTrigger(e, STUDIO_TOOLS[0])}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#0c0e12] hover:bg-primary text-white text-xs sm:text-sm font-semibold rounded-full transition-all tactile-button font-accent"
-            >
-              <span>{isEs ? "Abrir Estudio" : "Open Studio"}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
 
             {/* Mobile Hamburger Button */}
             <button
@@ -553,16 +543,6 @@ export function Header({
                   </Link>
                 </div>
               )}
-              <Link
-                href={`/${lang}/?tool=background-remover`}
-                onClick={(e) => handleToolTrigger(e, STUDIO_TOOLS[0])}
-                className="w-full py-3 px-4 bg-[#0c0e12] hover:bg-primary text-white font-semibold text-sm rounded-full flex items-center justify-center gap-2 tactile-button font-accent"
-              >
-                <span>
-                  {isEs ? "Abrir Estudio Ahora" : "Open Studio Now"}
-                </span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
             </div>
           </div>
         </div>
