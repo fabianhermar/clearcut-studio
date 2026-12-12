@@ -15,8 +15,8 @@ export async function generateMetadata({
   return {
     title: isEs ? "Mi Cuenta | ClearCut Studio" : "My Account | ClearCut Studio",
     description: isEs
-      ? "Gestiona tu cuenta de ClearCut Studio, créditos de Prompt Studio y suscripción."
-      : "Manage your ClearCut Studio account, Prompt Studio credits, and subscription.",
+      ? "Gestiona tu cuenta de ClearCut Studio, créditos de Latent y suscripción."
+      : "Manage your ClearCut Studio account, Latent credits, and subscription.",
     robots: { index: false, follow: false },
   };
 }

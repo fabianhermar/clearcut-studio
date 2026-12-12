@@ -48,16 +48,16 @@ interface BillingBalanceResponse {
 function formatLedgerReason(reason: string, isEs: boolean): string {
   const mapEs: Record<string, string> = {
     pack_purchase: "Compra de pack de créditos",
-    subscription_grant: "Recarga mensual ClearCut Pro",
-    generation_debit: "Generación en Prompt Studio",
+    subscription_grant: "Recarga mensual Latent Pass",
+    generation_debit: "Generación en Latent",
     generation_refund: "Reembolso automático",
     promo_grant: "Créditos promocionales",
     manual_adjustment: "Ajuste de cuenta",
   };
   const mapEn: Record<string, string> = {
     pack_purchase: "Credit pack purchase",
-    subscription_grant: "ClearCut Pro monthly refill",
-    generation_debit: "Prompt Studio generation",
+    subscription_grant: "Latent Pass monthly refill",
+    generation_debit: "Latent generation",
     generation_refund: "Automatic refund",
     promo_grant: "Promotional credits",
     manual_adjustment: "Account adjustment",
@@ -167,8 +167,8 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
                   ? "Supabase Auth está listo en el código; solo falta configurar NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY en tus variables de entorno."
                   : "Supabase Auth is wired in code; add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to your environment variables to activate live sessions."
                 : isEs
-                ? "Gestiona tu perfil, créditos de Prompt Studio y suscripción desde un solo lugar."
-                : "Manage your profile, Prompt Studio credits, and subscription from one place."}
+                ? "Gestiona tu perfil, créditos de Latent y suscripción desde un solo lugar."
+                : "Manage your profile, Latent credits, and subscription from one place."}
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -294,8 +294,8 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
             </div>
             <p className="text-xs text-white/65 font-accent mt-1.5">
               {isEs
-                ? "Saldo unificado para todos los modelos Cloud AI de Prompt Studio."
-                : "Unified balance across all Prompt Studio Cloud AI models."}
+                ? "Saldo unificado para todos los modelos Cloud AI de Latent."
+                : "Unified balance across all Latent Cloud AI models."}
             </p>
           </div>
           <Link
@@ -318,7 +318,7 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
           <div>
             <div className="text-xl font-bold font-heading text-foreground">
               {hasActiveSub
-                ? "ClearCut Pro"
+                ? "Latent Pass"
                 : isEs
                 ? "Estudio Libre + BYOK"
                 : "Free Studio + BYOK"}
@@ -329,8 +329,8 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
                   ? `Próxima renovación: ${new Date(sub.current_period_end).toLocaleDateString("es-MX")}`
                   : `Next renewal: ${new Date(sub.current_period_end).toLocaleDateString("en-US")}`
                 : isEs
-                ? "Todas las herramientas locales (0 B) y Prompt Studio con tus propias API keys son gratis."
-                : "All local tools (0 B) and Prompt Studio with your own API keys are free."}
+                ? "Todas las herramientas locales (0 B) y Latent con tus propias API keys son gratis."
+                : "All local tools (0 B) and Latent with your own API keys are free."}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -356,7 +356,7 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline font-accent"
               >
                 <KeyRound className="w-3.5 h-3.5" />
-                <span>{isEs ? "Abrir Prompt Studio" : "Open Prompt Studio"}</span>
+                <span>{isEs ? "Abrir Latent" : "Open Latent"}</span>
               </Link>
             )}
           </div>

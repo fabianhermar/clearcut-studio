@@ -254,7 +254,7 @@ export function PricingSection({ dict, lang = "es" }: PricingSectionProps) {
           </div>
         </div>
 
-        {/* Prompt Studio Cloud AI — Credit Packs & Optional Subscription */}
+        {/* Latent Cloud AI — Credit Packs & Optional Subscription */}
         <PromptStudioPlans lang={lang} />
 
         {/* Philosophy & 3 Pillars (Swiss Hairline Grid) */}

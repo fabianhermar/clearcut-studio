@@ -224,7 +224,7 @@
     "login": {
       "badge": "ClearCut Access",
       "title": "Welcome back",
-      "subtitle": "Access your Prompt Studio credits, subscription, and upcoming Cloud AI tools.",
+      "subtitle": "Access your Latent credits, subscription, and upcoming Cloud AI tools.",
       "emailLabel": "Email address",
       "emailPlaceholder": "you@email.com",
       "passwordLabel": "Password",
@@ -239,7 +239,7 @@
     "register": {
       "badge": "ClearCut Studio Account",
       "title": "Create your account",
-      "subtitle": "One account for your Prompt Studio credits and subscription. All local tools remain 100% free with no account required.",
+      "subtitle": "One account for your Latent credits and subscription. All local tools remain 100% free with no account required.",
       "nameLabel": "Name",
       "namePlaceholder": "Your name or handle",
       "emailLabel": "Email address",
@@ -286,7 +286,7 @@
     },
     "aside": {
       "eyebrow": "OPTICAL ATELIER // CLOUD & LOCAL",
-      "headline": "One account for the entire Prompt Studio ecosystem.",
+      "headline": "One account for the entire Latent ecosystem.",
       "description": "Keep using all local tools 100% free with zero uploads, and sign in only when you want unified credits or a subscription for Cloud AI models.",
       "pillars": [
         {

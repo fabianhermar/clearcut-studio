@@ -73,7 +73,7 @@ export function NotFoundCanvas({ defaultLang = "es" }: NotFoundCanvasProps) {
       slug: "ai-image-streamer",
       icon: Sparkles,
       code: "07",
-      title: "Prompt Studio",
+      title: "Latent",
       tag: "CLOUD AI",
     },
   ];

@@ -72,7 +72,7 @@ export function StudioSidebar({
 }: StudioSidebarProps) {
   return (
     <aside
-      aria-label={isEn ? "Prompt Studio Sections" : "Secciones de Prompt Studio"}
+      aria-label={isEn ? "Latent Sections" : "Secciones de Latent"}
       className={`hidden lg:flex flex-col border-r border-border bg-card/90 backdrop-blur-xs transition-all duration-200 shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] ${
         sidebarCollapsed ? "w-[74px]" : "w-[252px]"
       }`}

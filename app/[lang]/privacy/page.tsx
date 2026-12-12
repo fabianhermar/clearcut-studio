@@ -116,12 +116,12 @@ export default async function PrivacyPage({
           network: "0 B de imagen enviados",
         },
         {
-          tool: "Prompt Studio — Modo BYOK (Opt-in)",
+          tool: "Latent — Modo BYOK (Opt-in)",
           execution: "Proxy sin estado con tu API Key local",
           network: "Solo hacia el proveedor de IA elegido",
         },
         {
-          tool: "Prompt Studio — Modo Créditos (Experimental)",
+          tool: "Latent — Modo Créditos (Experimental)",
           execution: "Proxy autenticado + libro mayor Supabase",
           network: "Prompt enviado al proveedor IA; 0 retención en ClearCut",
         },
@@ -158,12 +158,12 @@ export default async function PrivacyPage({
           network: "0 B image bytes sent",
         },
         {
-          tool: "Prompt Studio — BYOK Mode (Opt-in)",
+          tool: "Latent — BYOK Mode (Opt-in)",
           execution: "Stateless proxy using your local API Key",
           network: "Transmitted only to chosen AI provider",
         },
         {
-          tool: "Prompt Studio — Credits Mode (Experimental)",
+          tool: "Latent — Credits Mode (Experimental)",
           execution: "Authenticated proxy + Supabase ledger",
           network: "Prompt sent to AI provider; 0 media retention on ClearCut",
         },
@@ -197,7 +197,7 @@ export default async function PrivacyPage({
         },
         {
           vendor: "Google Drive API (Opt-in)",
-          role: "Exportación voluntaria de activos generados desde Prompt Studio",
+          role: "Exportación voluntaria de activos generados desde Latent",
           data: "Token OAuth en sesión local del navegador y archivos que tú decidas guardar manualmente en tu unidad.",
           region: "Global",
         },
@@ -216,7 +216,7 @@ export default async function PrivacyPage({
         {
           vendor: "Proveedores de IA de Terceros (Opt-in)",
           role: "Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI, ElevenLabs",
-          data: "Prompts, referencias e instrucciones enviadas únicamente cuando ejecutas una generación en Prompt Studio.",
+          data: "Prompts, referencias e instrucciones enviadas únicamente cuando ejecutas una generación en Latent.",
           region: "EE. UU. / UE (según proveedor)",
         },
       ]
@@ -247,7 +247,7 @@ export default async function PrivacyPage({
         },
         {
           vendor: "Google Drive API (Opt-in)",
-          role: "Voluntary export of generated assets from Prompt Studio",
+          role: "Voluntary export of generated assets from Latent",
           data: "Client-side OAuth session token and files you explicitly save to your own Drive.",
           region: "Global",
         },
@@ -266,7 +266,7 @@ export default async function PrivacyPage({
         {
           vendor: "Third-Party AI Providers (Opt-in)",
           role: "Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI, ElevenLabs",
-          data: "Prompts, reference inputs, and generation parameters transmitted solely when you trigger a run in Prompt Studio.",
+          data: "Prompts, reference inputs, and generation parameters transmitted solely when you trigger a run in Latent.",
           region: "US / EU (per provider)",
         },
       ];
@@ -279,7 +279,7 @@ export default async function PrivacyPage({
           title: "Alcance, Responsable del Tratamiento y Principio de Minimización",
           paragraphs: [
             "La presente Política de Privacidad regula la recopilación, uso, almacenamiento, transferencia y protección de datos personales y técnicos derivados del acceso y uso de ClearCut Studio, disponible en https://ccut.app y sus subrutas, aplicación web progresiva (PWA) y APIs asociadas (en adelante, la \"Plataforma\" o el \"Servicio\").",
-            "ClearCut Studio opera bajo el principio arquitectónico de privacidad desde el diseño (Privacy by Design) y minimización estricta de datos. Nuestro modelo separa de forma auditable dos capas operativas: (a) la Suite Local-First, que procesa archivos íntegramente en tu dispositivo sin requerir cuenta ni transmisión de archivos a servidores, y (b) los Servicios Cloud opcionales (cuentas de usuario, billetera de créditos, suscripciones y Prompt Studio), que únicamente procesan los datos estrictamente necesarios cuando el usuario los activa de manera voluntaria.",
+            "ClearCut Studio opera bajo el principio arquitectónico de privacidad desde el diseño (Privacy by Design) y minimización estricta de datos. Nuestro modelo separa de forma auditable dos capas operativas: (a) la Suite Local-First, que procesa archivos íntegramente en tu dispositivo sin requerir cuenta ni transmisión de archivos a servidores, y (b) los Servicios Cloud opcionales (cuentas de usuario, billetera de créditos, suscripciones y Latent), que únicamente procesan los datos estrictamente necesarios cuando el usuario los activa de manera voluntaria.",
           ],
           bullets: [
             {
@@ -292,7 +292,7 @@ export default async function PrivacyPage({
             },
             {
               lead: "Aceptación informada:",
-              text: "Al acceder a la Plataforma, crear una cuenta o utilizar Prompt Studio, declaras haber leído y comprendido las prácticas descritas en este documento.",
+              text: "Al acceder a la Plataforma, crear una cuenta o utilizar Latent, declaras haber leído y comprendido las prácticas descritas en este documento.",
             },
           ],
         },
@@ -348,9 +348,9 @@ export default async function PrivacyPage({
         {
           id: "prompt-studio",
           code: "05",
-          title: "Prompt Studio Cloud AI: Modo BYOK vs. Modo Créditos",
+          title: "Latent Cloud AI: Modo BYOK vs. Modo Créditos",
           paragraphs: [
-            "Dado que los modelos generativos multimodales de frontera superan las capacidades del hardware local del navegador, Prompt Studio ofrece de manera explícita y opcional dos modos de ejecución:",
+            "Dado que los modelos generativos multimodales de frontera superan las capacidades del hardware local del navegador, Latent ofrece de manera explícita y opcional dos modos de ejecución:",
           ],
           bullets: [
             {
@@ -365,7 +365,7 @@ export default async function PrivacyPage({
           callout: {
             tone: "warning",
             title: "Políticas de los proveedores externos de IA",
-            body: "Cuando envías prompts o referencias en Prompt Studio (en modo BYOK o Créditos), dichos datos quedan sujetos a las políticas de privacidad, retención y seguridad del proveedor de IA que elegiste (Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI o ElevenLabs). No introduzcas información médica, financiera confidencial ni secretos corporativos en prompts dirigidos a terceros.",
+            body: "Cuando envías prompts o referencias en Latent (en modo BYOK o Créditos), dichos datos quedan sujetos a las políticas de privacidad, retención y seguridad del proveedor de IA que elegiste (Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI o ElevenLabs). No introduzcas información médica, financiera confidencial ni secretos corporativos en prompts dirigidos a terceros.",
           },
         },
         {
@@ -373,7 +373,7 @@ export default async function PrivacyPage({
           code: "06",
           title: "Integración Opcional con Google Drive",
           paragraphs: [
-            "Prompt Studio incluye una integración estrictamente voluntaria con Google Drive para guardar copias de tus activos generados directamente en tu unidad personal. Esta conexión utiliza OAuth 2.0 en cliente con permisos limitados a los archivos creados por la aplicación.",
+            "Latent incluye una integración estrictamente voluntaria con Google Drive para guardar copias de tus activos generados directamente en tu unidad personal. Esta conexión utiliza OAuth 2.0 en cliente con permisos limitados a los archivos creados por la aplicación.",
             "ClearCut Studio no lee, enumera ni modifica otros documentos de tu Google Drive, ni almacena tokens de actualización de Google Drive en servidores remotos. El uso y transferencia de información recibida de las APIs de Google cumple con la Política de Datos de Usuario de los Servicios de API de Google, incluidos los requisitos de Uso Limitado.",
           ],
         },
@@ -382,7 +382,7 @@ export default async function PrivacyPage({
           code: "07",
           title: "Pagos, Facturación, Impuestos y Merchant of Record (Polar.sh)",
           paragraphs: [
-            "Para la compra de paquetes de créditos prepago y suscripciones mensuales de ClearCut Pro (cuando estén habilitadas fuera de fase experimental), ClearCut Studio utiliza a Polar Software Inc. (Polar.sh) como Merchant of Record (Comerciante Registrado).",
+            "Para la compra de paquetes de créditos prepago y suscripciones mensuales de Latent Pass (cuando estén habilitadas fuera de fase experimental), ClearCut Studio utiliza a Polar Software Inc. (Polar.sh) como Merchant of Record (Comerciante Registrado).",
             "Esto significa que Polar.sh procesa directamente el cobro (sobre infraestructura certificada PCI-DSS de Stripe), calcula y recauda los impuestos indirectos aplicables según tu jurisdicción (IVA, VAT, Sales Tax) y emite tus recibos fiscales. ClearCut Studio solo recibe notificaciones webhook firmadas criptográficamente (Standard Webhooks) con el identificador de transacción, estado de pago y metadatos de tu cuenta para acreditar tu saldo en el libro mayor.",
           ],
         },
@@ -418,7 +418,7 @@ export default async function PrivacyPage({
           bullets: [
             {
               lead: "Ejecución de un contrato:",
-              text: "Para proveer tu cuenta, gestionar tu saldo de créditos, procesar compras/suscripciones y ejecutar solicitudes en Prompt Studio.",
+              text: "Para proveer tu cuenta, gestionar tu saldo de créditos, procesar compras/suscripciones y ejecutar solicitudes en Latent.",
             },
             {
               lead: "Consentimiento explícito:",
@@ -439,7 +439,7 @@ export default async function PrivacyPage({
           code: "10",
           title: "Conservación de Datos y Eliminación de Cuenta",
           paragraphs: [
-            "Los archivos procesados en herramientas locales tienen una retención de 0 segundos en nuestros servidores (nunca salen de tu dispositivo). Los prompts y activos generados en Prompt Studio no se persisten en servidores de ClearCut Studio.",
+            "Los archivos procesados en herramientas locales tienen una retención de 0 segundos en nuestros servidores (nunca salen de tu dispositivo). Los prompts y activos generados en Latent no se persisten en servidores de ClearCut Studio.",
             "Los datos de cuenta (perfil y preferencias) se conservan mientras tu cuenta permanezca activa. Puedes solicitar la eliminación completa de tu cuenta y datos personales en cualquier momento escribiendo a support@ccut.app. Una vez verificada tu identidad, eliminaremos tu perfil y registros asociados en un plazo máximo de 30 días naturales, salvo los registros de transacciones comerciales que deban conservarse de forma disociada o por mandato fiscal/legal aplicable.",
           ],
         },
@@ -498,7 +498,7 @@ export default async function PrivacyPage({
           title: "Scope, Data Controller & Data Minimization Principle",
           paragraphs: [
             "This Privacy Policy governs the collection, processing, storage, transfer, and protection of personal and technical information arising from your access to and use of ClearCut Studio, available at https://ccut.app, its Progressive Web App (PWA), and associated APIs (collectively, the \"Platform\" or \"Service\").",
-            "ClearCut Studio is engineered under Privacy by Design and strict data minimization. Our architecture audibly separates two operational layers: (a) the Local-First Suite, which processes files entirely on your device without accounts or file uploads, and (b) optional Cloud Services (user accounts, credit wallet, subscriptions, and Prompt Studio), which process only the minimum data strictly required when you explicitly opt in.",
+            "ClearCut Studio is engineered under Privacy by Design and strict data minimization. Our architecture audibly separates two operational layers: (a) the Local-First Suite, which processes files entirely on your device without accounts or file uploads, and (b) optional Cloud Services (user accounts, credit wallet, subscriptions, and Latent), which process only the minimum data strictly required when you explicitly opt in.",
           ],
           bullets: [
             {
@@ -511,7 +511,7 @@ export default async function PrivacyPage({
             },
             {
               lead: "Informed Acceptance:",
-              text: "By accessing the Platform, creating an optional account, or invoking Prompt Studio, you acknowledge the practices set forth in this policy.",
+              text: "By accessing the Platform, creating an optional account, or invoking Latent, you acknowledge the practices set forth in this policy.",
             },
           ],
         },
@@ -534,7 +534,7 @@ export default async function PrivacyPage({
           code: "03",
           title: "Categories of Personal Data We Collect",
           paragraphs: [
-            "If you use only local tools or Prompt Studio in BYOK mode without signing in, ClearCut Studio collects no name, email address, or payment details. Only when you voluntarily create an account, purchase credits, or subscribe do we process the following strictly bounded categories:",
+            "If you use only local tools or Latent in BYOK mode without signing in, ClearCut Studio collects no name, email address, or payment details. Only when you voluntarily create an account, purchase credits, or subscribe do we process the following strictly bounded categories:",
           ],
           bullets: [
             {
@@ -567,9 +567,9 @@ export default async function PrivacyPage({
         {
           id: "prompt-studio",
           code: "05",
-          title: "Prompt Studio Cloud AI: BYOK Mode vs. Managed Credits Mode",
+          title: "Latent Cloud AI: BYOK Mode vs. Managed Credits Mode",
           paragraphs: [
-            "Because frontier multimodal generative models exceed local browser hardware capabilities, Prompt Studio offers two explicit, opt-in execution modes:",
+            "Because frontier multimodal generative models exceed local browser hardware capabilities, Latent offers two explicit, opt-in execution modes:",
           ],
           bullets: [
             {
@@ -584,7 +584,7 @@ export default async function PrivacyPage({
           callout: {
             tone: "warning",
             title: "Upstream Third-Party AI Provider Policies",
-            body: "Prompts and reference media submitted through Prompt Studio (in either BYOK or Credits mode) are governed by the privacy, retention, and safety policies of the AI provider you select (Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI, or ElevenLabs). Do not submit sensitive medical, financial, or confidential trade-secret data in third-party AI prompts.",
+            body: "Prompts and reference media submitted through Latent (in either BYOK or Credits mode) are governed by the privacy, retention, and safety policies of the AI provider you select (Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI, or ElevenLabs). Do not submit sensitive medical, financial, or confidential trade-secret data in third-party AI prompts.",
           },
         },
         {
@@ -592,7 +592,7 @@ export default async function PrivacyPage({
           code: "06",
           title: "Optional Google Drive Integration",
           paragraphs: [
-            "Prompt Studio provides an optional client-side integration with Google Drive so you can export generated assets directly to your personal Drive. This feature uses OAuth 2.0 scoped strictly to files created by ClearCut Studio.",
+            "Latent provides an optional client-side integration with Google Drive so you can export generated assets directly to your personal Drive. This feature uses OAuth 2.0 scoped strictly to files created by ClearCut Studio.",
             "ClearCut Studio does not read, list, or modify unrelated files in your Google Drive, and does not store Google Drive refresh tokens on remote servers. Our use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
           ],
         },
@@ -601,7 +601,7 @@ export default async function PrivacyPage({
           code: "07",
           title: "Payments, Taxes & Merchant of Record (Polar.sh)",
           paragraphs: [
-            "For credit pack purchases and optional ClearCut Pro monthly subscriptions (once enabled outside experimental preview), ClearCut Studio partners with Polar Software Inc. (Polar.sh) as our Merchant of Record.",
+            "For credit pack purchases and optional Latent Pass monthly subscriptions (once enabled outside experimental preview), ClearCut Studio partners with Polar Software Inc. (Polar.sh) as our Merchant of Record.",
             "Polar.sh directly processes payments (over PCI-DSS certified Stripe infrastructure), calculates and remits applicable global indirect taxes (VAT, GST, Sales Tax), and issues compliant tax receipts. ClearCut Studio receives only cryptographically verified webhook events (Standard Webhooks) containing transaction identifiers, payment status, and account metadata to update your credit ledger and subscription state.",
           ],
         },
@@ -637,7 +637,7 @@ export default async function PrivacyPage({
           bullets: [
             {
               lead: "Performance of a Contract:",
-              text: "Providing your account, maintaining your credit balance, fulfilling purchases/subscriptions, and executing Prompt Studio requests.",
+              text: "Providing your account, maintaining your credit balance, fulfilling purchases/subscriptions, and executing Latent requests.",
             },
             {
               lead: "Explicit Consent:",
@@ -658,7 +658,7 @@ export default async function PrivacyPage({
           code: "10",
           title: "Data Retention & Account Deletion",
           paragraphs: [
-            "Files processed in local tools have 0 seconds of server retention (they never leave your device). Prompts and generated media in Prompt Studio are not stored on ClearCut Studio servers.",
+            "Files processed in local tools have 0 seconds of server retention (they never leave your device). Prompts and generated media in Latent are not stored on ClearCut Studio servers.",
             "Account profile data is retained while your account remains active. You may request complete deletion of your account and personal data at any time by emailing support@ccut.app. Upon identity verification, we will delete your profile and associated records within 30 calendar days, except where commercial transaction records must be retained in anonymized or legally mandated form for tax and accounting compliance.",
           ],
         },

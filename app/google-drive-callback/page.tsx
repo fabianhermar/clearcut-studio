@@ -81,7 +81,7 @@ export default function GoogleDriveCallbackPage() {
             href="/es?tool=ai-image-streamer"
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0c0e12] text-white text-sm font-semibold hover:bg-[#1e40ff] transition-colors"
           >
-            Volver a Prompt Studio
+            Volver a Latent
           </a>
         )}
       </div>

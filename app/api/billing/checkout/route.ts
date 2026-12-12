@@ -64,8 +64,8 @@ export async function POST(request: NextRequest) {
       {
         error:
           lang === "es"
-            ? "El sistema de créditos está en fase experimental y las compras están temporalmente pausadas. Puedes usar Prompt Studio gratis en modo BYOK."
-            : "The credit system is currently in experimental preview and purchases are temporarily paused. You can use Prompt Studio for free in BYOK mode.",
+            ? "El sistema de créditos está en fase experimental y las compras están temporalmente pausadas. Puedes usar Latent gratis en modo BYOK."
+            : "The credit system is currently in experimental preview and purchases are temporarily paused. You can use Latent for free in BYOK mode.",
         code: "CREDITS_EXPERIMENTAL_PAUSED",
       },
       { status: 503 }

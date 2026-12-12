@@ -53,7 +53,7 @@ export default async function TermsPage({
           label: "CRÉDITOS Y BYOK",
           value: "Híbrido Transparente",
           detail:
-            "BYOK sigue siendo gratuito con 0% de comisión; los créditos prepago y ClearCut Pro (en fase experimental) se gestionan vía Polar.sh.",
+            "BYOK sigue siendo gratuito con 0% de comisión; los créditos prepago y Latent Pass (en fase experimental) se gestionan vía Polar.sh.",
         },
         {
           label: "REEMBOLSO AUTOMÁTICO",
@@ -73,7 +73,7 @@ export default async function TermsPage({
           label: "CREDITS & BYOK",
           value: "Transparent Hybrid",
           detail:
-            "BYOK remains free with 0% markup; prepaid credit packs and ClearCut Pro (experimental preview) are processed via Polar.sh.",
+            "BYOK remains free with 0% markup; prepaid credit packs and Latent Pass (experimental preview) are processed via Polar.sh.",
         },
         {
           label: "AUTOMATIC REFUNDS",
@@ -111,8 +111,8 @@ export default async function TermsPage({
               text: "Herramientas en desarrollo o evaluación previa marcadas como \"Pronto\", cuyas especificaciones técnicas pueden evolucionar antes de su activación general.",
             },
             {
-              lead: "Prompt Studio — Cloud AI Hub (Opt-in):",
-              text: "Espacio multimodal para generación y edición de imagen, video y audio mediante modelos de terceros, disponible gratuitamente en modo BYOK (trayendo tus propias claves API) o de forma opcional mediante Créditos gestionados / ClearCut Pro (actualmente en fase experimental).",
+              lead: "Latent — Cloud AI Hub (Opt-in):",
+              text: "Espacio multimodal para generación y edición de imagen, video y audio mediante modelos de terceros, disponible gratuitamente en modo BYOK (trayendo tus propias claves API) o de forma opcional mediante Créditos gestionados / Latent Pass (actualmente en fase experimental).",
             },
           ],
         },
@@ -121,7 +121,7 @@ export default async function TermsPage({
           code: "03",
           title: "Cuentas de Usuario, Inicio de Sesión OAuth y Seguridad",
           paragraphs: [
-            "No necesitas crear una cuenta para utilizar las herramientas locales ni Prompt Studio en modo BYOK. Si decides registrar una cuenta (mediante correo y contraseña o mediante Google, Microsoft o GitHub OAuth) para gestionar créditos o suscripciones, te comprometes a proporcionar información veraz y actualizada.",
+            "No necesitas crear una cuenta para utilizar las herramientas locales ni Latent en modo BYOK. Si decides registrar una cuenta (mediante correo y contraseña o mediante Google, Microsoft o GitHub OAuth) para gestionar créditos o suscripciones, te comprometes a proporcionar información veraz y actualizada.",
             "Eres el único responsable de salvaguardar la confidencialidad de tus credenciales, de tu dispositivo y de toda actividad realizada bajo tu sesión. Debes notificarnos de inmediato a support@ccut.app si sospechas acceso no autorizado. ClearCut Studio no será responsable por pérdidas derivadas del uso indebido de tus credenciales por negligencia del Usuario.",
           ],
         },
@@ -139,7 +139,7 @@ export default async function TermsPage({
           code: "05",
           title: "Créditos, Suscripciones, Precios y Polar.sh (Merchant of Record)",
           paragraphs: [
-            "ClearCut Studio ofrece de forma opcional paquetes de créditos prepago de pago único (sin fecha de vencimiento mientras tu cuenta permanezca activa) y una suscripción mensual opcional (ClearCut Pro) que acredita créditos cada ciclo de facturación. La unidad de referencia base equivale a 1 crédito = $0.01 USD (500 créditos por $5 USD en el paquete inicial).",
+            "ClearCut Studio ofrece de forma opcional paquetes de créditos prepago de pago único (sin fecha de vencimiento mientras tu cuenta permanezca activa) y una suscripción mensual opcional (Latent Pass) que acredita créditos cada ciclo de facturación. La unidad de referencia base equivale a 1 crédito = $0.01 USD (500 créditos por $5 USD en el paquete inicial).",
             "Todas las transacciones comerciales son procesadas por Polar Software Inc. (Polar.sh) en calidad de Merchant of Record. Polar.sh gestiona el cobro, los impuestos indirectos (IVA/VAT/Sales Tax), la emisión de comprobantes fiscales y el portal de autogestión de suscripciones. Puedes cancelar tu suscripción en cualquier momento desde tu panel de Cuenta (Administrar suscripción); la cancelación surtirá efecto al cierre del periodo ya pagado sin penalizaciones.",
           ],
           bullets: [
@@ -173,7 +173,7 @@ export default async function TermsPage({
           title: "Propiedad Intelectual de tus Archivos, Prompts y Resultados",
           paragraphs: [
             "Conservas el 100% de la titularidad, derechos de autor y derechos de explotación comercial sobre todas las fotografías, gráficos, documentos y archivos que proceses en nuestras herramientas locales. ClearCut Studio no reclama ni adquiere licencia alguna sobre tus archivos locales.",
-            "En el caso de activos generados mediante Prompt Studio (imagen, video o audio), ClearCut Studio no reclama propiedad sobre tus prompts ni sobre los resultados generados, cediéndote en la máxima medida permitida por la ley cualquier derecho que pudiera correspondernos. No obstante, reconoces que la titularidad, derechos comerciales y registrabilidad de obras generadas por IA están sujetos también a los términos del proveedor de IA seleccionado y a la legislación vigente de derechos de autor en tu país.",
+            "En el caso de activos generados mediante Latent (imagen, video o audio), ClearCut Studio no reclama propiedad sobre tus prompts ni sobre los resultados generados, cediéndote en la máxima medida permitida por la ley cualquier derecho que pudiera correspondernos. No obstante, reconoces que la titularidad, derechos comerciales y registrabilidad de obras generadas por IA están sujetos también a los términos del proveedor de IA seleccionado y a la legislación vigente de derechos de autor en tu país.",
           ],
         },
         {
@@ -190,7 +190,7 @@ export default async function TermsPage({
           code: "09",
           title: "Política de Uso Aceptable (AUP) y Conductas Prohibidas",
           paragraphs: [
-            "Para proteger a la comunidad, la legalidad internacional y nuestra relación con procesadores de pago (Polar.sh / Stripe) e infraestructura cloud, queda estrictamente prohibido utilizar la Plataforma —y en particular el modo Créditos de Prompt Studio— para:",
+            "Para proteger a la comunidad, la legalidad internacional y nuestra relación con procesadores de pago (Polar.sh / Stripe) e infraestructura cloud, queda estrictamente prohibido utilizar la Plataforma —y en particular el modo Créditos de Latent— para:",
           ],
           bullets: [
             {
@@ -216,7 +216,7 @@ export default async function TermsPage({
           code: "10",
           title: "Servicios de Terceros y Proveedores Externos de IA",
           paragraphs: [
-            "Prompt Studio y las integraciones opcionales (Google Drive, Supabase, Polar.sh, Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI y ElevenLabs) dependen de infraestructuras y APIs operadas por terceros independientes. ClearCut Studio no controla ni garantiza la disponibilidad ininterrumpida, tiempos de respuesta, políticas de moderación ni exactitud de los resultados de dichos proveedores externos.",
+            "Latent y las integraciones opcionales (Google Drive, Supabase, Polar.sh, Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI y ElevenLabs) dependen de infraestructuras y APIs operadas por terceros independientes. ClearCut Studio no controla ni garantiza la disponibilidad ininterrumpida, tiempos de respuesta, políticas de moderación ni exactitud de los resultados de dichos proveedores externos.",
           ],
         },
         {
@@ -290,8 +290,8 @@ export default async function TermsPage({
               text: "Modules under active development or staged QA (marked \"Soon\"), whose specifications may evolve prior to general availability.",
             },
             {
-              lead: "Prompt Studio — Cloud AI Hub (Opt-in):",
-              text: "Multimodal workspace for third-party AI image, video, and audio generation, available for free via BYOK (Bring Your Own Key) or optionally via Managed Credits / ClearCut Pro (currently in experimental preview).",
+              lead: "Latent — Cloud AI Hub (Opt-in):",
+              text: "Multimodal workspace for third-party AI image, video, and audio generation, available for free via BYOK (Bring Your Own Key) or optionally via Managed Credits / Latent Pass (currently in experimental preview).",
             },
           ],
         },
@@ -300,7 +300,7 @@ export default async function TermsPage({
           code: "03",
           title: "User Accounts, OAuth Sign-In & Account Security",
           paragraphs: [
-            "No account is required to use local tools or Prompt Studio in BYOK mode. If you choose to create an account (via email/password or Google, Microsoft, or GitHub OAuth) to manage credits or subscriptions, you agree to provide accurate and current information.",
+            "No account is required to use local tools or Latent in BYOK mode. If you choose to create an account (via email/password or Google, Microsoft, or GitHub OAuth) to manage credits or subscriptions, you agree to provide accurate and current information.",
             "You are solely responsible for safeguarding your account credentials, device security, and all activities occurring under your session. Notify support@ccut.app promptly upon suspecting unauthorized access. ClearCut Studio is not liable for losses arising from unauthorized account use resulting from your failure to protect your credentials.",
           ],
         },
@@ -318,7 +318,7 @@ export default async function TermsPage({
           code: "05",
           title: "Credits, Subscriptions, Pricing & Polar.sh (Merchant of Record)",
           paragraphs: [
-            "ClearCut Studio optionally offers one-time prepaid credit packs (which never expire while your account remains active) and an optional monthly subscription (ClearCut Pro) that grants monthly credits upon each billing cycle. The base reference unit is 1 credit = $0.01 USD (500 credits for $5 USD in the Starter Pack).",
+            "ClearCut Studio optionally offers one-time prepaid credit packs (which never expire while your account remains active) and an optional monthly subscription (Latent Pass) that grants monthly credits upon each billing cycle. The base reference unit is 1 credit = $0.01 USD (500 credits for $5 USD in the Starter Pack).",
             "All commercial payments are processed by Polar Software Inc. (Polar.sh) acting as Merchant of Record. Polar.sh handles payment collection, applicable global indirect taxes (VAT, GST, Sales Tax), tax receipts, and the self-service Customer Portal. You may cancel a subscription at any time via your Account dashboard (Manage subscription); cancellation takes effect at the end of the current paid period with no penalties.",
           ],
           bullets: [
@@ -352,7 +352,7 @@ export default async function TermsPage({
           title: "Intellectual Property — Your Files, Prompts & Outputs",
           paragraphs: [
             "You retain 100% ownership, copyright, and commercial usage rights over all photographs, graphics, documents, and assets processed through our local tools. ClearCut Studio claims no license or rights over your local files.",
-            "For assets generated through Prompt Studio (image, video, or audio), ClearCut Studio claims no ownership over your prompts or generated outputs and assigns to you, to the fullest extent permitted by law, any rights we might hold in those outputs. You acknowledge that commercial rights and copyrightability of AI-generated works are also subject to the selected AI provider's terms and applicable copyright law in your jurisdiction.",
+            "For assets generated through Latent (image, video, or audio), ClearCut Studio claims no ownership over your prompts or generated outputs and assigns to you, to the fullest extent permitted by law, any rights we might hold in those outputs. You acknowledge that commercial rights and copyrightability of AI-generated works are also subject to the selected AI provider's terms and applicable copyright law in your jurisdiction.",
           ],
         },
         {
@@ -369,7 +369,7 @@ export default async function TermsPage({
           code: "09",
           title: "Acceptable Use Policy (AUP) & Prohibited Conduct",
           paragraphs: [
-            "To protect users, legal compliance, and our standing with payment processors (Polar.sh / Stripe) and cloud infrastructure providers, you are strictly prohibited from using the Platform—especially Prompt Studio Managed Credits—to:",
+            "To protect users, legal compliance, and our standing with payment processors (Polar.sh / Stripe) and cloud infrastructure providers, you are strictly prohibited from using the Platform—especially Latent Managed Credits—to:",
           ],
           bullets: [
             {
@@ -395,7 +395,7 @@ export default async function TermsPage({
           code: "10",
           title: "Third-Party Services & Upstream AI Providers",
           paragraphs: [
-            "Prompt Studio and optional integrations (Google Drive, Supabase, Polar.sh, Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI, and ElevenLabs) rely on independent third-party infrastructure. ClearCut Studio does not control or warrant the uptime, latency, safety filtering, or output accuracy of external providers.",
+            "Latent and optional integrations (Google Drive, Supabase, Polar.sh, Google Gemini, OpenAI, xAI, Black Forest Labs, Fal.ai, Stability AI, and ElevenLabs) rely on independent third-party infrastructure. ClearCut Studio does not control or warrant the uptime, latency, safety filtering, or output accuracy of external providers.",
           ],
         },
         {

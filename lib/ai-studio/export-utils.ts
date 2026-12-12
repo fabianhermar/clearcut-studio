@@ -132,7 +132,7 @@ export async function downloadAssetsAsZip(
     "manifest.json",
     JSON.stringify(
       {
-        generator: "ClearCut Prompt Studio",
+        generator: "ClearCut Latent",
         exportedAt: new Date().toISOString(),
         count: assets.length,
         items: manifest,

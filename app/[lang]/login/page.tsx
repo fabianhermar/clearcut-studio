@@ -14,8 +14,8 @@ export async function generateMetadata({
   return {
     title: isEs ? "Iniciar sesión | ClearCut Studio" : "Sign in | ClearCut Studio",
     description: isEs
-      ? "Inicia sesión en ClearCut Studio con Google, Microsoft, GitHub o correo electrónico para acceder a tus créditos de Prompt Studio."
-      : "Sign in to ClearCut Studio with Google, Microsoft, GitHub, or email to access your Prompt Studio credits.",
+      ? "Inicia sesión en ClearCut Studio con Google, Microsoft, GitHub o correo electrónico para acceder a tus créditos de Latent."
+      : "Sign in to ClearCut Studio with Google, Microsoft, GitHub, or email to access your Latent credits.",
     robots: { index: false, follow: true },
     alternates: {
       canonical: `https://ccut.app/${lang}/login`,
