@@ -3,6 +3,20 @@ import type { AiModelSpec, ImageModelCapabilities } from "../types";
 export const IMAGE_MODELS: AiModelSpec[] = [
   // --- GOOGLE GEMINI · NANO BANANA (GOOGLE AI STUDIO) ---
   {
+    id: "gemini-nano-banana-3",
+    name: "Nano Banana 3",
+    provider: "gemini",
+    family: "Google · Nano Banana",
+    kinds: ["image"],
+    supportsEdit: true,
+    supportsReference: true,
+    featureTags: ["4K", "Edit", "Ref", "New"],
+    badgeEs: "Nuevo · Insignia",
+    badgeEn: "New · Flagship",
+    descriptionEs: "Nueva generación de imagen y edición multimodal de Google con detalle 4K, máxima fidelidad y consistencia de sujetos.",
+    descriptionEn: "Google's next-generation multimodal image & editing model with 4K detail, top fidelity, and subject consistency.",
+  },
+  {
     id: "gemini-3.1-flash-image",
     name: "Nano Banana 2 (Gemini 3.1 Flash Image)",
     provider: "gemini",
@@ -440,6 +454,7 @@ export const DEFAULT_IMAGE_SPEC: ImageModelCapabilities = {
 
 const IMAGE_MODEL_SPECS: Record<string, ImageModelCapabilities> = {
   // Google Nano Banana
+  "gemini-nano-banana-3": { resolutions: ["0.5K", "1K", "2K", "4K"], defaultResolution: "2K" },
   "gemini-3.1-flash-image": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },
   "gemini-3-pro-image": { resolutions: ["1K", "2K", "4K"], defaultResolution: "2K" },
   "gemini-nano-banana-2.1": { resolutions: ["0.5K", "1K", "2K"], defaultResolution: "1K" },

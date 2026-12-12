@@ -185,7 +185,8 @@ export function estimateModelCreditCost(
     unit = 4;
   } else if (
     /\b(pro|sunburst|ultra|max)\b/.test(id) ||
-    id.includes("gpt-image-2")
+    id.includes("gpt-image-2") ||
+    id.includes("nano-banana-3")
   ) {
     unit = 15;
   }
