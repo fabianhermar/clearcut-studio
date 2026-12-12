@@ -271,3 +271,25 @@ input[type="range"]::-moz-range-thumb {
   font-weight: 100 900;
   src: url(~@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2) format('woff2-variations');
 }
+
+@keyframes loupe-inspect {
+  0% {
+    transform: translate(-50%, -50%) translate(-48px, -18px) rotate(-8deg) scale(1);
+  }
+  25% {
+    transform: translate(-50%, -50%) translate(44px, -22px) rotate(6deg) scale(1.06);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate(36px, 20px) rotate(10deg) scale(0.98);
+  }
+  75% {
+    transform: translate(-50%, -50%) translate(-40px, 16px) rotate(-6deg) scale(1.05);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(-48px, -18px) rotate(-8deg) scale(1);
+  }
+}
+
+.animate-loupe-inspect {
+  animation: loupe-inspect 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
