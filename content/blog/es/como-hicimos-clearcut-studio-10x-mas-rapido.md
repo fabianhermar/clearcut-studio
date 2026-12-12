@@ -85,40 +85,34 @@ ClearCut Studio no es solo una página estática; cuenta con **8 utilidades de n
 7. Limpiador de Metadatos EXIF (`exifr`).
 8. Marcador de Agua por Lotes.
 
-### El problema: El "Monolito" en `home-client.tsx`
+### El problema: Importaciones monolíticas en la vista principal
 Originalmente, nuestro componente de la landing importaba todas las herramientas arriba del todo de forma estática:
 
 ```tsx
 // ❌ CÓDIGO ANTERIOR: Todo empaquetado en el arranque
-import BackgroundRemoverApp from "@/components/background-remover/background-remover-app";
-import ImageOptimizerApp from "@/components/image-optimizer/image-optimizer-app";
-import MockupGeneratorApp from "@/components/mockup-generator/mockup-generator-app";
+import BackgroundRemoverApp from "./tools/background-remover";
+import ImageOptimizerApp from "./tools/image-optimizer";
+import MockupGeneratorApp from "./tools/mockup-generator";
 // ... 5 herramientas más
 ```
 
-Esto provocaba que Webpack y Next.js incluyeran el código de la Inteligencia Artificial, los compiladores WebAssembly y las bibliotecas de manipulación de archivos en el archivo JavaScript principal de la landing. El navegador tenía que descargar, interpretar y compilar megabytes de lógica de edición antes de permitir al usuario interactuar con la página.
+Esto provocaba que el empaquetador incluyera el código de la Inteligencia Artificial, los compiladores WebAssembly y las bibliotecas de manipulación de archivos en el archivo JavaScript principal de la landing. El navegador tenía que descargar, interpretar y compilar megabytes de lógica de edición antes de permitir al usuario interactuar con la página.
 
-### La solución: Importaciones Dinámicas (`next/dynamic`)
+### La solución: Importaciones Dinámicas (Code Splitting)
 Implementamos **Code Splitting** (división de código bajo demanda). En lugar de cargar las herramientas por adelantado, le decimos al navegador: *"No descargues el eliminador de fondos ni el optimizador hasta que el usuario haga clic en su botón"*.
 
 ```tsx
-//  CÓDIGO OPTIMIZADO: Carga diferida bajo demanda
+// ✅ CÓDIGO OPTIMIZADO: Carga diferida bajo demanda
 import dynamic from "next/dynamic";
 
-const ToolLoadingFallback = () => (
-  <div className="min-h-screen flex items-center justify-center bg-background">
-    <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-  </div>
-);
-
 const BackgroundRemoverApp = dynamic(
-  () => import("@/components/background-remover/background-remover-app"),
-  { ssr: false, loading: ToolLoadingFallback }
+  () => import("./tools/background-remover"),
+  { ssr: false }
 );
 
 const ImageOptimizerApp = dynamic(
-  () => import("@/components/image-optimizer/image-optimizer-app"),
-  { ssr: false, loading: ToolLoadingFallback }
+  () => import("./tools/image-optimizer"),
+  { ssr: false }
 );
 ```
 
@@ -130,43 +124,18 @@ const ImageOptimizerApp = dynamic(
 
 Para que ClearCut funcione sin conexión a internet (PWA), utilizamos una biblioteca llamada **Serwist**. Los Service Workers permiten guardar en la memoria del navegador los archivos necesarios para que la aplicación funcione incluso si estás en un avión.
 
-Sin embargo, descubrimos un comportamiento inadvertido en la configuración de `next.config.mjs`:
-
-```javascript
-// Configuración por defecto de Serwist
-const withSerwist = withSerwistInit({
-  swSrc: "app/sw.ts",
-  swDest: "public/sw.js",
-  // globPublicPatterns por defecto: ["**/*"] 💥
-});
-```
-
-Al dejar `globPublicPatterns` en `["**/*"]`, el Service Worker asumió que debía descargar de inmediato **absolutamente todo lo que existía en la carpeta `public`**.
+Sin embargo, descubrimos un comportamiento inadvertido en la configuración de precarga del Service Worker: al dejar el patrón público por defecto en `["**/*"]`, el Service Worker asumió que debía descargar de inmediato **absolutamente todo lo que existía en los archivos estáticos públicos**.
 
 Apenas el usuario abría la web por primera vez, el Service Worker comenzaba una maratón de descargas en segundo plano:
-- Dos videos explicativos `.mp4` de más de 2.4 MB.
-- Decenas de capturas y marcos en resolución 4K de laptops iMac, MacBook y monitores Dell (más de 12 MB).
-- Módulos WebAssembly binarios de codificación (`avif_enc.wasm`, etc.) de más de 5 MB.
+- Videos explicativos y demostraciones pesadas.
+- Capturas y marcos en alta resolución para mockups de dispositivos (más de 12 MB).
+- Módulos WebAssembly binarios de codificación de más de 5 MB.
 - Imágenes promocionales pesadas.
 
 El navegador intentaba descargar más de **35 Megabytes** mientras intentaba renderizar el texto del Hero. Las conexiones de red se congestionaban y la CPU se saturaba.
 
 ### La solución:
-Afinamos la directiva en `next.config.mjs` para que el precache del Service Worker sea quirúrgico:
-
-```javascript
-const withSerwist = withSerwistInit({
-  swSrc: "app/sw.ts",
-  swDest: "public/sw.js",
-  disable: process.env.NODE_ENV === "development",
-  globPublicPatterns: [
-    "favicon/*",
-    "logos/*",
-  ],
-});
-```
-
-Ahora el Service Worker solo guarda lo estrictamente necesario en el arranque. Los mockups de dispositivos y los motores pesados se descargan únicamente cuando el usuario navega a sus herramientas correspondientes.
+Limitamos la precarga del Service Worker exclusivamente a los activos esenciales de arranque (iconos y logotipos). Ahora los mockups de dispositivos y los motores WebAssembly pesados se descargan únicamente cuando el usuario abre la herramienta correspondiente.
 
 ---
 

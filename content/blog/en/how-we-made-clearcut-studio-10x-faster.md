@@ -85,40 +85,34 @@ ClearCut Studio is far more than a static webpage; it features **8 pro-grade too
 7. EXIF Metadata Stripper (`exifr`).
 8. Batch Watermarker.
 
-### The Problem: The Monolithic Import in `home-client.tsx`
+### The Problem: Monolithic Imports in the Main View
 Originally, our main landing page component imported all 8 tools statically at the top of the file:
 
 ```tsx
 // ❌ BEFORE: Everything bundled into the initial page load
-import BackgroundRemoverApp from "@/components/background-remover/background-remover-app";
-import ImageOptimizerApp from "@/components/image-optimizer/image-optimizer-app";
-import MockupGeneratorApp from "@/components/mockup-generator/mockup-generator-app";
+import BackgroundRemoverApp from "./tools/background-remover";
+import ImageOptimizerApp from "./tools/image-optimizer";
+import MockupGeneratorApp from "./tools/mockup-generator";
 // ... 5 more tools
 ```
 
-This caused Webpack and Next.js to compile all the AI neural network weights, WebAssembly encoders, and file manipulation libraries into the initial JavaScript bundle for the homepage. The browser had to download, parse, and execute megabytes of complex editing code before letting the visitor even scroll through the landing page.
+This caused the bundler to compile all the AI neural network runtimes, WebAssembly encoders, and file manipulation libraries into the initial JavaScript bundle for the homepage. The browser had to download, parse, and execute megabytes of complex editing code before letting the visitor even scroll through the landing page.
 
-### The Solution: Dynamic Imports (`next/dynamic`)
+### The Solution: Dynamic Imports (Code Splitting)
 We implemented **Code Splitting**. Instead of loading every tool upfront, we tell the browser: *"Do not download the AI background remover or image compressor until the user actually clicks to use it"*.
 
 ```tsx
-//  AFTER: On-demand lazy loading
+// ✅ AFTER: On-demand lazy loading
 import dynamic from "next/dynamic";
 
-const ToolLoadingFallback = () => (
-  <div className="min-h-screen flex items-center justify-center bg-background">
-    <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-  </div>
-);
-
 const BackgroundRemoverApp = dynamic(
-  () => import("@/components/background-remover/background-remover-app"),
-  { ssr: false, loading: ToolLoadingFallback }
+  () => import("./tools/background-remover"),
+  { ssr: false }
 );
 
 const ImageOptimizerApp = dynamic(
-  () => import("@/components/image-optimizer/image-optimizer-app"),
-  { ssr: false, loading: ToolLoadingFallback }
+  () => import("./tools/image-optimizer"),
+  { ssr: false }
 );
 ```
 
@@ -130,43 +124,18 @@ const ImageOptimizerApp = dynamic(
 
 To allow ClearCut to function offline as a Progressive Web App (PWA), we use **Serwist**. Service Workers cache critical files in the browser so that the app continues to work even if you lose internet connectivity.
 
-However, we spotted an unintended default in `next.config.mjs`:
-
-```javascript
-// Default Serwist configuration
-const withSerwist = withSerwistInit({
-  swSrc: "app/sw.ts",
-  swDest: "public/sw.js",
-  // default globPublicPatterns: ["**/*"] 💥
-});
-```
-
-With `globPublicPatterns` defaulting to `["**/*"]`, Serwist assumed it should eagerly precache **every single file inside the `public/` directory**.
+However, we spotted an unintended default in our Service Worker precache rules: with the public glob defaulting to `["**/*"]`, the Service Worker assumed it should eagerly precache **every single static public asset**.
 
 The moment a user loaded our homepage, the Service Worker kicked off an aggressive background downloading marathon:
-- Two `.mp4` video demos totaling over 2.4 MB.
-- High-resolution 4K device mockups for iMacs, MacBooks, and Dell monitors (over 12 MB).
-- Heavy WebAssembly encoder binaries (`avif_enc.wasm`, etc.) over 5 MB.
+- Demo video assets totaling over 2.4 MB.
+- High-resolution 4K device mockup frames (over 12 MB).
+- Heavy WebAssembly encoder binaries over 5 MB.
 - Large promo images.
 
 The browser was simultaneously attempting to pull down over **35 Megabytes** of assets while trying to render the hero section, starving the main network thread and spiking CPU usage.
 
 ### The Solution:
-We configured `globPublicPatterns` in `next.config.mjs` to be laser-targeted:
-
-```javascript
-const withSerwist = withSerwistInit({
-  swSrc: "app/sw.ts",
-  swDest: "public/sw.js",
-  disable: process.env.NODE_ENV === "development",
-  globPublicPatterns: [
-    "favicon/*",
-    "logos/*",
-  ],
-});
-```
-
-Now, the Service Worker only precaches essential branding and offline assets. Large device frames and WASM binaries are fetched strictly when their respective tools are opened.
+We restricted Service Worker precaching strictly to essential startup branding assets (icons and logos). Large device frames and WebAssembly binaries are now fetched strictly when their respective tools are opened.
 
 ---
 
