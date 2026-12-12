@@ -71,10 +71,10 @@ Para que cualquier persona encuentre rápidamente lo que necesita sin sentirse a
 
 Construir una suite más ambiciosa exige un estándar de ingeniería aún más estricto. Junto con esta evolución, reforzamos nuestro pipeline de calidad y seguridad:
 
-* **Auditoría estática de código y dependencias** en cada cambio (cero secretos expuestos, cero sinks peligrosos y auditoría de vulnerabilidades).
-* **Protección SSRF y validación de APIs** en las rutas opt-in de Prompt Studio.
-* **Cabeceras endurecidas (`COOP`, `COEP`, `HSTS`, `X-Frame-Options: DENY`)** verificadas automáticamente en pruebas End-to-End con Playwright.
-* **Despliegue condicionado a CI:** ninguna versión llega a producción en Vercel si falla una sola prueba unitaria, de seguridad, de rendimiento o E2E.
+* **Auditoría estática de código y dependencias** en cada cambio (cero secretos expuestos, cero patrones inseguros y auditoría continua de vulnerabilidades).
+* **Protección SSRF y validación estricta de APIs** en las rutas opt-in de IA generativa.
+* **Cabeceras HTTP de seguridad endurecidas** verificadas automáticamente en pruebas End-to-End.
+* **Despliegue condicionado a CI:** ninguna versión llega a producción si falla una sola prueba unitaria, de seguridad, de rendimiento o E2E.
 
 ---
 

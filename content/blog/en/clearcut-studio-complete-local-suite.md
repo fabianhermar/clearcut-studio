@@ -71,10 +71,10 @@ To keep a growing studio intuitive and scannable, **Studio Lab** is organized in
 
 Scaling into a full studio demands enterprise-grade engineering discipline. Alongside this expansion, we strengthened our automated quality and security pipeline:
 
-* **Static code & dependency auditing** on every commit (zero leaked secrets, zero dangerous sinks, automated vulnerability checks).
-* **SSRF protection & strict API validation** across opt-in Prompt Studio routes.
-* **Hardened HTTP headers (`COOP`, `COEP`, `HSTS`, `X-Frame-Options: DENY`)** verified continuously via Playwright E2E tests.
-* **Gated production deployments:** No build ships to Vercel unless TypeScript, dependency audits, unit/security suites, production build, and Playwright E2E checks all pass 100%.
+* **Static code & dependency auditing** on every commit (zero leaked secrets, zero unsafe patterns, automated vulnerability checks).
+* **SSRF protection & strict API validation** across opt-in generative AI routes.
+* **Hardened HTTP security headers** verified continuously via automated End-to-End tests.
+* **Gated production deployments:** No build ships to production unless typechecks, dependency audits, unit/security suites, production build, and E2E checks all pass 100%.
 
 ---
 
