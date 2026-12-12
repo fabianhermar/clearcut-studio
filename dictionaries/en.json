@@ -205,5 +205,108 @@
       "loading": "Loading image...",
       "disclaimer": "* ClearCut Studio uses AI to remove backgrounds and may make mistakes."
     }
+  },
+  "auth": {
+    "headerSignIn": "Sign in",
+    "headerRegister": "Create account",
+    "backToStudio": "Back to studio",
+    "tabs": {
+      "login": "Sign in",
+      "register": "Create account"
+    },
+    "oauth": {
+      "google": "Continue with Google",
+      "microsoft": "Continue with Microsoft",
+      "github": "Continue with GitHub",
+      "divider": "Continue with",
+      "pendingNotice": "Phase 1 (UI ready): {provider} OAuth will be enabled in Phase 2 once the auth backend is connected."
+    },
+    "login": {
+      "badge": "ClearCut Access",
+      "title": "Welcome back",
+      "subtitle": "Access your Prompt Studio credits, subscription, and upcoming Cloud AI tools.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@email.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account yet?",
+      "createOne": "Create free account",
+      "previewNotice": "Validation ready. Live sign-in will be wired in Phase 2."
+    },
+    "register": {
+      "badge": "ClearCut Studio Account",
+      "title": "Create your account",
+      "subtitle": "One account for your Prompt Studio credits and subscription. All local tools remain 100% free with no account required.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name or handle",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@email.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirmPasswordLabel": "Confirm password",
+      "confirmPasswordPlaceholder": "Repeat your password",
+      "acceptTermsPrefix": "I agree to the",
+      "termsLink": "Terms & Conditions",
+      "and": "and",
+      "privacyLink": "Privacy Policy",
+      "submit": "Create free account",
+      "submitting": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "strength": {
+        "label": "Strength",
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "previewNotice": "Validation ready. Live account creation will be wired in Phase 2."
+    },
+    "forgot": {
+      "badge": "Recovery",
+      "title": "Reset your password",
+      "subtitle": "Enter the email linked to your account and we'll send you a secure reset link.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@email.com",
+      "submit": "Send reset link",
+      "submitting": "Sending...",
+      "backToLogin": "Back to sign in",
+      "sentTitle": "Check your inbox",
+      "sentDesc": "If an account exists for that email, you'll receive reset instructions shortly."
+    },
+    "validation": {
+      "nameMin": "Enter at least 2 characters.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordMin": "Password must be at least 8 characters.",
+      "passwordMismatch": "Passwords do not match.",
+      "acceptTerms": "You must accept the Terms and Privacy Policy."
+    },
+    "aside": {
+      "eyebrow": "OPTICAL ATELIER // CLOUD & LOCAL",
+      "headline": "One account for the entire Prompt Studio ecosystem.",
+      "description": "Keep using all local tools 100% free with zero uploads, and sign in only when you want unified credits or a subscription for Cloud AI models.",
+      "pillars": [
+        {
+          "title": "Local tools stay free forever",
+          "desc": "AI cutout, AVIF/WebP compression, EXIF sanitizer, and more still run in your browser at 0 bytes uploaded."
+        },
+        {
+          "title": "Unified credit wallet",
+          "desc": "One balance across image, video, audio, and upcoming ClearCut Cloud AI modules."
+        },
+        {
+          "title": "BYOK remains 100% free",
+          "desc": "Prefer bringing your own API keys? Your local AES-256-GCM vault stays completely free."
+        }
+      ],
+      "footnote": "No card required to sign up · Cancel or switch back to BYOK anytime."
+    },
+    "modal": {
+      "title": "Sign in to ClearCut Studio",
+      "subtitle": "Sign in or create an account without losing your current studio progress."
+    }
   }
 }

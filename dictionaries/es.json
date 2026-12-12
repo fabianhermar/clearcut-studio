@@ -205,5 +205,108 @@
       "loading": "Cargando imagen...",
       "disclaimer": "* ClearCut Studio utiliza IA para eliminar fondos y puede cometer errores."
     }
+  },
+  "auth": {
+    "headerSignIn": "Iniciar sesión",
+    "headerRegister": "Crear cuenta",
+    "backToStudio": "Volver al estudio",
+    "tabs": {
+      "login": "Iniciar sesión",
+      "register": "Crear cuenta"
+    },
+    "oauth": {
+      "google": "Continuar con Google",
+      "microsoft": "Continuar con Microsoft",
+      "github": "Continuar con GitHub",
+      "divider": "Continuar con",
+      "pendingNotice": "Fase 1 (UI lista): la conexión OAuth con {provider} se activará en la Fase 2 al conectar el backend de autenticación."
+    },
+    "login": {
+      "badge": "Acceso a ClearCut",
+      "title": "Bienvenido de vuelta",
+      "subtitle": "Accede a tus créditos de Prompt Studio, suscripción y futuras herramientas Cloud AI.",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@correo.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión...",
+      "noAccount": "¿Aún no tienes cuenta?",
+      "createOne": "Crear cuenta gratis",
+      "previewNotice": "Validación lista. El inicio de sesión real se conectará en la Fase 2."
+    },
+    "register": {
+      "badge": "Cuenta ClearCut Studio",
+      "title": "Crea tu cuenta",
+      "subtitle": "Una sola cuenta para tus créditos y suscripción en Prompt Studio. Las herramientas locales siguen siendo 100% gratis sin cuenta.",
+      "nameLabel": "Nombre",
+      "namePlaceholder": "Tu nombre o alias",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@correo.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Mínimo 8 caracteres",
+      "confirmPasswordLabel": "Confirmar contraseña",
+      "confirmPasswordPlaceholder": "Repite tu contraseña",
+      "acceptTermsPrefix": "Acepto los",
+      "termsLink": "Términos y Condiciones",
+      "and": "y la",
+      "privacyLink": "Política de Privacidad",
+      "submit": "Crear cuenta gratis",
+      "submitting": "Creando cuenta...",
+      "hasAccount": "¿Ya tienes cuenta?",
+      "signIn": "Iniciar sesión",
+      "strength": {
+        "label": "Seguridad",
+        "weak": "Débil",
+        "fair": "Aceptable",
+        "good": "Buena",
+        "strong": "Fuerte"
+      },
+      "previewNotice": "Validación lista. El registro real se conectará en la Fase 2."
+    },
+    "forgot": {
+      "badge": "Recuperación",
+      "title": "Restablecer contraseña",
+      "subtitle": "Ingresa el correo asociado a tu cuenta y te enviaremos un enlace seguro para restablecer tu contraseña.",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@correo.com",
+      "submit": "Enviar enlace de recuperación",
+      "submitting": "Enviando...",
+      "backToLogin": "Volver a iniciar sesión",
+      "sentTitle": "Revisa tu bandeja de entrada",
+      "sentDesc": "Si existe una cuenta con ese correo, recibirás las instrucciones en unos momentos."
+    },
+    "validation": {
+      "nameMin": "Ingresa al menos 2 caracteres.",
+      "emailInvalid": "Ingresa un correo electrónico válido.",
+      "passwordMin": "La contraseña debe tener al menos 8 caracteres.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "acceptTerms": "Debes aceptar los Términos y la Política de Privacidad."
+    },
+    "aside": {
+      "eyebrow": "OPTICAL ATELIER // CLOUD & LOCAL",
+      "headline": "Una sola cuenta para todo el ecosistema Prompt Studio.",
+      "description": "Mantén tus herramientas locales funcionando al 100% sin cuenta ni subidas, y usa tu cuenta únicamente cuando quieras créditos unificados o suscripción para modelos Cloud AI.",
+      "pillars": [
+        {
+          "title": "Herramientas locales siempre gratis",
+          "desc": "Recorte IA, compresión AVIF/WebP, EXIF y más siguen ejecutándose en tu navegador con 0 bytes subidos."
+        },
+        {
+          "title": "Billetera única de créditos",
+          "desc": "Un mismo saldo para imagen, video, audio y los próximos módulos Cloud AI de ClearCut."
+        },
+        {
+          "title": "BYOK sigue disponible sin costo",
+          "desc": "¿Prefieres traer tus propias API keys? Tu bóveda local AES-256-GCM sigue siendo 100% gratuita."
+        }
+      ],
+      "footnote": "Sin tarjetas obligatorias al registrarte · Cancela o alterna a BYOK cuando quieras."
+    },
+    "modal": {
+      "title": "Accede a ClearCut Studio",
+      "subtitle": "Inicia sesión o crea tu cuenta sin perder tu progreso actual en el estudio."
+    }
   }
 }

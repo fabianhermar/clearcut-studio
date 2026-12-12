@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { AuthProvider } from "@/components/auth/auth-provider";
 import "../globals.css";
 
 export const viewport: Viewport = {
@@ -100,7 +101,9 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <div className="flex-1 flex flex-col">{children}</div>
+        <AuthProvider>
+          <div className="flex-1 flex flex-col">{children}</div>
+        </AuthProvider>
 
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`

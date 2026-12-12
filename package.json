@@ -53,6 +53,8 @@
     "@radix-ui/react-tooltip": "1.4.1",
     "@sentry/nextjs": "^11.22.0",
     "@serwist/next": "9.5.13",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/typography": "0.5.20",
     "@types/colorthief": "2.6.1",
     "@types/jszip": "3.4.1",

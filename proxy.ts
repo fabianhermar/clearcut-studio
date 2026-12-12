@@ -53,6 +53,7 @@ export function proxy(request: NextRequest) {
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
+    pathname.startsWith('/auth') ||
     pathname.startsWith('/monitoring') ||
     pathname.startsWith('/static') ||
     pathname.startsWith('/google-drive-callback') ||

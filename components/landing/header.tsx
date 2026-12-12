@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ArrowUpRight,
   Tag,
+  LogIn,
 } from "lucide-react";
 import {
   STUDIO_TOOLS,
@@ -21,6 +22,7 @@ import {
 } from "@/lib/tools-catalog";
 import { ToolIcon } from "@/components/studio/tool-icon";
 import { ClearCutLogo } from "@/components/studio/clearcut-logo";
+import { useAuth } from "@/components/auth/auth-provider";
 
 interface HeaderProps {
   onSelectTool?: (slug: ToolSlug) => void;
@@ -51,11 +53,26 @@ export function Header({
 }: HeaderProps) {
   const pathname = usePathname();
   const isEs = lang === "es";
+  const { user } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
 
+  const userDisplayName =
+    (user?.user_metadata?.full_name as string | undefined) ||
+    (user?.user_metadata?.name as string | undefined) ||
+    user?.email?.split("@")[0] ||
+    "";
+  const userInitials = userDisplayName
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
   const pricingLabel = dict?.header?.pricing || (isEs ? "Precios" : "Pricing");
   const soonLabel = dict?.common?.comingSoon || (isEs ? "Pronto" : "Soon");
+  const signInLabel = dict?.auth?.headerSignIn || (isEs ? "Iniciar sesión" : "Sign in");
+  const registerLabel = dict?.auth?.headerRegister || (isEs ? "Crear cuenta" : "Create account");
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -342,6 +359,27 @@ export function Header({
               </button>
             </div>
 
+            {/* Subtle Optional Account Entry */}
+            {user ? (
+              <Link
+                href={`/${lang}/account`}
+                className="hidden lg:inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-semibold transition-colors font-accent shadow-2xs"
+              >
+                <span className="w-6 h-6 rounded-full bg-[#0c0e12] text-white text-[10px] font-mono font-bold flex items-center justify-center">
+                  {userInitials || "CC"}
+                </span>
+                <span className="max-w-[110px] truncate">{userDisplayName || (isEs ? "Mi cuenta" : "Account")}</span>
+              </Link>
+            ) : (
+              <Link
+                href={`/${lang}/login`}
+                className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-semibold transition-colors font-accent shadow-2xs"
+              >
+                <LogIn className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+                <span>{signInLabel}</span>
+              </Link>
+            )}
+
             {/* Tactile Studio Action */}
             <Link
               href={`/${lang}/?tool=background-remover`}
@@ -484,7 +522,37 @@ export function Header({
               </div>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 space-y-2.5">
+              {user ? (
+                <Link
+                  href={`/${lang}/account`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full py-2.5 px-4 rounded-full border border-border bg-background hover:bg-muted text-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 font-accent transition-colors"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#0c0e12] text-white text-[10px] font-mono font-bold flex items-center justify-center">
+                    {userInitials || "CC"}
+                  </span>
+                  <span>{isEs ? "Mi cuenta" : "My Account"}</span>
+                </Link>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href={`/${lang}/login`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="py-2.5 px-3 rounded-full border border-border bg-background hover:bg-muted text-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 font-accent transition-colors"
+                  >
+                    <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{signInLabel}</span>
+                  </Link>
+                  <Link
+                    href={`/${lang}/register`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="py-2.5 px-3 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/15 text-primary font-semibold text-xs sm:text-sm flex items-center justify-center font-accent transition-colors"
+                  >
+                    <span>{registerLabel}</span>
+                  </Link>
+                </div>
+              )}
               <Link
                 href={`/${lang}/?tool=background-remover`}
                 onClick={(e) => handleToolTrigger(e, STUDIO_TOOLS[0])}
