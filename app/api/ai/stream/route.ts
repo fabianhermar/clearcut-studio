@@ -35,12 +35,14 @@ export async function POST(req: NextRequest) {
   }
 
   const count = Math.max(1, Math.min(8, Number(body.count || 1)));
+  const resolution: ResolutionTier = body.resolution || "1K";
   const auth = await resolveAiExecutionAuth({
     req,
     provider: body.provider,
     kind: "image",
     modelId: body.customModel || body.model,
     quantity: count,
+    resolution,
   });
 
   if (!auth.ok) {
@@ -58,7 +60,6 @@ export async function POST(req: NextRequest) {
   const apiKey = auth.context.apiKey;
   const managedContext = auth.context.mode === "credits" ? auth.context : null;
   const aspectRatio: AspectRatioPreset = body.aspectRatio || "1:1";
-  const resolution: ResolutionTier = body.resolution || "1K";
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({

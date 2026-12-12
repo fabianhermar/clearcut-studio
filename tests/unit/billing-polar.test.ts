@@ -78,10 +78,13 @@ describe("Polar.sh billing & credit catalog", () => {
     expect(mapPolarSubscriptionStatus(undefined)).toBe("inactive");
   });
 
-  it("estimates credit costs across image, audio, and video model tiers", () => {
-    expect(estimateModelCreditCost("image", "gemini-3.1-flash-lite-image", 4)).toBe(16);
-    expect(estimateModelCreditCost("image", "gemini-3.1-flash-image", 2)).toBe(16);
-    expect(estimateModelCreditCost("image", "gemini-3-pro-image", 1)).toBe(15);
+  it("estimates credit costs across image resolutions (1K/2K/4K/8K), audio, and video tiers", () => {
+    expect(estimateModelCreditCost("image", "gemini-3.1-flash-lite-image", 4, "1K")).toBe(16);
+    expect(estimateModelCreditCost("image", "gemini-3.1-flash-image", 2, "1K")).toBe(16);
+    expect(estimateModelCreditCost("image", "gemini-3-pro-image", 1, "1K")).toBe(15);
+    expect(estimateModelCreditCost("image", "gemini-nano-banana-3", 1, "2K")).toBe(23);
+    expect(estimateModelCreditCost("image", "gemini-nano-banana-3", 1, "4K")).toBe(30);
+    expect(estimateModelCreditCost("image", "gemini-nano-banana-3", 1, "8K")).toBe(45);
     expect(estimateModelCreditCost("audio", "gemini-2.5-flash-preview-tts", 1)).toBe(5);
     expect(estimateModelCreditCost("audio", "lyria-3.5", 1)).toBe(20);
     expect(estimateModelCreditCost("video", "veo-3.1-fast-generate-001", 1)).toBe(50);

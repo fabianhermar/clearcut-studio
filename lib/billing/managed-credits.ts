@@ -48,9 +48,18 @@ export async function resolveAiExecutionAuth(params: {
   kind: "image" | "video" | "audio";
   modelId: string;
   quantity?: number;
+  resolution?: "0.5K" | "1K" | "2K" | "4K" | "8K";
   chargeCredits?: boolean;
 }): Promise<ResolvedAiExecution> {
-  const { req, provider, kind, modelId, quantity = 1, chargeCredits = true } = params;
+  const {
+    req,
+    provider,
+    kind,
+    modelId,
+    quantity = 1,
+    resolution = "1K",
+    chargeCredits = true,
+  } = params;
   const billingMode = (req.headers.get("x-billing-mode") || "byok")
     .trim()
     .toLowerCase();
@@ -133,7 +142,7 @@ export async function resolveAiExecutionAuth(params: {
     };
   }
 
-  const cost = estimateModelCreditCost(kind, modelId, quantity);
+  const cost = estimateModelCreditCost(kind, modelId, quantity, resolution);
   const idempotencyKey = `gen_${kind}_${crypto.randomUUID()}`;
 
   const { data: debitRows, error: debitError } = await admin.rpc(
