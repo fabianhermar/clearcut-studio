@@ -459,35 +459,29 @@ export function ClearCutSubBrandLogo({
         d="M46 94.5L47.3 99.2L52 100.5L47.3 101.8L46 106.5L44.7 101.8L40 100.5L44.7 99.2Z"
         fill={isMono ? monoCutout : pal.sparkle}
       />
-      {!isMono && (
-        <path
-          d="M29.5 88.5L30.5 92L34 93L30.5 94L29.5 97.5L28.5 94L25 93L28.5 92Z"
-          fill={pal.stop0}
-        />
-      )}
+      <path
+        d="M29.5 88.5L30.5 92L34 93L30.5 94L29.5 97.5L28.5 94L25 93L28.5 92Z"
+        fill={isMono ? monoCutout : pal.stop0}
+      />
       <path
         d="M18.5 71.5L19.7 75.8L24 77L19.7 78.2L18.5 82.5L17.3 78.2L13 77L17.3 75.8Z"
         fill={isMono ? monoCutout : pal.stop0}
       />
-      {!isMono && (
-        <>
-          <path
-            d="M17.5 49.5L18.5 53L22 54L18.5 55L17.5 58.5L16.5 55L13 54L16.5 53Z"
-            fill="#ffffff"
-            fillOpacity="0.95"
-          />
-          <path
-            d="M30 31.5L30.8 34.4L33.7 35.2L30.8 36L30 38.9L29.2 36L26.3 35.2L29.2 34.4Z"
-            fill="#ffffff"
-            fillOpacity="0.92"
-          />
-          <path
-            d="M44 26.5L44.6 28.6L46.7 29.2L44.6 29.8L44 31.9L43.4 29.8L41.3 29.2L43.4 28.6Z"
-            fill="#ffffff"
-            fillOpacity="0.85"
-          />
-        </>
-      )}
+      <path
+        d="M17.5 49.5L18.5 53L22 54L18.5 55L17.5 58.5L16.5 55L13 54L16.5 53Z"
+        fill={isMono ? monoCutout : "#ffffff"}
+        fillOpacity={isMono ? undefined : "0.95"}
+      />
+      <path
+        d="M30 31.5L30.8 34.4L33.7 35.2L30.8 36L30 38.9L29.2 36L26.3 35.2L29.2 34.4Z"
+        fill={isMono ? monoCutout : "#ffffff"}
+        fillOpacity={isMono ? undefined : "0.92"}
+      />
+      <path
+        d="M44 26.5L44.6 28.6L46.7 29.2L44.6 29.8L44 31.9L43.4 29.8L41.3 29.2L43.4 28.6Z"
+        fill={isMono ? monoCutout : "#ffffff"}
+        fillOpacity={isMono ? undefined : "0.85"}
+      />
 
       {/* Discipline emblem seated flush on the stroke bevel */}
       {renderDisciplineEmblem()}

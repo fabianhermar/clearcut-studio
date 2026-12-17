@@ -2,6 +2,7 @@ import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { BrandSwatches } from "@/components/studio/brand-swatches";
 import { BrandLogoPlayground } from "@/components/studio/brand-logo-playground";
+import { AnimatedLogosTeaser } from "@/components/studio/animated-logos-showcase";
 import { ClearCutLogo } from "@/components/studio/clearcut-logo";
 import {
   ClearCutSubBrandLogo,
@@ -614,6 +615,7 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: st
               </div>
             </div>
             <BrandLogoPlayground lang={lang} />
+            <AnimatedLogosTeaser lang={lang} />
           </section>
 
           {/* 03 // GOVERNANCE: CLEARSPACE & DO / DON'T */}

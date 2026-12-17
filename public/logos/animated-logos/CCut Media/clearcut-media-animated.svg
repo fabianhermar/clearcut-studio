@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" fill="none" role="img" aria-label="ClearCut MEDIA Animated (full, light)">
+  <defs>
+    <linearGradient id="sweep-media-full-light" x1="24" y1="26" x2="84" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffedd5" />
+      <stop offset="28%" stop-color="#fb923c" />
+      <stop offset="68%" stop-color="#ff4d00" />
+      <stop offset="100%" stop-color="#9a2300" />
+    </linearGradient>
+    <linearGradient id="inner-media-full-light" x1="16" y1="34" x2="72" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+      <stop offset="48%" stop-color="#fb923c" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#9a2300" stop-opacity="0" />
+    </linearGradient>
+    <path id="track-media-full-light" d="M80.3 78.3 C75 88 65 98 51 99 C27 101 12 79 17 56 C22 33 46 25 66 36" />
+    <mask id="mask-media-full-light" maskUnits="userSpaceOnUse">
+      <path d="M80.3 78.3 C75 88 65 98 51 99 C27 101 12 79 17 56 C22 33 46 25 66 36" stroke="#ffffff" stroke-width="38" stroke-linecap="butt" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+        <animate attributeName="stroke-dashoffset" from="100" to="0" begin="0.56s" dur="1.05s" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.2 1" fill="freeze" />
+      </path>
+    </mask>
+  </defs>
+
+  <style>
+    .spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .s1 { animation: sparkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.46s forwards, twinkle 3.6s ease-in-out 2.0s infinite; }
+    .s2 { animation: sparkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.34s forwards, twinkle 4.1s ease-in-out 2.2s infinite; }
+    .s3 { animation: sparkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.20s forwards, twinkle 3.3s ease-in-out 2.4s infinite; }
+    .s4 { animation: sparkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.06s forwards, twinkle 3.8s ease-in-out 2.1s infinite; }
+    .s5 { animation: sparkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.92s forwards, twinkle 4.4s ease-in-out 2.5s infinite; }
+    .s6 { animation: sparkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.78s forwards, twinkle 3.5s ease-in-out 2.3s infinite; }
+    .s7 { animation: sparkPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.64s forwards, twinkleMain 3.2s ease-in-out 2.4s infinite; }
+    .wm-stroke { stroke-dasharray: 102; stroke-dashoffset: 102; animation: drawStroke 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 1.45s) forwards; }
+    .st-stroke { stroke-dasharray: 102; stroke-dashoffset: 102; animation: drawStroke 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 2.2s) forwards; }
+    @keyframes sparkPop { 0% { opacity: 0; transform: scale(0) rotate(-35deg); } 75% { opacity: 1; transform: scale(1.18) rotate(8deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.92; transform: scale(1); } 50% { opacity: 0.48; transform: scale(0.84); } }
+    @keyframes twinkleMain { 0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } 50% { opacity: 0.78; transform: scale(1.1) rotate(12deg); } }
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+    .media-frame { opacity: 0; transform-box: fill-box; transform-origin: center; animation: framePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s forwards; }
+    .play-tri { opacity: 0; transform-box: fill-box; transform-origin: center; animation: playPress 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.32s forwards; }
+    .sprocket { opacity: 0.25; animation: reelBlink 0.32s ease-in-out var(--sd, 0.35s) 2 forwards; }
+    @keyframes framePop { 0% { opacity: 0; transform: scale(0.72) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes playPress { 0% { opacity: 0; transform: scale(0.3); } 55% { opacity: 1; transform: scale(1.22); } 80% { opacity: 1; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes reelBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  </style>
+
+  <g mask="url(#mask-media-full-light)">
+    <path d="M66 36C50 22 23 27 14 48C5 69 13 96 34 107C54 117 75 107 89.25 84.35L71.35 72.27C61 88 42 93 30 82C18 71 20 49 34 38C44 30 57 30 66 36Z" fill="url(#sweep-media-full-light)" />
+    <path d="M64 35.2C49.5 24 25.5 29.2 17 48.8C10.2 64.5 13 83.2 25.2 95.5C17.2 82.8 16.4 64.8 24.4 50.2C32.6 35.2 49.5 30.2 64 35.2Z" fill="url(#inner-media-full-light)" />
+    <path d="M21.5 64C20.5 79.5 30.5 94 46.5 98C60.5 101.5 73.5 94.5 83.5 81.5L74 75C65.5 86.5 53 92.5 39.5 88.5C28.5 85.2 22.8 75 21.5 64Z" fill="#9a2300" fill-opacity="0.28" />
+  </g>
+
+  <path class="spark s1" d="M44 26.5L44.6 28.6L46.7 29.2L44.6 29.8L44 31.9L43.4 29.8L41.3 29.2L43.4 28.6Z" fill="#ffffff" fill-opacity="0.85" />
+  <path class="spark s2" d="M30 31.5L30.8 34.4L33.7 35.2L30.8 36L30 38.9L29.2 36L26.3 35.2L29.2 34.4Z" fill="#ffffff" fill-opacity="0.92" />
+  <path class="spark s3" d="M17.5 49.5L18.5 53L22 54L18.5 55L17.5 58.5L16.5 55L13 54L16.5 53Z" fill="#ffffff" fill-opacity="0.95" />
+  <path class="spark s4" d="M18.5 71.5L19.7 75.8L24 77L19.7 78.2L18.5 82.5L17.3 78.2L13 77L17.3 75.8Z" fill="#ffedd5" />
+  <path class="spark s5" d="M29.5 88.5L30.5 92L34 93L30.5 94L29.5 97.5L28.5 94L25 93L28.5 92Z" fill="#ffedd5" />
+  <path class="spark s6" d="M46 94.5L47.3 99.2L52 100.5L47.3 101.8L46 106.5L44.7 101.8L40 100.5L44.7 99.2Z" fill="#fdba74" />
+  <g transform="translate(65.5 93)">
+    <g class="spark s7">
+      <path d="M0-9.5L1.9-1.9L9.5 0L1.9 1.9L0 9.5L-1.9 1.9L-9.5 0L-1.9-1.9Z" fill="#ffffff" />
+      <path d="M0-5.2L1.1-1.1L5.2 0L1.1 1.1L0 5.2L-1.1 1.1L-5.2 0L-1.1-1.1Z" fill="#fdba74" transform="rotate(45)" />
+    </g>
+  </g>
+
+  <g class="media-frame">
+    <rect x="66" y="51" width="40" height="35" rx="8" fill="#ffffff" stroke="#ff4d00" stroke-width="3" />
+    <g fill="#fb923c">
+      <rect class="sprocket" style="--sd:0.32s" x="71.5" y="55.8" width="4.2" height="2.8" rx="0.8" />
+      <rect class="sprocket" style="--sd:0.42s" x="96.3" y="55.8" width="4.2" height="2.8" rx="0.8" />
+      <rect class="sprocket" style="--sd:0.52s" x="71.5" y="78.4" width="4.2" height="2.8" rx="0.8" />
+      <rect class="sprocket" style="--sd:0.62s" x="96.3" y="78.4" width="4.2" height="2.8" rx="0.8" />
+    </g>
+    <path class="play-tri" d="M81.5 61.5L94 68.5L81.5 75.5Z" fill="#ff4d00" />
+  </g>
+  <g transform="translate(142 30)" stroke="#151f6d" stroke-width="6.4" stroke-linecap="butt" stroke-linejoin="round" fill="none">
+    <path class="wm-stroke" style="--d:1.42s" pathLength="100" d="M37 12C37 4.5 32 0 24 0H12C4.5 0 0 4.5 0 12V30C0 37.5 4.5 42 12 42H24C32 42 37 37.5 37 30" />
+    <path class="wm-stroke" style="--d:1.52s" pathLength="100" d="M51 -2V44.5" />
+    <path class="wm-stroke" style="--d:1.58s" pathLength="100" d="M64 27H95V23C95 16.5 90.5 13 83 13H75C68 13 64 16.5 64 23V32C64 38.5 68 42 75 42H85C90.5 42 94 39.5 95 35.5" />
+    <path class="wm-stroke" style="--d:1.68s" pathLength="100" d="M110 18.5C111 14.5 114.5 13 120 13H128C134.5 13 138 16.5 138 22.5V44.5" />
+    <path class="wm-stroke" style="--d:1.74s" pathLength="100" d="M138 26.5H117C110.5 26.5 108 29.5 108 34.2C108 39 110.5 42 117 42H130C134.5 42 137 40 138 37" />
+    <path class="wm-stroke" style="--d:1.80s" pathLength="100" d="M153 11.5V44.5" />
+    <path class="wm-stroke" style="--d:1.84s" pathLength="100" d="M153 23C153 16 158 13 165 13H168C172.5 13 175 15.5 175.5 19.5" />
+    <path class="wm-stroke" style="--d:1.90s" pathLength="100" d="M223 12C223 4.5 218 0 210 0H198C190.5 0 186 4.5 186 12V30C186 37.5 190.5 42 198 42H210C218 42 223 37.5 223 30" />
+    <path class="wm-stroke" style="--d:2.00s" pathLength="100" d="M236 11.5V31.5C236 38.5 240.5 42 247.5 42H254.5C261 42 265 38.5 265 31.5V11.5" />
+    <path class="wm-stroke" style="--d:2.06s" pathLength="100" d="M265 30V44.5" />
+    <path class="wm-stroke" style="--d:2.10s" pathLength="100" d="M284 2V32C284 38.5 288 42 294.5 42H302" />
+    <path class="wm-stroke" style="--d:2.16s" pathLength="100" d="M275 14H301" />
+  </g>
+  <g transform="translate(144 88)" stroke="#ff4d00" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(0 0)"><path class="st-stroke" style="--d:2.22s" pathLength="100" d="M0 19V0.5L9.5 12.2L19 0.5V19" /></g>
+    <g transform="translate(40 0)"><path class="st-stroke" style="--d:2.31s" pathLength="100" d="M14.5 0.5H0V19H14.5M0 9.75H12.2" /></g>
+    <g transform="translate(75.5 0)"><path class="st-stroke" style="--d:2.40s" pathLength="100" d="M0 0.5H7C12.8 0.5 16.5 4 16.5 9.75C16.5 15.5 12.8 19 7 19H0Z" /></g>
+    <g transform="translate(113 0)"><path class="st-stroke" style="--d:2.49s" pathLength="100" d="M0.5 0.5V19" /></g>
+    <g transform="translate(135 0)"><path class="st-stroke" style="--d:2.58s" pathLength="100" d="M0 19L8.5 0.5L17 19M3.4 13.2H13.6" /></g>
+  </g>
+</svg>
