@@ -95,7 +95,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   };
 
   return (
-    <html lang={lang} className="scroll-smooth">
+    <html lang={lang}>
       <body className="antialiased min-h-screen flex flex-col font-accent text-foreground bg-[#f4f3ef]">
         <script
           type="application/ld+json"
