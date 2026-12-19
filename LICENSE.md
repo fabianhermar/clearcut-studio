@@ -1,4 +1,4 @@
-Required Notice: Copyright Fabian Herrera (https://ccut.app)
+Required Notice: Copyright 2026 Fabian Herrera (https://ccut.app)
 
 # PolyForm Noncommercial License 1.0.0
 
