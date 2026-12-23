@@ -1,12 +1,17 @@
-# Cloudflare serves the files in this folder without running Next.js, so the headers from
-# next.config.mjs do not reach them. Keep both in sync.
+# Cloudflare serves the files in this folder without running Next.js, so the headers of
+# security-headers.mjs are repeated here. A unit test keeps both in sync.
 # https://developers.cloudflare.com/workers/static-assets/headers/
 
-# Worker scripts must carry COEP or a cross-origin isolated page refuses to start them
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://umbral.boxode.org https://accounts.google.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://umbral.boxode.org https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io https://*.ingest.sentry.io https://staticimgly.com https://cdn.jsdelivr.net https://unpkg.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.supabase.co https://buy.polar.sh https://polar.sh; frame-ancestors 'none'; upgrade-insecure-requests
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-DNS-Prefetch-Control: on
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable

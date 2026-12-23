@@ -87,7 +87,9 @@ test.describe("Routes, Blog, SEO & Security Headers", () => {
     for (const route of ["/es", "/es?tool=exif-stripper", "/en/blog?q=avif", "/es/account"]) {
       const res = await request.get(route);
       expect(res.status(), route).toBe(200);
-      expect(res.headers()["x-nextjs-cache"], route).toBe("HIT");
+      // Next.js and OpenNext on Cloudflare name the cache header differently
+      const cacheState = res.headers()["x-nextjs-cache"] ?? res.headers()["x-opennext-cache"];
+      expect(cacheState, route).toBe("HIT");
     }
 
     for (const route of ["/wp-login.php", "/es/nope", "/es/a/b/c"]) {
@@ -98,6 +100,13 @@ test.describe("Routes, Blog, SEO & Security Headers", () => {
     await page.goto("/en/nope");
     await expect(page.locator("body")).toContainText("404");
     expect(pageErrors).toEqual([]);
+  });
+
+  test("keeps the security headers on the locale redirect", async ({ request }) => {
+    const res = await request.get("/", { maxRedirects: 0 });
+    expect(res.status()).toBe(307);
+    expect(res.headers()["strict-transport-security"]).toContain("max-age=");
+    expect(res.headers()["x-content-type-options"]).toBe("nosniff");
   });
 
   test("caches public assets for a day and never the service worker", async ({ request }) => {

@@ -119,6 +119,31 @@ export async function fetchRemoteMediaAsDataUrl(
   };
 }
 
+/**
+ * Opens a provider video without reading it, so the server can pass it on as a stream.
+ * A Worker has 128 MB of memory: buffering and base64-encoding a video can exhaust it.
+ */
+export async function openRemoteVideo(
+  remoteUrl: string,
+  extraHeaders?: Record<string, string>
+): Promise<Response> {
+  const safe = assertSafeExternalUrl(remoteUrl);
+  // The timeout covers the wait for the response only: a long download must not be cut off
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 45_000);
+  try {
+    const res = await fetch(safe.toString(), { headers: extraHeaders, signal: controller.signal });
+    if (!res.ok) throw new Error(`Media download failed (${res.status})`);
+    const type = res.headers.get("content-type")?.split(";")[0].trim();
+    // Never relabel a provider response as anything but video on our own origin
+    return new Response(res.body, {
+      headers: { "Content-Type": type?.startsWith("video/") ? type : "video/mp4" },
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export function stripDataUrlPrefix(dataUrl: string): { mimeType: string; base64: string } {
   const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
   if (match) {

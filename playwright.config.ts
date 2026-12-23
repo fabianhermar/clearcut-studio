@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// E2E_TARGET=workers runs the suite against the Cloudflare build in the local Workers runtime
+const onWorkers = process.env.E2E_TARGET === 'workers';
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -27,7 +30,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm exec next start -p 3099',
+    command: onWorkers
+      ? 'pnpm exec opennextjs-cloudflare preview --port 3099'
+      : 'pnpm exec next start -p 3099',
     url: 'http://localhost:3099/es',
     reuseExistingServer: false,
     timeout: 60000,

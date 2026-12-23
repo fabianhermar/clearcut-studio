@@ -7,7 +7,7 @@ import type { AiProviderId } from "@/lib/ai-studio/types";
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
-  const limited = enforceRateLimit(req, "ai-validate", 30);
+  const limited = await enforceRateLimit(req, "ai-validate", 30);
   if (limited) return limited;
 
   const startedAt = Date.now();

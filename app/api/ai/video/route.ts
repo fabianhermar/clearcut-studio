@@ -5,6 +5,7 @@ import { enforceRateLimit } from "@/lib/rate-limit";
 import {
   pollVideoJob,
   startVideoJob,
+  type AdapterJsonResult,
   type VideoRequestBody,
 } from "@/lib/ai-studio/server/video-adapters";
 import { resolveAiExecutionAuth } from "@/lib/billing/managed-credits";
@@ -12,8 +13,27 @@ import { resolveAiExecutionAuth } from "@/lib/billing/managed-credits";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
+/** Streams a finished video, or answers with the adapter's JSON. */
+function respond(result: AdapterJsonResult, creditsRemaining?: number): Response {
+  const succeeded = result.status < 400;
+  if (result.media && succeeded) {
+    const headers = new Headers(result.media.headers);
+    headers.set("Cache-Control", "no-store");
+    if (creditsRemaining !== undefined) {
+      headers.set("X-Credits-Remaining", String(creditsRemaining));
+    }
+    return new Response(result.media.body, { headers });
+  }
+  return Response.json(
+    creditsRemaining !== undefined && succeeded
+      ? { ...result.payload, creditsRemaining }
+      : result.payload,
+    { status: result.status }
+  );
+}
+
 export async function POST(req: NextRequest) {
-  const limited = enforceRateLimit(req, "ai-video", 60);
+  const limited = await enforceRateLimit(req, "ai-video", 60);
   if (limited) return limited;
 
   const startedAt = Date.now();
@@ -80,15 +100,7 @@ export async function POST(req: NextRequest) {
         await managedContext.refund(managedContext.cost, `http_${result.status}`);
       }
 
-      return Response.json(
-        managedContext && result.status < 400
-          ? {
-              ...result.payload,
-              creditsRemaining: managedContext.remainingBalance,
-            }
-          : result.payload,
-        { status: result.status }
-      );
+      return respond(result, managedContext?.remainingBalance);
     }
     if (body.action === "poll") {
       const result = await pollVideoJob(body, apiKey);
@@ -116,15 +128,7 @@ export async function POST(req: NextRequest) {
         await managedContext.refund(managedContext.cost, `http_${result.status}`);
       }
 
-      return Response.json(
-        managedContext && result.status < 400
-          ? {
-              ...result.payload,
-              creditsRemaining: managedContext.remainingBalance,
-            }
-          : result.payload,
-        { status: result.status }
-      );
+      return respond(result, managedContext?.remainingBalance);
     }
     return Response.json({ error: "Invalid action." }, { status: 400 });
   } catch (err) {

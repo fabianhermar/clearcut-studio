@@ -83,26 +83,26 @@ describe("credit pricing inputs", () => {
 });
 
 describe("enforceRateLimit", () => {
-  it("cannot be bypassed on Cloudflare by forging forwarding headers", () => {
+  it("cannot be bypassed on Cloudflare by forging forwarding headers", async () => {
     const from = (forged: string) =>
       new Request("https://ccut.app/api", {
         headers: { "cf-connecting-ip": "3.3.3.3", "x-real-ip": forged, "x-forwarded-for": forged },
       });
-    expect(enforceRateLimit(from("4.4.4.4"), "cf", 1, 0)).toBeNull();
-    expect(enforceRateLimit(from("5.5.5.5"), "cf", 1, 1)?.status).toBe(429);
+    expect(await enforceRateLimit(from("4.4.4.4"), "cf", 1, 0)).toBeNull();
+    expect((await enforceRateLimit(from("5.5.5.5"), "cf", 1, 1))?.status).toBe(429);
   });
 
   const request = (ip?: string) =>
     new Request("https://ccut.app/api", { headers: ip ? { "x-forwarded-for": ip } : {} });
 
-  it("blocks only the client that exceeds the limit and recovers after a minute", () => {
+  it("blocks only the client that exceeds the limit and recovers after a minute", async () => {
     const now = 1_000_000;
-    expect(enforceRateLimit(request("1.1.1.1"), "t", 2, now)).toBeNull();
-    expect(enforceRateLimit(request("1.1.1.1"), "t", 2, now + 1)).toBeNull();
-    const blocked = enforceRateLimit(request("1.1.1.1"), "t", 2, now + 2);
+    expect(await enforceRateLimit(request("1.1.1.1"), "t", 2, now)).toBeNull();
+    expect(await enforceRateLimit(request("1.1.1.1"), "t", 2, now + 1)).toBeNull();
+    const blocked = await enforceRateLimit(request("1.1.1.1"), "t", 2, now + 2);
     expect(blocked?.status).toBe(429);
     expect(blocked?.headers.get("Retry-After")).toBe("60");
-    expect(enforceRateLimit(request("2.2.2.2"), "t", 2, now + 2)).toBeNull();
-    expect(enforceRateLimit(request("1.1.1.1"), "t", 2, now + 60_001)).toBeNull();
+    expect(await enforceRateLimit(request("2.2.2.2"), "t", 2, now + 2)).toBeNull();
+    expect(await enforceRateLimit(request("1.1.1.1"), "t", 2, now + 60_001)).toBeNull();
   });
 });

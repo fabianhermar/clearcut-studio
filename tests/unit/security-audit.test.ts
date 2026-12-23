@@ -89,8 +89,10 @@ describe("Static Security & Code-Hygiene Audit", () => {
     expect(violations).toEqual([]);
   });
 
-  it("enforces all required HTTP security headers in next.config.mjs", () => {
-    const configContent = fs.readFileSync(path.join(ROOT, "next.config.mjs"), "utf8");
+  it("enforces all required HTTP security headers", () => {
+    const configContent = ["next.config.mjs", "security-headers.mjs"]
+      .map((file) => fs.readFileSync(path.join(ROOT, file), "utf8"))
+      .join("\n");
     const requiredTokens = [
       "poweredByHeader: false",
       "Cross-Origin-Embedder-Policy",
@@ -108,7 +110,7 @@ describe("Static Security & Code-Hygiene Audit", () => {
     ];
 
     for (const token of requiredTokens) {
-      expect(configContent, `Missing security directive "${token}" in next.config.mjs`).toContain(
+      expect(configContent, `Missing security directive "${token}" in the header config`).toContain(
         token
       );
     }

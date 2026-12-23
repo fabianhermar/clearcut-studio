@@ -4,7 +4,10 @@ __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 .snowflake/
 .v0-trash/
-.vercel/
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars*
 
 # Environment variables
 .env*.local

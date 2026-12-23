@@ -1,7 +1,9 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
 /**
- * Best-effort sliding-window rate limiter kept in the memory of each server instance.
- * It stops a single client from hammering one instance; a global limit needs the
- * hosting firewall (e.g. Cloudflare rate limiting rules) or a shared store.
+ * Per-client limits for the AI routes. On Cloudflare they are enforced by the rate limiting
+ * bindings in wrangler.jsonc, shared by every isolate of a location; the sliding window kept in
+ * memory covers local runs and adds a first cheap check.
  */
 const WINDOW_MS = 60_000;
 const MAX_TRACKED_KEYS = 5_000;
@@ -17,13 +19,34 @@ function getClientIp(req: Request): string | null {
   return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
 }
 
+function tooManyRequests(retryAfterSec: number): Response {
+  return Response.json(
+    { ok: false, error: "Too many requests. Please wait a moment.", code: "RATE_LIMITED" },
+    { status: 429, headers: { "Retry-After": String(retryAfterSec) } }
+  );
+}
+
+interface RateLimitBinding {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
+/** Binding names follow the route scope: "ai-video" is RATE_LIMIT_VIDEO in wrangler.jsonc. */
+function getBinding(scope: string): RateLimitBinding | undefined {
+  try {
+    const env = getCloudflareContext().env as unknown as Record<string, RateLimitBinding>;
+    return env[`RATE_LIMIT_${scope.replace(/^ai-/, "").toUpperCase()}`];
+  } catch {
+    return undefined; // Not running on Cloudflare
+  }
+}
+
 /** Returns a 429 response when the client exceeded `limit` requests per minute, otherwise null. */
-export function enforceRateLimit(
+export async function enforceRateLimit(
   req: Request,
   scope: string,
   limit: number,
   now = Date.now()
-): Response | null {
+): Promise<Response | null> {
   const ip = getClientIp(req);
   if (!ip) return null;
 
@@ -33,10 +56,7 @@ export function enforceRateLimit(
   if (recent.length >= limit) {
     hits.set(key, recent);
     const retryAfterSec = Math.max(1, Math.ceil((recent[0] + WINDOW_MS - now) / 1000));
-    return Response.json(
-      { ok: false, error: "Too many requests. Please wait a moment.", code: "RATE_LIMITED" },
-      { status: 429, headers: { "Retry-After": String(retryAfterSec) } }
-    );
+    return tooManyRequests(retryAfterSec);
   }
 
   recent.push(now);
@@ -48,5 +68,7 @@ export function enforceRateLimit(
     if (oldest === undefined) break;
     hits.delete(oldest);
   }
-  return null;
+
+  const outcome = await getBinding(scope)?.limit({ key: ip });
+  return outcome && !outcome.success ? tooManyRequests(WINDOW_MS / 1000) : null;
 }

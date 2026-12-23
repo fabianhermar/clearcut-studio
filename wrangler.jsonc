@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clearcut-studio",
+  // Wraps the OpenNext handler with Sentry
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    // fetch() can only reach public addresses, which also limits SSRF through custom endpoints
+    "global_fetch_strictly_public",
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  // Requests per minute and IP for the AI routes, used by lib/rate-limit.ts
+  "ratelimits": [
+    { "name": "RATE_LIMIT_STREAM", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
+    { "name": "RATE_LIMIT_AUDIO", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } },
+    { "name": "RATE_LIMIT_VIDEO", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RATE_LIMIT_VALIDATE", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } },
+  ],
+  // Keep variables set in the dashboard when deploying
+  "keep_vars": true,
+  "observability": { "enabled": true },
+}

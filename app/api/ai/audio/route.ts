@@ -12,7 +12,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
-  const limited = enforceRateLimit(req, "ai-audio", 20);
+  const limited = await enforceRateLimit(req, "ai-audio", 20);
   if (limited) return limited;
 
   const startedAt = Date.now();

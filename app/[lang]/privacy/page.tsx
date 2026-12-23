@@ -172,9 +172,9 @@ export default async function PrivacyPage({
   const subProcessors = isEs
     ? [
         {
-          vendor: "Vercel Inc.",
-          role: "Alojamiento web, Edge CDN y Vercel Analytics",
-          data: "Registros HTTP estándar (IP truncada, encabezados de red, métricas agregadas de rendimiento).",
+          vendor: "Cloudflare, Inc.",
+          role: "Alojamiento web, CDN y protección de red (Cloudflare Workers)",
+          data: "Registros HTTP estándar (dirección IP, encabezados de red y métricas agregadas de tráfico).",
           region: "Global / EE. UU.",
         },
         {
@@ -222,9 +222,9 @@ export default async function PrivacyPage({
       ]
     : [
         {
-          vendor: "Vercel Inc.",
-          role: "Web hosting, Edge CDN, and Vercel Analytics",
-          data: "Standard HTTP logs (anonymized/truncated network metadata, aggregate Web Vitals).",
+          vendor: "Cloudflare, Inc.",
+          role: "Web hosting, CDN, and network protection (Cloudflare Workers)",
+          data: "Standard HTTP logs (IP address, network headers, and aggregate traffic metrics).",
           region: "Global / US",
         },
         {
@@ -403,7 +403,7 @@ export default async function PrivacyPage({
               text: "Caché de modelos WASM/ONNX para funcionamiento offline, preferencias visuales del estudio y, solo si la activas, tu bóveda BYOK cifrada localmente.",
             },
             {
-              lead: "Diagnóstico y analítica ligera (Sentry, Vercel Analytics y Umbral):",
+              lead: "Diagnóstico y analítica ligera (Sentry y Umbral):",
               text: "Herramientas orientadas a detectar fallos de ejecución, medir tiempos de carga y consultar métricas agregadas de visitas. Nunca reciben el contenido binario de tus imágenes locales ni el texto plano de tus API keys.",
             },
           ],
@@ -448,7 +448,7 @@ export default async function PrivacyPage({
           code: "11",
           title: "Transferencias Internacionales de Datos",
           paragraphs: [
-            "Nuestra infraestructura cloud (Vercel, Supabase, Polar.sh y proveedores de IA opt-in) opera principalmente en centros de datos ubicados en Estados Unidos y redes distribuidas globalmente. Cuando exista transferencia internacional de datos personales desde jurisdicciones con requisitos específicos (como el EEE o Reino Unido), nos aseguramos de que los subencargados implementen salvaguardas adecuadas, incluyendo Cláusulas Contractuales Tipo (SCC) aprobadas por la Comisión Europea y marcos equivalentes de protección.",
+            "Nuestra infraestructura cloud (Cloudflare, Supabase, Polar.sh y proveedores de IA opt-in) opera principalmente en centros de datos ubicados en Estados Unidos y redes distribuidas globalmente. Cuando exista transferencia internacional de datos personales desde jurisdicciones con requisitos específicos (como el EEE o Reino Unido), nos aseguramos de que los subencargados implementen salvaguardas adecuadas, incluyendo Cláusulas Contractuales Tipo (SCC) aprobadas por la Comisión Europea y marcos equivalentes de protección.",
           ],
         },
         {
@@ -622,7 +622,7 @@ export default async function PrivacyPage({
               text: "Offline caching of WASM/ONNX binaries, workspace UI preferences, and—only if enabled by you—your locally encrypted BYOK key vault.",
             },
             {
-              lead: "Diagnostics & Lightweight Analytics (Sentry, Vercel Analytics, Umbral):",
+              lead: "Diagnostics & Lightweight Analytics (Sentry, Umbral):",
               text: "Used solely to diagnose crashes, measure Core Web Vitals, and review aggregated traffic metrics. These tools never receive local image binaries or plaintext API keys.",
             },
           ],
@@ -667,7 +667,7 @@ export default async function PrivacyPage({
           code: "11",
           title: "International Data Transfers",
           paragraphs: [
-            "Our cloud infrastructure (Vercel, Supabase, Polar.sh, and opt-in AI providers) primarily operates in United States data centers and globally distributed edge networks. Where personal data is transferred internationally from the EEA, UK, or other regulated regions, we rely on appropriate safeguards including European Commission-approved Standard Contractual Clauses (SCCs) and equivalent transfer mechanisms maintained by our sub-processors.",
+            "Our cloud infrastructure (Cloudflare, Supabase, Polar.sh, and opt-in AI providers) primarily operates in United States data centers and globally distributed edge networks. Where personal data is transferred internationally from the EEA, UK, or other regulated regions, we rely on appropriate safeguards including European Commission-approved Standard Contractual Clauses (SCCs) and equivalent transfer mechanisms maintained by our sub-processors.",
           ],
         },
         {

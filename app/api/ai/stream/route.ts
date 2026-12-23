@@ -25,7 +25,7 @@ interface StreamRequestBody {
 }
 
 export async function POST(req: NextRequest) {
-  const limited = enforceRateLimit(req, "ai-stream", 20);
+  const limited = await enforceRateLimit(req, "ai-stream", 20);
   if (limited) return limited;
 
   let body: StreamRequestBody;

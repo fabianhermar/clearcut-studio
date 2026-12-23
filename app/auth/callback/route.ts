@@ -44,14 +44,5 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const forwardedHost = request.headers.get("x-forwarded-host");
-  const isLocalEnv = process.env.NODE_ENV === "development";
-
-  if (isLocalEnv) {
-    return NextResponse.redirect(`${origin}${nextPath}`);
-  }
-  if (forwardedHost) {
-    return NextResponse.redirect(`https://${forwardedHost}${nextPath}`);
-  }
   return NextResponse.redirect(`${origin}${nextPath}`);
 }

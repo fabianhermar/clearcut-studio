@@ -1,28 +1,10 @@
 import crypto from "node:crypto";
 import withSerwistInit from "@serwist/next";
 import { withSentryConfig } from "@sentry/nextjs/config";
+import { publicAssetCache, securityHeaders } from "./security-headers.mjs";
 
 /** @type {import('next').NextConfig} */
 const isDev = process.env.NODE_ENV === "development";
-
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:${isDev ? " 'unsafe-eval'" : ""} https://umbral.boxode.org https://va.vercel-scripts.com https://accounts.google.com`,
-  "worker-src 'self' blob:",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
-  "media-src 'self' data: blob: https:",
-  "font-src 'self' data:",
-  "connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://umbral.boxode.org https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io https://*.ingest.sentry.io https://vitals.vercel-insights.com https://va.vercel-scripts.com https://staticimgly.com https://cdn.jsdelivr.net https://unpkg.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com",
-  "frame-src 'self' https://accounts.google.com",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self' https://*.supabase.co https://buy.polar.sh https://polar.sh",
-  "frame-ancestors 'none'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
-].join("; ");
-
-const publicAssetCache = "public, max-age=86400, stale-while-revalidate=604800";
 
 const nextConfig = {
   poweredByHeader: false,
@@ -37,44 +19,7 @@ const nextConfig = {
     return [
       {
         source: '/(.*)',
-        headers: [
-          {
-            key: 'Content-Security-Policy',
-            value: contentSecurityPolicy,
-          },
-          {
-            key: 'Cross-Origin-Embedder-Policy',
-            value: 'require-corp',
-          },
-          {
-            key: 'Cross-Origin-Opener-Policy',
-            value: 'same-origin',
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY',
-          },
-          {
-            key: 'Referrer-Policy',
-            value: 'strict-origin-when-cross-origin',
-          },
-          {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(), payment=()',
-          },
-          {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload',
-          },
-          {
-            key: 'X-DNS-Prefetch-Control',
-            value: 'on',
-          },
-        ],
+        headers: securityHeaders(isDev),
       },
       {
         // File names in /public carry no hash, so cache them for a day instead of "immutable".
@@ -128,7 +73,7 @@ const withSerwist = withSerwistInit({
   additionalPrecacheEntries: [
     {
       url: "/offline",
-      revision: process.env.VERCEL_GIT_COMMIT_SHA || crypto.randomUUID(),
+      revision: process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || crypto.randomUUID(),
     },
   ],
   manifestTransforms: [keepOnlyOfflineAssets],

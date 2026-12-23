@@ -2,7 +2,7 @@ import type { AiProviderId } from "../types";
 import {
   assertProviderPollUrl,
   assertSafeExternalUrl,
-  fetchRemoteMediaAsDataUrl,
+  openRemoteVideo,
   parseUpstreamError,
   stripDataUrlPrefix,
 } from "./network-security";
@@ -30,10 +30,22 @@ export interface VideoRequestBody {
 export interface AdapterJsonResult {
   status: number;
   payload: Record<string, unknown>;
+  /** A finished video, sent to the client as the response body instead of `payload`. */
+  media?: Response;
 }
 
 const ok = (payload: Record<string, unknown>): AdapterJsonResult => ({ status: 200, payload });
 const fail = (status: number, error: string): AdapterJsonResult => ({ status, payload: { error } });
+
+const completed = (media: Response): AdapterJsonResult => ({
+  status: 200,
+  payload: { status: "completed" },
+  media,
+});
+
+/** For the videos a provider returns inline, already base64-encoded. */
+const inlineVideo = (base64: string, mimeType = "video/mp4"): AdapterJsonResult =>
+  completed(new Response(Buffer.from(base64, "base64"), { headers: { "Content-Type": mimeType } }));
 
 export async function startVideoJob(
   body: VideoRequestBody,
@@ -80,22 +92,9 @@ export async function startVideoJob(
         data.output_video ||
         data.outputs?.find((o) => o.type === "video" || o.mime_type?.startsWith("video/"));
 
-      if (videoOutput?.data) {
-        const mimeType = videoOutput.mime_type || "video/mp4";
-        return ok({
-          status: "completed",
-          dataUrl: `data:${mimeType};base64,${videoOutput.data}`,
-          mimeType,
-          sizeBytes: Math.round((videoOutput.data.length * 3) / 4),
-        });
-      }
+      if (videoOutput?.data) return inlineVideo(videoOutput.data, videoOutput.mime_type);
       if (videoOutput?.uri) {
-        const media = await fetchRemoteMediaAsDataUrl(
-          videoOutput.uri,
-          { "x-goog-api-key": apiKey },
-          "video/mp4"
-        );
-        return ok({ status: "completed", ...media });
+        return completed(await openRemoteVideo(videoOutput.uri, googleMediaHeaders(videoOutput.uri, apiKey)));
       }
       if (data.id) {
         return ok({
@@ -288,12 +287,7 @@ export async function startVideoJob(
       poll_url?: string;
     };
     if (data.url || data.video_url) {
-      const media = await fetchRemoteMediaAsDataUrl(
-        (data.url || data.video_url)!,
-        undefined,
-        "video/mp4"
-      );
-      return ok({ status: "completed", ...media });
+      return completed(await openRemoteVideo((data.url || data.video_url)!));
     }
     return ok({
       status: "processing",
@@ -349,22 +343,9 @@ export async function pollVideoJob(
       const vidOut =
         data.output_video ||
         data.outputs?.find((o) => o.type === "video" || o.mime_type?.startsWith("video/"));
-      if (vidOut?.data) {
-        const mimeType = vidOut.mime_type || "video/mp4";
-        return ok({
-          status: "completed",
-          dataUrl: `data:${mimeType};base64,${vidOut.data}`,
-          mimeType,
-          sizeBytes: Math.round((vidOut.data.length * 3) / 4),
-        });
-      }
+      if (vidOut?.data) return inlineVideo(vidOut.data, vidOut.mime_type);
       if (vidOut?.uri) {
-        const media = await fetchRemoteMediaAsDataUrl(
-          vidOut.uri,
-          googleMediaHeaders(vidOut.uri, apiKey),
-          "video/mp4"
-        );
-        return ok({ status: "completed", ...media });
+        return completed(await openRemoteVideo(vidOut.uri, googleMediaHeaders(vidOut.uri, apiKey)));
       }
       return ok({ status: "processing" });
     }
@@ -373,12 +354,7 @@ export async function pollVideoJob(
     if (data.error) return ok({ status: "failed", error: data.error.message });
     const videoUri = data.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri;
     if (!videoUri) return ok({ status: "failed", error: "Veo returned no video URI" });
-    const media = await fetchRemoteMediaAsDataUrl(
-      videoUri,
-      googleMediaHeaders(videoUri, apiKey),
-      "video/mp4"
-    );
-    return ok({ status: "completed", ...media });
+    return completed(await openRemoteVideo(videoUri, googleMediaHeaders(videoUri, apiKey)));
   }
 
   if (body.provider === "openai") {
@@ -398,12 +374,7 @@ export async function pollVideoJob(
     if (data.status !== "completed") {
       return ok({ status: "processing", progress: data.progress });
     }
-    const media = await fetchRemoteMediaAsDataUrl(
-      `${body.pollUrl}/content`,
-      { Authorization: `Bearer ${apiKey}` },
-      "video/mp4"
-    );
-    return ok({ status: "completed", ...media });
+    return completed(await openRemoteVideo(`${body.pollUrl}/content`, { Authorization: `Bearer ${apiKey}` }));
   }
 
   if (body.provider === "xai") {
@@ -419,8 +390,7 @@ export async function pollVideoJob(
     };
     const videoUrl = data.video?.url || data.url;
     if (videoUrl) {
-      const media = await fetchRemoteMediaAsDataUrl(videoUrl, undefined, "video/mp4");
-      return ok({ status: "completed", ...media });
+      return completed(await openRemoteVideo(videoUrl));
     }
     if (data.status === "failed" || data.status === "expired") {
       return ok({ status: "failed", error: `xAI video status: ${data.status}` });
@@ -440,8 +410,7 @@ export async function pollVideoJob(
       result?: { sample?: string };
     };
     if (data.status === "Ready" && data.result?.sample) {
-      const media = await fetchRemoteMediaAsDataUrl(data.result.sample, undefined, "video/mp4");
-      return ok({ status: "completed", ...media });
+      return completed(await openRemoteVideo(data.result.sample));
     }
     if (data.status === "Error" || data.status === "Request Moderated") {
       return ok({ status: "failed", error: `Flux video status: ${data.status}` });
@@ -461,8 +430,7 @@ export async function pollVideoJob(
       video?: { url?: string };
     };
     if (data.video?.url) {
-      const media = await fetchRemoteMediaAsDataUrl(data.video.url, undefined, "video/mp4");
-      return ok({ status: "completed", ...media });
+      return completed(await openRemoteVideo(data.video.url));
     }
     if (data.status === "COMPLETED" && data.response_url) {
       assertProviderPollUrl("fal", data.response_url);
@@ -473,8 +441,7 @@ export async function pollVideoJob(
       if (!finalRes.ok) return fail(finalRes.status, await parseUpstreamError(finalRes));
       const finalData = (await finalRes.json()) as { video?: { url?: string } };
       if (!finalData.video?.url) return ok({ status: "failed", error: "Fal returned no video URL" });
-      const media = await fetchRemoteMediaAsDataUrl(finalData.video.url, undefined, "video/mp4");
-      return ok({ status: "completed", ...media });
+      return completed(await openRemoteVideo(finalData.video.url));
     }
     if (data.status === "FAILED") {
       return ok({ status: "failed", error: "Fal video job failed" });
@@ -490,12 +457,7 @@ export async function pollVideoJob(
   if (!res.ok) return fail(res.status, await parseUpstreamError(res));
   const data = (await res.json()) as { status?: string; url?: string; video_url?: string };
   if (data.url || data.video_url) {
-    const media = await fetchRemoteMediaAsDataUrl(
-      (data.url || data.video_url)!,
-      undefined,
-      "video/mp4"
-    );
-    return ok({ status: "completed", ...media });
+    return completed(await openRemoteVideo((data.url || data.video_url)!));
   }
   return ok({ status: data.status === "failed" ? "failed" : "processing" });
 }

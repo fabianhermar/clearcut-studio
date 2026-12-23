@@ -18,7 +18,7 @@
 
   <p align="center">
     <a href="https://github.com/fabianhermar/clearcut-studio/actions/workflows/ci.yml"><img src="https://github.com/fabianhermar/clearcut-studio/actions/workflows/ci.yml/badge.svg" alt="CI Quality, Security & E2E Gate" /></a>
-    <a href="https://ccut.app"><img src="https://img.shields.io/badge/Live_Suite-ccut.app-1e40ff?style=flat&logo=vercel&logoColor=white" alt="Live Suite — ccut.app" /></a>
+    <a href="https://ccut.app"><img src="https://img.shields.io/badge/Live_Suite-ccut.app-1e40ff?style=flat&logo=cloudflare&logoColor=white" alt="Live Suite — ccut.app" /></a>
     <a href="https://github.com/fabianhermar/clearcut-studio/discussions"><img src="https://img.shields.io/badge/Community-GitHub_Discussions-7c3aed?style=flat&logo=github&logoColor=white" alt="GitHub Discussions" /></a>
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-16-000000?style=flat&logo=next.js&logoColor=white" alt="Next.js 16" /></a>
     <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-149eca?style=flat&logo=react&logoColor=white" alt="React 19" /></a>
@@ -369,7 +369,7 @@ flowchart LR
 2. **Cross-Origin Isolation (`COOP` + `COEP`):** `next.config.mjs` enforces `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`, unlocking `SharedArrayBuffer` and multi-threaded WebAssembly execution.
 3. **Off-Main-Thread Web Workers:** Heavy ONNX neural inference and `AVIF`/`WebP`/`MozJPEG` encoding run inside dedicated worker threads (`public/workers/encoder.js`), keeping sliders and canvas interactions at 60 fps.
 4. **Single-Origin Offline PWA:** Powered by `@serwist/next`, static shells and cached WASM/ONNX models work offline across the entire suite with a dedicated `/offline` fallback.
-5. **Edge Locale Negotiation (`i18n`):** `proxy.ts` inspects `Accept-Language` headers and `NEXT_LOCALE` cookies to route cleanly between `/en` and `/es`.
+5. **Edge Locale Negotiation (`i18n`):** `middleware.ts` inspects `Accept-Language` headers and `NEXT_LOCALE` cookies to route cleanly between `/en` and `/es`.
 
 ---
 
@@ -447,6 +447,12 @@ Every tool's runtime behavior is transparent and directly auditable via **DevToo
 
 ---
 
+## ☁️ Deploying to Cloudflare
+
+The app runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare). See [docs/DEPLOY_CLOUDFLARE.md](docs/DEPLOY_CLOUDFLARE.md).
+
+---
+
 ## 🧪 Testing, Security & CI Gate
 
 Every pull request and push to `main` passes through an automated **CI Quality, Security & E2E Gate** (`.github/workflows/ci.yml`):
@@ -466,6 +472,9 @@ pnpm build
 
 # End-to-end browser tests (Playwright Chromium)
 pnpm test:e2e
+
+# Same suite against the Cloudflare build in the local Workers runtime
+pnpm cf:build && pnpm test:e2e:workers
 
 # Complete verification pipeline
 pnpm test:all
@@ -510,7 +519,9 @@ clearcut-studio/
 │   ├── wasm/                   # Compiled libavif, libwebp & MozJPEG WASM binaries
 │   └── workers/                # Dedicated Web Worker scripts
 ├── tests/                      # Vitest unit/security suites & Playwright E2E specs
-└── proxy.ts                    # Locale negotiation & routing proxy
+├── middleware.ts               # Locale negotiation & routing
+├── worker.ts                   # Cloudflare Worker entry (OpenNext + Sentry)
+└── wrangler.jsonc              # Cloudflare configuration
 ```
 
 ---

@@ -8,7 +8,7 @@ import {
   SUPABASE_OAUTH_PROVIDER_MAP,
 } from "@/lib/supabase/config";
 import { getPasswordStrength } from "@/components/auth/types";
-import { proxy } from "@/proxy";
+import { middleware } from "@/middleware";
 
 describe("Supabase auth config & security helpers", () => {
   it("maps UI OAuth providers to Supabase Auth provider IDs", () => {
@@ -34,9 +34,9 @@ describe("Supabase auth config & security helpers", () => {
     expect(getPasswordStrength("Abcdefghijkl1!")).toBe(4);
   });
 
-  it("does not locale-redirect /auth/callback in proxy", () => {
+  it("does not locale-redirect /auth/callback in middleware", () => {
     const request = new NextRequest("https://ccut.app/auth/callback?code=abc");
-    const response = proxy(request);
+    const response = middleware(request);
     expect(response).toBeUndefined();
   });
 });

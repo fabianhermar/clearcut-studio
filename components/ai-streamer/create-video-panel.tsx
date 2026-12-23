@@ -77,6 +77,15 @@ const ALL_BITRATES: Array<{
   { id: "ultra", shortEs: "Ultra", shortEn: "Ultra", mbps: "28 Mbps" },
 ];
 
+function readAsDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
 export function CreateVideoPanel({
   studioLifetimeRef,
   vault,
@@ -374,12 +383,18 @@ export function CreateVideoPanel({
         }),
       });
 
-      const startData = await startRes.json();
+      // A finished video arrives as the response body; everything else is JSON
+      const isVideo = (res: Response) => res.headers.get("content-type")?.startsWith("video/");
+      const startedWithVideo = startRes.ok && isVideo(startRes);
+      const startData = startedWithVideo ? {} : await startRes.json();
       if (!startRes.ok || startData.error) {
         throw new Error(startData.error || `HTTP ${startRes.status}`);
       }
-      if (typeof startData.creditsRemaining === "number") {
-        onBalanceUpdated?.(startData.creditsRemaining);
+      const creditsRemaining = startedWithVideo
+        ? Number(startRes.headers.get("x-credits-remaining") ?? NaN)
+        : startData.creditsRemaining;
+      if (Number.isFinite(creditsRemaining)) {
+        onBalanceUpdated?.(creditsRemaining);
       }
 
       const saveCompletedVideo = (dataUrl: string, mimeType: string, sizeBytes?: number) => {
@@ -402,8 +417,13 @@ export function CreateVideoPanel({
         setExtendingFrom(null);
       };
 
-      if (startData.status === "completed" && startData.dataUrl) {
-        saveCompletedVideo(startData.dataUrl, startData.mimeType, startData.sizeBytes);
+      const saveVideoResponse = async (res: Response) => {
+        const video = await res.blob();
+        saveCompletedVideo(await readAsDataUrl(video), video.type, video.size);
+      };
+
+      if (startedWithVideo) {
+        await saveVideoResponse(startRes);
         setIsGenerating(false);
         return;
       }
@@ -451,15 +471,20 @@ export function CreateVideoPanel({
           continue;
         }
 
-        const pollData = await pollRes.json();
-        if (pollData.error) throw new Error(pollData.error);
-
-        if (pollData.status === "completed" && pollData.dataUrl) {
-          saveCompletedVideo(pollData.dataUrl, pollData.mimeType, pollData.sizeBytes);
+        if (pollRes.ok && isVideo(pollRes)) {
+          try {
+            await saveVideoResponse(pollRes);
+          } catch {
+            // The download was cut off: the render is finished and paid for, so ask again
+            continue;
+          }
           setStatusLabel("");
           setIsGenerating(false);
           return;
         }
+
+        const pollData = await pollRes.json();
+        if (pollData.error) throw new Error(pollData.error);
         if (pollData.status === "failed") {
           throw new Error(pollData.error || "Video rendering failed");
         }

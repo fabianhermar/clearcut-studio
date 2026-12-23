@@ -1,6 +1,8 @@
 allowBuilds:
   protobufjs: false
   sharp: false
+  esbuild: true
+  workerd: true
 auditConfig:
   ignoreGhsas:
     # Client-side only Zod v3 inside @imgly/background-removal@1.7.0 (no server-side input)
@@ -26,3 +28,4 @@ minimumReleaseAgeExclude:
   - next@16.4.3
   - react-hook-form@7.91.0
   - react-resizable-panels@4.22.0
+  - wrangler@4.177.0
