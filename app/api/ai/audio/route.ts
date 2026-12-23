@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 import { NextRequest } from "next/server";
+import { resolveExecutedModelId } from "@/lib/billing/catalog";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import {
   generateAudioClip,
   type AudioRequestBody,
@@ -10,6 +12,9 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
+  const limited = enforceRateLimit(req, "ai-audio", 20);
+  if (limited) return limited;
+
   const startedAt = Date.now();
   let body: AudioRequestBody;
   try {
@@ -22,7 +27,7 @@ export async function POST(req: NextRequest) {
     req,
     provider: body.provider,
     kind: "audio",
-    modelId: body.customModel || body.model,
+    modelId: resolveExecutedModelId(body),
     quantity: 1,
   });
 
@@ -44,7 +49,7 @@ export async function POST(req: NextRequest) {
   const baseAttrs = {
     media_type: "audio",
     ai_provider: body.provider,
-    ai_model: body.customModel || body.model,
+    ai_model: resolveExecutedModelId(body),
     ...(body.durationSec !== undefined ? { requested_duration_sec: body.durationSec } : {}),
   };
 

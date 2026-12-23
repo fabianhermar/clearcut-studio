@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
@@ -91,8 +91,9 @@ export default function AiStreamerApp({
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [activeSection, setActiveSection] = useState<StudioSectionId>("create-image");
 
+  const userId = user?.id;
   useEffect(() => {
-    if (!user) {
+    if (!userId) {
       setCreditBalance(null);
       setBillingMode("byok");
       return;
@@ -111,7 +112,17 @@ export default function AiStreamerApp({
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [userId]);
+
+  // Aborted when leaving the studio, not when switching sections: a paid render must still
+  // reach the library if the user opens another panel meanwhile.
+  const studioLifetimeRef = useRef<AbortController | null>(null);
+  useEffect(() => {
+    const lifetime = new AbortController();
+    studioLifetimeRef.current = lifetime;
+    return () => lifetime.abort();
+  }, []);
+
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const [assets, setAssets] = useState<GeneratedAsset[]>([]);
@@ -416,6 +427,7 @@ export default function AiStreamerApp({
 
           {activeSection === "create-video" && (
             <CreateVideoPanel
+              studioLifetimeRef={studioLifetimeRef}
               vault={vault}
               billingMode={billingMode}
               onBalanceUpdated={setCreditBalance}

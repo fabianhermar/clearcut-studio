@@ -80,6 +80,64 @@ test.describe("Routes, Blog, SEO & Security Headers", () => {
     }
   });
 
+  test("serves pages from the prerender cache and unknown paths as a branded static 404", async ({
+    request,
+    page,
+  }) => {
+    for (const route of ["/es", "/es?tool=exif-stripper", "/en/blog?q=avif", "/es/account"]) {
+      const res = await request.get(route);
+      expect(res.status(), route).toBe(200);
+      expect(res.headers()["x-nextjs-cache"], route).toBe("HIT");
+    }
+
+    for (const route of ["/wp-login.php", "/es/nope", "/es/a/b/c"]) {
+      expect((await request.get(route)).status(), route).toBe(404);
+    }
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+    await page.goto("/en/nope");
+    await expect(page.locator("body")).toContainText("404");
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("caches public assets for a day and never the service worker", async ({ request }) => {
+    for (const asset of ["/demos/cat.jpg", "/wasm/avif_enc.wasm", "/favicon.ico"]) {
+      const res = await request.get(asset);
+      expect(res.headers()["cache-control"], asset).toContain("max-age=86400");
+    }
+    const sw = await request.get("/sw.js");
+    expect(sw.status()).toBe(200);
+    expect(sw.headers()["cache-control"]).toContain("max-age=0");
+  });
+
+  test("filters the blog in the browser without requesting the page again", async ({ page }) => {
+    await page.goto("/es/blog?q=zzzz-no-match");
+    await expect(page.getByText("No se encontraron artículos")).toBeVisible();
+
+    await page.goto("/es/blog?q=exif");
+    await expect(page.locator('main a[href^="/es/blog/"]').first()).toBeVisible();
+    await page.goto("/es/blog");
+    const search = page.getByRole("textbox");
+    await expect(search).toBeVisible();
+    const pageRequests: string[] = [];
+    page.on("request", (req) => {
+      if (new URL(req.url()).pathname === "/es/blog") pageRequests.push(req.url());
+    });
+    await search.fill("zzzz-no-match");
+    await expect(page.getByText("No se encontraron artículos")).toBeVisible();
+    await expect(page).toHaveURL(/q=zzzz-no-match/);
+    expect(pageRequests).toEqual([]);
+  });
+
+  test("precaches a working offline page", async ({ page, context }) => {
+    await page.goto("/es/about");
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await context.setOffline(true);
+    await page.goto("/es/terms");
+    await expect(page.getByRole("button", { name: /Reintentar|Retry/i })).toBeVisible();
+    await context.setOffline(false);
+  });
+
   test("serves valid robots.txt and sitemap.xml", async ({ request }) => {
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);

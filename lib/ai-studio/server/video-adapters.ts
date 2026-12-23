@@ -1,5 +1,6 @@
 import type { AiProviderId } from "../types";
 import {
+  assertProviderPollUrl,
   assertSafeExternalUrl,
   fetchRemoteMediaAsDataUrl,
   parseUpstreamError,
@@ -304,12 +305,23 @@ export async function startVideoJob(
   return fail(400, `Provider ${body.provider} does not support video generation.`);
 }
 
+/** Only attaches the Gemini key when the media is actually hosted by the Gemini API. */
+function googleMediaHeaders(uri: string, apiKey: string): Record<string, string> | undefined {
+  return assertSafeExternalUrl(uri).hostname === "generativelanguage.googleapis.com"
+    ? { "x-goog-api-key": apiKey }
+    : undefined;
+}
+
 export async function pollVideoJob(
   body: VideoRequestBody,
   apiKey: string
 ): Promise<AdapterJsonResult> {
   if (!body.pollUrl) return fail(400, "Missing pollUrl.");
-  assertSafeExternalUrl(body.pollUrl);
+  try {
+    assertProviderPollUrl(body.provider, body.pollUrl);
+  } catch (err) {
+    return fail(400, err instanceof Error ? err.message : "Invalid pollUrl.");
+  }
 
   if (body.provider === "gemini") {
     const res = await fetch(body.pollUrl, {
@@ -349,7 +361,7 @@ export async function pollVideoJob(
       if (vidOut?.uri) {
         const media = await fetchRemoteMediaAsDataUrl(
           vidOut.uri,
-          { "x-goog-api-key": apiKey },
+          googleMediaHeaders(vidOut.uri, apiKey),
           "video/mp4"
         );
         return ok({ status: "completed", ...media });
@@ -363,7 +375,7 @@ export async function pollVideoJob(
     if (!videoUri) return ok({ status: "failed", error: "Veo returned no video URI" });
     const media = await fetchRemoteMediaAsDataUrl(
       videoUri,
-      { "x-goog-api-key": apiKey },
+      googleMediaHeaders(videoUri, apiKey),
       "video/mp4"
     );
     return ok({ status: "completed", ...media });
@@ -453,7 +465,7 @@ export async function pollVideoJob(
       return ok({ status: "completed", ...media });
     }
     if (data.status === "COMPLETED" && data.response_url) {
-      assertSafeExternalUrl(data.response_url);
+      assertProviderPollUrl("fal", data.response_url);
       const finalRes = await fetch(data.response_url, {
         headers: { Authorization: `Key ${apiKey}` },
         signal: AbortSignal.timeout(20_000),

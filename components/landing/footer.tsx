@@ -61,7 +61,7 @@ export function Footer({ dict, lang = "es", onSelectTool }: FooterProps) {
                 return (
                   <li key={tool.slug}>
                     <Link
-                      href={`/${lang}/?tool=${tool.slug}`}
+                      href={`/${lang}?tool=${tool.slug}`}
                       onClick={(e) => {
                         if (onSelectTool) {
                           e.preventDefault();

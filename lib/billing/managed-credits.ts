@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import type { NextRequest } from "next/server";
 import type { AiProviderId } from "@/lib/ai-studio/types";
+import { getModelById } from "@/lib/ai-studio/providers";
 import { estimateModelCreditCost } from "./catalog";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -103,6 +104,17 @@ export async function resolveAiExecutionAuth(params: {
       status: 401,
       error: "Sign in to use ClearCut Studio credits, or switch to BYOK mode.",
       code: "UNAUTHORIZED",
+    };
+  }
+
+  // Prices are derived from the model id, so only catalog models may spend server keys
+  const catalogModel = getModelById(modelId);
+  if (!catalogModel || catalogModel.provider !== provider || !catalogModel.kinds.includes(kind)) {
+    return {
+      ok: false,
+      status: 400,
+      error: `Model "${modelId}" is not available with credits.`,
+      code: "MODEL_NOT_MANAGED",
     };
   }
 

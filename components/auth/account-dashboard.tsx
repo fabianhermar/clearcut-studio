@@ -79,8 +79,9 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
   );
   const [loadingBilling, setLoadingBilling] = useState(false);
 
+  const userId = user?.id;
   useEffect(() => {
-    if (!user) return;
+    if (!userId) return;
     let active = true;
     setLoadingBilling(true);
 
@@ -99,7 +100,7 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [userId]);
 
   const handleSignOut = async () => {
     setSigningOut(true);
@@ -352,7 +353,7 @@ export function AccountDashboard({ lang }: AccountDashboardProps) {
               </button>
             ) : (
               <Link
-                href={`/${lang}/?tool=ai-image-streamer`}
+                href={`/${lang}?tool=ai-image-streamer`}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline font-accent"
               >
                 <KeyRound className="w-3.5 h-3.5" />

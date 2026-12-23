@@ -1,8 +1,14 @@
 "use client";
 
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Search, X, ArrowUpDown } from "lucide-react";
 import { useState, useEffect } from "react";
+
+// Native history updates useSearchParams without requesting the page from the server
+function buildUrl(pathname: string, params: URLSearchParams): string {
+  const query = params.toString();
+  return query ? `${pathname}?${query}` : pathname;
+}
 
 interface BlogFiltersProps {
   categories: string[];
@@ -11,7 +17,6 @@ interface BlogFiltersProps {
 }
 
 export function BlogFilters({ categories, lang, totalCount }: BlogFiltersProps) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const isEs = lang === "es";
@@ -37,7 +42,7 @@ export function BlogFilters({ categories, lang, totalCount }: BlogFiltersProps) 
     } else {
       params.set("category", category);
     }
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    window.history.pushState(null, "", buildUrl(pathname, params));
   };
 
   const toggleSort = () => {
@@ -48,7 +53,7 @@ export function BlogFilters({ categories, lang, totalCount }: BlogFiltersProps) 
     } else {
       params.set("sort", nextSort);
     }
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    window.history.pushState(null, "", buildUrl(pathname, params));
   };
 
   useEffect(() => {
@@ -61,11 +66,11 @@ export function BlogFilters({ categories, lang, totalCount }: BlogFiltersProps) 
       } else {
         params.delete("q");
       }
-      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+      window.history.replaceState(null, "", buildUrl(pathname, params));
     }, 250);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm, pathname, router, searchParams]);
+  }, [searchTerm, pathname, searchParams]);
 
   return (
     <div className="mb-10">

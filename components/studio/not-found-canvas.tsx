@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -23,7 +23,12 @@ interface NotFoundCanvasProps {
 export function NotFoundCanvas({ defaultLang = "es" }: NotFoundCanvasProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const detectedLang = pathname?.startsWith("/en")
+  // The 404 page is prerendered without knowing the URL, so detect the language after hydration
+  const [isHydrated, setIsHydrated] = useState(false);
+  useEffect(() => setIsHydrated(true), []);
+  const detectedLang = !isHydrated
+    ? defaultLang
+    : pathname?.startsWith("/en")
     ? "en"
     : pathname?.startsWith("/es")
     ? "es"
@@ -219,7 +224,7 @@ export function NotFoundCanvas({ defaultLang = "es" }: NotFoundCanvasProps) {
                   </span>
                 </div>
 
-                {pathname && (
+                {isHydrated && pathname && (
                   <div className="mt-3 max-w-full px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-white/55 truncate">
                     {pathname}
                   </div>

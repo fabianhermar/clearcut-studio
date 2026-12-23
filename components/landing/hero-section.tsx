@@ -139,19 +139,34 @@ export function HeroSection({
     if (hasInteracted || peeledAlpha || typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const stage = stageRef.current;
+    if (!stage) return;
+
     let rafId = 0;
+    let lastFrame = 0;
     const start = performance.now();
     const tick = (now: number) => {
+      rafId = requestAnimationFrame(tick);
+      // Each step re-renders the hero: ~30fps is enough for a slow sweep
+      if (now - lastFrame < 32) return;
+      lastFrame = now;
       const elapsed = (now - start) / 1000;
       setLensPos({
         x: 50 + Math.sin(elapsed * 0.72) * 24,
         y: 46 + Math.cos(elapsed * 0.96) * 14,
       });
-      rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    // Pause while the hero is scrolled out of view
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(rafId);
+      if (entry.isIntersecting) rafId = requestAnimationFrame(tick);
+    });
+    observer.observe(stage);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
   }, [hasInteracted, peeledAlpha]);
 
   // Load local image into offscreen canvas for REAL pixel sampling in Lens 05

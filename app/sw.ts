@@ -1,6 +1,6 @@
 import { defaultCache } from "@serwist/next/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { Serwist } from "serwist";
+import { NetworkOnly, PrecacheFallbackPlugin, Serwist, type Strategy } from "serwist";
 
 // This declares the value of `injectionPoint` to TypeScript.
 // `injectionPoint` is the string that will be replaced by the
@@ -19,17 +19,30 @@ const serwist = new Serwist({
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true,
-  runtimeCaching: defaultCache,
-  fallbacks: {
-    entries: [
-      {
-        url: "/offline",
-        matcher({ request }) {
-          return request.destination === "document";
-        },
-      },
-    ],
-  },
+  runtimeCaching: [
+    {
+      // Account data (credit balance, billing) must never be served from a device cache
+      matcher: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith("/api/"),
+      handler: new NetworkOnly(),
+    },
+    ...defaultCache,
+  ],
 });
+
+// Serwist's `fallbacks` option only reaches handlers that are `instanceof` its own Strategy class.
+// `defaultCache` may come from a second installed copy of serwist, which it silently skips, so
+// attach the offline page by hand.
+const offlineFallback = new PrecacheFallbackPlugin({
+  fallbackUrls: [
+    {
+      url: "/offline",
+      matcher: ({ request }) => request.destination === "document",
+    },
+  ],
+  serwist,
+});
+for (const { handler } of defaultCache) {
+  if ("plugins" in handler) (handler as Strategy).plugins.push(offlineFallback);
+}
 
 serwist.addEventListeners();

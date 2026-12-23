@@ -1,6 +1,5 @@
 import { getDictionary, Locale } from "@/lib/dictionaries";
 import HomeClient from "./home-client";
-import { resolveToolSlug } from "@/lib/tools-catalog";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -58,24 +57,23 @@ export async function generateMetadata({
 
 export default async function Home({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>;
-  searchParams?: Promise<{ tool?: string | string[] }>;
 }) {
   const { lang } = await params;
-  const resolvedSearchParams = searchParams ? await searchParams : undefined;
-  const rawTool = Array.isArray(resolvedSearchParams?.tool)
-    ? resolvedSearchParams.tool[0]
-    : resolvedSearchParams?.tool;
-  const initialTool = resolveToolSlug(rawTool ?? null);
   const dict = await getDictionary(lang as Locale);
 
   return (
-    <HomeClient
-      dict={dict}
-      lang={lang as Locale}
-      initialTool={initialTool}
-    />
+    <>
+      {/* The page is static, so `?tool=` is resolved in the browser. Flag it before first
+          paint to hide the landing (see globals.css) until HomeClient opens the tool. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            'if(new URLSearchParams(location.search).get("tool"))document.documentElement.dataset.toolBoot=""',
+        }}
+      />
+      <HomeClient dict={dict} lang={lang as Locale} />
+    </>
   );
 }

@@ -45,6 +45,8 @@ import type {
 } from "@/lib/ai-studio/types";
 
 interface CreateVideoPanelProps {
+  /** Aborted when the whole studio unmounts; status polling must outlive this panel. */
+  studioLifetimeRef: React.RefObject<AbortController | null>;
   vault: ApiKeyVault;
   billingMode?: "byok" | "credits";
   onBalanceUpdated?: (balance: number) => void;
@@ -76,6 +78,7 @@ const ALL_BITRATES: Array<{
 ];
 
 export function CreateVideoPanel({
+  studioLifetimeRef,
   vault,
   billingMode = "byok",
   onBalanceUpdated,
@@ -125,7 +128,7 @@ export function CreateVideoPanel({
   const startInputRef = useRef<HTMLInputElement>(null);
   const endInputRef = useRef<HTMLInputElement>(null);
   const omniInputRef = useRef<HTMLInputElement>(null);
-  const cancelledRef = useRef(false);
+  const renderAbortRef = useRef<AbortController | null>(null);
 
   // Auto-clamp parameters whenever the selected video model changes!
   useEffect(() => {
@@ -310,7 +313,13 @@ export function CreateVideoPanel({
 
     setError(null);
     setIsGenerating(true);
-    cancelledRef.current = false;
+    // One controller per render, so cancelling and starting again cannot revive the old polling
+    const renderAbort = new AbortController();
+    renderAbortRef.current = renderAbort;
+    const studioSignal = studioLifetimeRef.current?.signal;
+    const signal = studioSignal
+      ? AbortSignal.any([renderAbort.signal, studioSignal])
+      : renderAbort.signal;
     setStatusLabel(
       isEn ? "Submitting video render job..." : "Enviando trabajo de render de video..."
     );
@@ -408,17 +417,18 @@ export function CreateVideoPanel({
       }
 
       for (let attempt = 1; attempt <= 60; attempt++) {
-        if (cancelledRef.current) break;
+        if (signal.aborted) return;
         setStatusLabel(
           isEn
             ? `Rendering ${resolution} (${durationSec}s · ${bitrate}) on ${providerMeta.shortName}... (${attempt}/60)`
             : `Renderizando ${resolution} (${durationSec}s · ${bitrate}) en ${providerMeta.shortName}... (${attempt}/60)`
         );
         await new Promise((r) => setTimeout(r, 4000));
-        if (cancelledRef.current) break;
+        if (signal.aborted) return;
 
         const pollRes = await fetch("/api/ai/video", {
           method: "POST",
+          signal,
           headers: {
             "Content-Type": "application/json",
             "x-billing-mode": billingMode,
@@ -432,6 +442,9 @@ export function CreateVideoPanel({
             pollUrl,
           }),
         });
+
+        // Transient throttling must not discard a render that is already paid for
+        if (pollRes.status === 429) continue;
 
         const pollData = await pollRes.json();
         if (pollData.error) throw new Error(pollData.error);
@@ -447,18 +460,19 @@ export function CreateVideoPanel({
         }
       }
 
-      if (!cancelledRef.current) {
-        throw new Error(
-          isEn
-            ? "Video generation is taking longer than expected. Check your provider dashboard."
-            : "La generación de video tardó más de lo esperado. Verifica el estado en tu proveedor."
-        );
-      }
+      throw new Error(
+        isEn
+          ? "Video generation is taking longer than expected. Check your provider dashboard."
+          : "La generación de video tardó más de lo esperado. Verifica el estado en tu proveedor."
+      );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Video error");
+      if (!signal.aborted) setError(err instanceof Error ? err.message : "Video error");
     } finally {
-      setIsGenerating(false);
-      setStatusLabel("");
+      // A newer render may already own the UI state
+      if (renderAbortRef.current === renderAbort) {
+        setIsGenerating(false);
+        setStatusLabel("");
+      }
     }
   };
 
@@ -1005,7 +1019,7 @@ export function CreateVideoPanel({
               <button
                 type="button"
                 onClick={() => {
-                  cancelledRef.current = true;
+                  renderAbortRef.current?.abort();
                   setIsGenerating(false);
                 }}
                 className="w-full h-11 rounded-full bg-destructive text-white text-xs font-bold cursor-pointer"

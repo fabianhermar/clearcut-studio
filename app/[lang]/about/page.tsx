@@ -179,7 +179,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               </p>
             </div>
             <Link
-              href={`/${lang}/?tool=background-remover`}
+              href={`/${lang}?tool=background-remover`}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-darkroom hover:bg-primary text-white text-sm font-semibold transition-colors shrink-0"
             >
               <span>{isEs ? "Explorar herramientas" : "Explore tools"}</span>

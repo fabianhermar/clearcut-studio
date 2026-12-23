@@ -51,26 +51,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     let isMounted = true;
 
-    supabase.auth
-      .getUser()
-      .then(({ data }) => {
-        if (isMounted) {
-          setUser(data.user ?? null);
-          setIsLoading(false);
-        }
-      })
-      .catch(() => {
-        if (isMounted) {
-          setUser(null);
-          setIsLoading(false);
-        }
-      });
-
+    // Fires INITIAL_SESSION on subscribe, read from local storage without a network request.
+    // This only drives the UI: every API route verifies the user on the server.
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (isMounted) {
-        setUser(session?.user ?? null);
+        const next = session?.user ?? null;
+        // Supabase re-emits the session on every tab focus: keep the reference if nothing changed
+        setUser((prev) =>
+          prev && next && prev.id === next.id && prev.updated_at === next.updated_at ? prev : next
+        );
         setIsLoading(false);
       }
     });

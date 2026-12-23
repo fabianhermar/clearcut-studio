@@ -1,11 +1,15 @@
 import * as Sentry from "@sentry/nextjs";
 import { NextRequest } from "next/server";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { assertSafeExternalUrl } from "@/lib/ai-studio/server-providers";
 import type { AiProviderId } from "@/lib/ai-studio/types";
 
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
+  const limited = enforceRateLimit(req, "ai-validate", 30);
+  if (limited) return limited;
+
   const startedAt = Date.now();
   const apiKey = (req.headers.get("x-api-key") || "").trim();
   if (!apiKey) {
