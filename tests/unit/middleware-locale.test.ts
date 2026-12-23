@@ -3,9 +3,9 @@ import { NextRequest } from "next/server";
 
 vi.mock("server-only", () => ({}));
 
-import { config, proxy } from "@/proxy";
+import { config, middleware as proxy } from "@/middleware";
 
-describe("proxy matcher", () => {
+describe("middleware matcher", () => {
   const matcher = new RegExp(`^${config.matcher[0]}$`);
 
   it("skips static files, API routes and pages without locale", () => {
@@ -34,7 +34,7 @@ describe("proxy matcher", () => {
   });
 });
 
-describe("proxy locale detection", () => {
+describe("middleware locale detection", () => {
   it("redirects GET / to default locale when Accept-Language header is missing", () => {
     const request = new NextRequest("https://clearcut.studio/");
     const response = proxy(request);
