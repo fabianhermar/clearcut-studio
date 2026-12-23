@@ -198,7 +198,7 @@ export function Header({
                           return (
                             <Link
                               key={tool.slug}
-                              href={`/${lang}/?tool=${tool.slug}`}
+                              href={`/${lang}?tool=${tool.slug}`}
                               onClick={(e) => handleToolTrigger(e, tool)}
                               className="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-background transition-colors border border-transparent hover:border-border"
                             >
@@ -271,7 +271,7 @@ export function Header({
                             : "Progressive releases"}
                         </span>
                         <Link
-                          href={`/${lang}/#tools`}
+                          href={`/${lang}#tools`}
                           onClick={() => setIsToolsOpen(false)}
                           className="text-xs font-bold text-primary hover:underline font-accent"
                         >
@@ -285,7 +285,7 @@ export function Header({
             </div>
 
             <Link
-              href={`/${lang}/#tools`}
+              href={`/${lang}#tools`}
               className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors font-accent"
             >
               {isEs ? "Catálogo" : "Catalog"}
@@ -420,7 +420,7 @@ export function Header({
                   return (
                     <Link
                       key={tool.slug}
-                      href={`/${lang}/?tool=${tool.slug}`}
+                      href={`/${lang}?tool=${tool.slug}`}
                       onClick={(e) => handleToolTrigger(e, tool)}
                       className="flex items-center gap-3 p-3 rounded-xl bg-background hover:bg-muted border border-border transition-colors"
                     >

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useState, useEffect, useCallback, Suspense } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useSearchParams, usePathname } from "next/navigation";
 import { resolveToolSlug, type ToolSlug } from "@/lib/tools-catalog";
 
 import { Header } from "@/components/landing/header";
@@ -68,6 +68,11 @@ const AiStreamerApp = dynamic(
   { loading: ToolWorkspaceLoader }
 );
 
+// Native history keeps useSearchParams in sync without requesting the page from the server
+function replaceUrl(url: string) {
+  window.history.replaceState(null, "", url);
+}
+
 function ToolQuerySync({ onSync }: { onSync: (slug: ToolSlug | null) => void }) {
   const searchParams = useSearchParams();
   const resolved = resolveToolSlug(searchParams.get("tool"));
@@ -82,28 +87,37 @@ function ToolQuerySync({ onSync }: { onSync: (slug: ToolSlug | null) => void }) 
 export default function HomeClient({
   dict,
   lang,
-  initialTool = null,
 }: {
   dict: any;
   lang: string;
-  initialTool?: ToolSlug | null;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
 
-  const [activeTool, setActiveTool] = useState<ToolSlug | null>(initialTool);
+  const [activeTool, setActiveTool] = useState<ToolSlug | null>(null);
+  const [isUrlSynced, setIsUrlSynced] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [comparisonPos, setComparisonPos] = useState(50);
+
+  const syncToolFromUrl = useCallback((slug: ToolSlug | null) => {
+    setActiveTool(slug);
+    setIsUrlSynced(true);
+  }, []);
+
+  // Reveal the page once the tool requested in the URL (if any) has replaced the landing
+  useEffect(() => {
+    if (isUrlSynced) delete document.documentElement.dataset.toolBoot;
+  }, [isUrlSynced]);
 
   const openTool = useCallback(
     (slug: ToolSlug, demoImage?: string | null) => {
       setSelectedFile(null);
       setSelectedImage(demoImage !== undefined ? demoImage : null);
       setActiveTool(slug);
-      router.replace(`${pathname}?tool=${slug}`, { scroll: true });
+      replaceUrl(`${pathname}?tool=${slug}`);
+      window.scrollTo(0, 0);
     },
-    [pathname, router]
+    [pathname]
   );
 
   const openToolWithFile = useCallback(
@@ -112,9 +126,10 @@ export default function HomeClient({
       setSelectedFile(file);
       setSelectedImage(objectUrl);
       setActiveTool(slug);
-      router.replace(`${pathname}?tool=${slug}`, { scroll: true });
+      replaceUrl(`${pathname}?tool=${slug}`);
+      window.scrollTo(0, 0);
     },
-    [pathname, router]
+    [pathname]
   );
 
   const handleSelectDemo = useCallback(
@@ -129,8 +144,8 @@ export default function HomeClient({
     setActiveTool(null);
     setSelectedImage(null);
     setSelectedFile(null);
-    router.replace(pathname, { scroll: false });
-  }, [pathname, router, selectedImage]);
+    replaceUrl(pathname);
+  }, [pathname, selectedImage]);
 
   const renderActiveTool = () => {
     const common = { onClose: handleClose, dict, lang };
@@ -164,11 +179,11 @@ export default function HomeClient({
   return (
     <>
       <Suspense fallback={null}>
-        <ToolQuerySync onSync={setActiveTool} />
+        <ToolQuerySync onSync={syncToolFromUrl} />
       </Suspense>
 
       {activeWorkspace ?? (
-        <div className="min-h-screen bg-background flex flex-col overflow-x-hidden">
+        <div className="landing-root min-h-screen bg-background flex flex-col overflow-x-hidden">
           <Header
             onSelectTool={(slug) => openTool(slug, null)}
             onStartBackgroundRemover={() => openTool("background-remover", null)}

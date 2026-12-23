@@ -12,8 +12,6 @@ Sentry.init({
   beforeSendLog: beforeSendSentryLog,
 
   integrations: [
-    // Serve the browser tunnel at /monitoring to avoid ad blockers
-    Sentry.serveTunnelIntegration({ path: "/monitoring" }),
     // Forward server console.warn and console.error calls as structured Sentry logs
     Sentry.consoleLoggingIntegration({
       levels: ["warn", "error"],

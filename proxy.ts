@@ -98,7 +98,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next)
-    '/((?!api|monitoring|_next/static|_next/image|favicon.ico|logos|demos|wasm|workers|.*\\.).*)',
+    // Only run on page URLs: skip internal routes, pages without locale and any file (has a dot)
+    '/((?!(?:api|auth|monitoring|offline|google-drive-callback|_next|logos|demos|wasm|workers)(?:/|$)|.*\\.).*)',
   ],
 };

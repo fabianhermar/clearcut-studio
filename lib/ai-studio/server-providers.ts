@@ -1,4 +1,5 @@
 export {
+  assertProviderPollUrl,
   assertSafeExternalUrl,
   dataUrlToBuffer,
   fetchRemoteMediaAsDataUrl,

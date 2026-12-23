@@ -1,3 +1,5 @@
+import type { AiProviderId } from "../types";
+
 /**
  * Shared server-side HTTP security & binary/data-URL utilities for BYOK AI routes.
  */
@@ -47,6 +49,48 @@ export function assertSafeExternalUrl(rawUrl: string): URL {
     }
   }
 
+  return parsed;
+}
+
+/**
+ * Status endpoints each provider returns from its own "start video" call. The poll URL travels
+ * through the browser, so it must be re-checked before an API key is attached to the request.
+ */
+const POLL_URL_RULES: Partial<Record<AiProviderId, { host: RegExp; path: RegExp }>> = {
+  gemini: {
+    host: /^generativelanguage\.googleapis\.com$/,
+    path: /^\/v1beta\/(?:interactions|operations|models\/[^/]+\/operations)\/[^/]+$/,
+  },
+  openai: { host: /^api\.openai\.com$/, path: /^\/v1\/videos\/[^/]+$/ },
+  xai: { host: /^api\.x\.ai$/, path: /^\/v1\/videos\/[^/]+$/ },
+  bfl: { host: /^api(?:\.[a-z0-9-]+)?\.bfl\.ai$/, path: /^\/v1\/get_result$/ },
+  fal: {
+    host: /^queue\.fal\.run$/,
+    path: /^\/.+\/requests\/[^/]+(?:\/(?:status|response))?$/,
+  },
+};
+
+/**
+ * Validates that a client-supplied poll URL belongs to the provider whose key will be sent to it.
+ * Only "custom" (always the user's own key) may point to an arbitrary public host.
+ */
+export function assertProviderPollUrl(provider: AiProviderId, rawUrl: string): URL {
+  const parsed = assertSafeExternalUrl(rawUrl);
+  if (provider === "custom") return parsed;
+
+  const rule = POLL_URL_RULES[provider];
+  // Only BFL and Fal use query strings; elsewhere one could smuggle another account's key
+  const queryAllowed = provider === "bfl" || provider === "fal";
+  if (
+    !rule ||
+    parsed.port !== "" ||
+    parsed.username !== "" ||
+    !rule.host.test(parsed.hostname) ||
+    !rule.path.test(parsed.pathname) ||
+    (parsed.search !== "" && !queryAllowed)
+  ) {
+    throw new Error("Poll URL does not belong to the selected provider");
+  }
   return parsed;
 }
 

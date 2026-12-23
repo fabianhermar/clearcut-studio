@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 import { NextRequest } from "next/server";
+import { resolveExecutedModelId } from "@/lib/billing/catalog";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import {
   pollVideoJob,
   startVideoJob,
@@ -11,6 +13,9 @@ export const runtime = "nodejs";
 export const maxDuration = 120;
 
 export async function POST(req: NextRequest) {
+  const limited = enforceRateLimit(req, "ai-video", 60);
+  if (limited) return limited;
+
   const startedAt = Date.now();
   let body: VideoRequestBody;
   try {
@@ -23,7 +28,7 @@ export async function POST(req: NextRequest) {
     req,
     provider: body.provider,
     kind: "video",
-    modelId: body.customModel || body.model,
+    modelId: resolveExecutedModelId(body),
     quantity: 1,
     chargeCredits: body.action === "start",
   });
@@ -47,7 +52,7 @@ export async function POST(req: NextRequest) {
     media_type: "video",
     video_action: body.action,
     ai_provider: body.provider,
-    ai_model: body.customModel || body.model,
+    ai_model: resolveExecutedModelId(body),
     ...(body.resolution ? { resolution: body.resolution } : {}),
     ...(body.inputMode ? { input_mode: body.inputMode } : {}),
   };

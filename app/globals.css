@@ -293,3 +293,8 @@ input[type="range"]::-moz-range-thumb {
 .animate-loupe-inspect {
   animation: loupe-inspect 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
+
+/* Set by the inline script in app/[lang]/page.tsx while a `?tool=` deep link is opening */
+html[data-tool-boot] .landing-root {
+  visibility: hidden;
+}

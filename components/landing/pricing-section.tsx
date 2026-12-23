@@ -191,7 +191,7 @@ export function PricingSection({ dict, lang = "es" }: PricingSectionProps) {
             </div>
 
             <Link
-              href={`/${lang}/?tool=background-remover`}
+              href={`/${lang}?tool=background-remover`}
               className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-primary hover:bg-primary-hover text-white rounded-full font-semibold font-accent transition-all shadow-[0_12px_28px_-10px_rgba(30,64,255,0.55)]"
             >
               <span>{t.free.btn}</span>

@@ -155,6 +155,18 @@ export function getBillingProduct(code: string): BillingProduct | undefined {
 }
 
 /**
+ * Model id the provider adapters will really call. `customModel` only applies to the "custom"
+ * provider; trusting it elsewhere would let clients be charged for a cheaper model.
+ */
+export function resolveExecutedModelId(body: {
+  provider: string;
+  model: string;
+  customModel?: string;
+}): string {
+  return (body.provider === "custom" && body.customModel?.trim()) || body.model;
+}
+
+/**
  * Estimates credit cost for a Latent generation.
  * Supports resolution-aware scaling for images (0.5K, 1K, 2K, 4K, 8K).
  * Used both for UI preview and server-side atomic debits.

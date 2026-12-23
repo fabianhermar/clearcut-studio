@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getBlogPosts } from "@/lib/blog";
 import { BlogCard } from "@/components/blog/blog-card";
 import { BlogHero } from "@/components/blog/blog-hero";
+import { BlogExplorer, BlogExplorerView } from "@/components/blog/blog-explorer";
 import { BlogFilters } from "@/components/blog/blog-filters";
 import Link from "next/link";
 import { BookOpen, Sparkles, ArrowUpRight, ShieldCheck, Zap } from "lucide-react";
@@ -28,13 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function BlogListingPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { lang } = await params;
-  const resolvedSearchParams = await searchParams;
   const isEs = lang === "es";
 
   const allPosts = getBlogPosts(lang);
@@ -64,37 +62,16 @@ export default async function BlogListingPage({
   });
   const categories = Array.from(categoriesSet);
 
-  const categoryFilter =
-    typeof resolvedSearchParams.category === "string" ? resolvedSearchParams.category : null;
-  const sortFilter =
-    typeof resolvedSearchParams.sort === "string" ? resolvedSearchParams.sort : "newest";
-  const searchQuery =
-    typeof resolvedSearchParams.q === "string" ? resolvedSearchParams.q.toLowerCase() : null;
-
-  const isFiltering = Boolean((categoryFilter && categoryFilter !== "All") || searchQuery);
-
-  let filteredPosts = [...allPosts];
-
-  if (categoryFilter && categoryFilter !== "All") {
-    filteredPosts = filteredPosts.filter((p) => p.metadata.category === categoryFilter);
-  }
-
-  if (searchQuery) {
-    filteredPosts = filteredPosts.filter(
-      (p) =>
-        p.metadata.title.toLowerCase().includes(searchQuery) ||
-        p.metadata.summary.toLowerCase().includes(searchQuery)
-    );
-  }
-
-  if (sortFilter === "oldest") {
-    filteredPosts.reverse();
-  }
-
-  const heroPost = allPosts[0];
-  const gridPosts = isFiltering
-    ? filteredPosts
-    : filteredPosts.filter((p) => p.slug !== heroPost.slug);
+  const explorerProps = {
+    items: allPosts.map((post) => ({
+      slug: post.slug,
+      category: post.metadata.category,
+      searchText: `${post.metadata.title}\n${post.metadata.summary}`.toLowerCase(),
+      card: <BlogCard post={post} lang={lang} />,
+    })),
+    hero: <BlogHero post={allPosts[0]} lang={lang} />,
+    lang,
+  };
 
   return (
     <main className="min-h-screen bg-background pb-24">
@@ -134,7 +111,7 @@ export default async function BlogListingPage({
                 </span>
               </div>
               <Link
-                href={`/${lang}/?tool=background-remover`}
+                href={`/${lang}?tool=background-remover`}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-semibold transition-colors shadow-2xs font-accent"
               >
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -147,36 +124,22 @@ export default async function BlogListingPage({
 
       {/* Main Content Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        {/* Featured Hero Post when not filtering */}
-        {!isFiltering && heroPost && <BlogHero post={heroPost} lang={lang} />}
-
-        {/* Filters and Search Area */}
-        <Suspense fallback={<div className="h-16 mb-10 rounded-2xl bg-card border border-border" />}>
-          <BlogFilters categories={categories} lang={lang} totalCount={allPosts.length} />
+        {/* Filters live in the URL and run in the browser; the fallback is the prerendered list */}
+        <Suspense
+          fallback={
+            <BlogExplorerView
+              {...explorerProps}
+              filters={<div className="h-16 mb-10 rounded-2xl bg-card border border-border" />}
+            />
+          }
+        >
+          <BlogExplorer
+            {...explorerProps}
+            filters={
+              <BlogFilters categories={categories} lang={lang} totalCount={allPosts.length} />
+            }
+          />
         </Suspense>
-
-        {/* Grid of Posts */}
-        {gridPosts.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {gridPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} lang={lang} />
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-16 bg-card rounded-2xl shadow-2xs border border-border">
-            <p className="text-muted-foreground text-sm font-accent mb-4">
-              {isEs
-                ? "No se encontraron artículos que coincidan con esos criterios."
-                : "No articles matched those search criteria."}
-            </p>
-            <Link
-              href={`/${lang}/blog`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-hover transition-colors font-accent"
-            >
-              {isEs ? "Ver todos los artículos" : "View all articles"}
-            </Link>
-          </div>
-        )}
 
         {/* Bottom Studio Tools CTA Banner */}
         <section className="mt-20 bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
@@ -203,7 +166,7 @@ export default async function BlogListingPage({
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
-              href={`/${lang}/?tool=background-remover`}
+              href={`/${lang}?tool=background-remover`}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-semibold transition-colors shadow-2xs font-accent"
             >
               <Sparkles className="w-4 h-4" aria-hidden="true" />
@@ -211,7 +174,7 @@ export default async function BlogListingPage({
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
-              href={`/${lang}/?tool=image-optimizer`}
+              href={`/${lang}?tool=image-optimizer`}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-background hover:bg-muted border border-border text-foreground text-xs sm:text-sm font-semibold transition-colors font-accent"
             >
               <Zap className="w-4 h-4 text-primary" aria-hidden="true" />

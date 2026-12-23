@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { locales } from "@/lib/dictionaries";
 import "../globals.css";
+
+// Every page below is prerendered at build time; any other path is a static 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
 
 export const viewport: Viewport = {
   themeColor: "#f4f3ef",
@@ -95,7 +103,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   };
 
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <body className="antialiased min-h-screen flex flex-col font-accent text-foreground bg-[#f4f3ef]">
         <script
           type="application/ld+json"

@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 import { NextRequest } from "next/server";
+import { resolveExecutedModelId } from "@/lib/billing/catalog";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { generateSingleImage } from "@/lib/ai-studio/server-providers";
 import { resolveAiExecutionAuth } from "@/lib/billing/managed-credits";
 import type { AiProviderId, AspectRatioPreset, ResolutionTier } from "@/lib/ai-studio/types";
@@ -23,6 +25,9 @@ interface StreamRequestBody {
 }
 
 export async function POST(req: NextRequest) {
+  const limited = enforceRateLimit(req, "ai-stream", 20);
+  if (limited) return limited;
+
   let body: StreamRequestBody;
   try {
     body = (await req.json()) as StreamRequestBody;
@@ -40,7 +45,7 @@ export async function POST(req: NextRequest) {
     req,
     provider: body.provider,
     kind: "image",
-    modelId: body.customModel || body.model,
+    modelId: resolveExecutedModelId(body),
     quantity: count,
     resolution,
   });
@@ -143,7 +148,7 @@ export async function POST(req: NextRequest) {
       const batchAttrs = {
         media_type: "image",
         ai_provider: body.provider,
-        ai_model: body.customModel || body.model,
+        ai_model: resolveExecutedModelId(body),
         aspect_ratio: aspectRatio,
         resolution,
         requested_count: count,

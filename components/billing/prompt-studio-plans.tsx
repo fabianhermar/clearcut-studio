@@ -902,7 +902,7 @@ export function PromptStudioPlans({ lang }: PromptStudioPlansProps) {
           </span>
         </div>
         <Link
-          href={`/${lang}/?tool=latent`}
+          href={`/${lang}?tool=latent`}
           className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-primary hover:underline whitespace-nowrap shrink-0"
         >
           <span>{isEs ? "Abrir Latent (BYOK)" : "Open Latent (BYOK)"}</span>

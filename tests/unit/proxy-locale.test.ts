@@ -3,7 +3,36 @@ import { NextRequest } from "next/server";
 
 vi.mock("server-only", () => ({}));
 
-import { proxy } from "@/proxy";
+import { config, proxy } from "@/proxy";
+
+describe("proxy matcher", () => {
+  const matcher = new RegExp(`^${config.matcher[0]}$`);
+
+  it("skips static files, API routes and pages without locale", () => {
+    for (const path of [
+      "/_next/static/chunks/main.js",
+      "/_next/image",
+      "/sw.js",
+      "/favicon.ico",
+      "/favicon/site.webmanifest",
+      "/wasm/avif_enc.wasm",
+      "/model.onnx",
+      "/api/ai/stream",
+      "/auth/callback",
+      "/monitoring",
+      "/offline",
+      "/google-drive-callback",
+    ]) {
+      expect(matcher.test(path), path).toBe(false);
+    }
+  });
+
+  it("runs on page URLs, including ones that merely start like an excluded prefix", () => {
+    for (const path of ["/", "/es", "/en/blog/some-post", "/pricing", "/authors", "/apidocs"]) {
+      expect(matcher.test(path), path).toBe(true);
+    }
+  });
+});
 
 describe("proxy locale detection", () => {
   it("redirects GET / to default locale when Accept-Language header is missing", () => {

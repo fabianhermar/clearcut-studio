@@ -67,7 +67,7 @@ export default function OfflinePage() {
       if (navigator.onLine && !isDevPreview) {
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), 3500);
-        const res = await fetch("/manifest.json", {
+        const res = await fetch("/favicon/site.webmanifest", {
           method: "HEAD",
           cache: "no-store",
           signal: controller.signal,

@@ -21,6 +21,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+export function generateStaticParams({ params }: { params: { lang: string } }) {
+  return getBlogPosts(params.lang).map(({ slug }) => ({ slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -204,7 +208,7 @@ export default async function BlogPostPage({
                   </p>
                 </div>
                 <Link
-                  href={`/${lang}/?tool=background-remover`}
+                  href={`/${lang}?tool=background-remover`}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-semibold transition-colors shrink-0 shadow-2xs font-accent"
                 >
                   <span>{isEs ? "Abrir Estudio" : "Open Studio"}</span>
@@ -257,7 +261,7 @@ export default async function BlogPostPage({
                     return (
                       <Link
                         key={tool.slug}
-                        href={`/${lang}/?tool=${tool.slug}`}
+                        href={`/${lang}?tool=${tool.slug}`}
                         className="group flex items-center justify-between gap-3 p-2.5 rounded-xl bg-background hover:bg-muted border border-border transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">

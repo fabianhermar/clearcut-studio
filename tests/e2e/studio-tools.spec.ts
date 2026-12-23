@@ -1,4 +1,10 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+/** Tools open in the browser on top of a static page: wait until the workspace replaced the landing. */
+async function openTool(page: Page, url: string) {
+  await page.goto(url);
+  await expect(page.locator("html:not([data-tool-boot])")).toBeAttached();
+}
 
 test.describe("Studio Tools E2E Workflows", () => {
   test("loads all 6 active Studio tools via query parameter with file input ready", async ({
@@ -14,7 +20,7 @@ test.describe("Studio Tools E2E Workflows", () => {
     ];
 
     for (const tool of activeTools) {
-      await page.goto(`/es?tool=${tool}`);
+      await openTool(page, `/es?tool=${tool}`);
       await expect(page.locator("header").first()).toBeVisible();
       await expect(page.locator('input[type="file"]').first()).toBeAttached();
     }
@@ -39,7 +45,7 @@ test.describe("Studio Tools E2E Workflows", () => {
   test("opens Darkroom post-processing editor workspace in image-optimizer when loading a local file", async ({
     page,
   }) => {
-    await page.goto("/es?tool=image-optimizer");
+    await openTool(page, "/es?tool=image-optimizer");
     const fileInput = page.locator('input[type="file"]').first();
     await fileInput.setInputFiles("public/demos/cat.jpg");
 
@@ -57,7 +63,7 @@ test.describe("Studio Tools E2E Workflows", () => {
     page,
   }) => {
     // 1. EXIF Stripper — verify Forensic Studio, tabs, JSON report & filename anonymizer
-    await page.goto("/es?tool=exif-stripper");
+    await openTool(page, "/es?tool=exif-stripper");
     await page.locator('input[type="file"]').first().setInputFiles("public/demos/car.jpg");
     await expect(page.getByText(/VERIFICADO \/\/ 0 METADATOS EXIF/i)).toBeVisible({
       timeout: 15000,
@@ -68,7 +74,7 @@ test.describe("Studio Tools E2E Workflows", () => {
     await expect(page.getByText(/Anonimizar nombre de archivo/i)).toBeVisible();
 
     // 2. Aspect Ratio Fitter — test 3D perspective, free custom ratio, 4-color Mesh gradient & new frames
-    await page.goto("/es?tool=aspect-ratio-fitter");
+    await openTool(page, "/es?tool=aspect-ratio-fitter");
     await page.locator('input[type="file"]').first().setInputFiles("public/demos/coffee.jpg");
     await expect(page.getByRole("button", { name: /Descargar|Exportar/i }).first()).toBeVisible({
       timeout: 15000,
@@ -88,7 +94,7 @@ test.describe("Studio Tools E2E Workflows", () => {
     await page.getByRole("button", { name: /Editorial Suizo/i }).click();
 
     // 3. Gradient Extractor — verify modes (Linear, Mesh), UI Card context, and live Code Studio
-    await page.goto("/es?tool=gradient-extractor");
+    await openTool(page, "/es?tool=gradient-extractor");
     await page.locator('input[type="file"]').first().setInputFiles("public/demos/shoes.jpg");
     await expect(page.getByText(/linear-gradient/i).first()).toBeVisible({
       timeout: 15000,
@@ -102,7 +108,7 @@ test.describe("Studio Tools E2E Workflows", () => {
     await expect(page.locator("pre")).toContainText("--color-chroma-1:");
 
     // 4. Favicon Generator — full interactive previews, custom path, live <head> & ZIP generation
-    await page.goto("/es?tool=favicon-generator");
+    await openTool(page, "/es?tool=favicon-generator");
     await page
       .locator('input[type="file"]')
       .first()
@@ -126,7 +132,7 @@ test.describe("Studio Tools E2E Workflows", () => {
   test("opens AI Streaming Studio (ai-image-streamer), navigates sidebar modules, resizes demo batch, and opens Google Drive connect dialog", async ({
     page,
   }) => {
-    await page.goto("/es?tool=ai-image-streamer");
+    await openTool(page, "/es?tool=ai-image-streamer");
     await expect(page.getByText(/BYOK \/\/ STREAMING AI/i)).toBeVisible();
     await expect(page.getByText(/Genera Lotes de Imágenes en Streaming/i)).toBeVisible();
 

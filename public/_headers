@@ -1,0 +1,36 @@
+# Cloudflare serves the files in this folder without running Next.js, so the headers from
+# next.config.mjs do not reach them. Keep both in sync.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+
+# Worker scripts must carry COEP or a cross-origin isolated page refuses to start them
+/*
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Opener-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/demos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/logos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/mockups/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/wasm/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/workers/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/og-image.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
