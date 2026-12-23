@@ -20,6 +20,12 @@
     { "name": "RATE_LIMIT_VIDEO", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
     { "name": "RATE_LIMIT_VALIDATE", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } },
   ],
+  // Public runtime values. Secrets and NEXT_PUBLIC_* build values do not belong here.
+  "vars": {
+    "CREDITS_PURCHASE_ENABLED": "false",
+    "POLAR_SERVER": "sandbox",
+    "SUPABASE_URL": "https://admtnejpjazpzrifuilh.supabase.co",
+  },
   // Keep variables set in the dashboard when deploying
   "keep_vars": true,
   "observability": { "enabled": true },
