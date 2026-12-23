@@ -121,7 +121,9 @@ test.describe("Routes, Blog, SEO & Security Headers", () => {
     await expect(search).toBeVisible();
     const pageRequests: string[] = [];
     page.on("request", (req) => {
-      if (new URL(req.url()).pathname === "/es/blog") pageRequests.push(req.url());
+      // Links to the blog are prefetched whenever they become visible, regardless of the filters
+      const isPrefetch = Boolean(req.headers()["next-router-prefetch"]);
+      if (new URL(req.url()).pathname === "/es/blog" && !isPrefetch) pageRequests.push(req.url());
     });
     await search.fill("zzzz-no-match");
     await expect(page.getByText("No se encontraron artículos")).toBeVisible();
