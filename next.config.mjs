@@ -13,7 +13,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://umbral.boxode.org https://*.ingest.us.sentry.io https://*.ingest.sentry.io https://vitals.vercel-insights.com https://va.vercel-scripts.com https://staticimgly.com https://cdn.jsdelivr.net https://unpkg.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com",
+  "connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://umbral.boxode.org https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io https://*.ingest.sentry.io https://vitals.vercel-insights.com https://va.vercel-scripts.com https://staticimgly.com https://cdn.jsdelivr.net https://unpkg.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com",
   "frame-src 'self' https://accounts.google.com",
   "object-src 'none'",
   "base-uri 'self'",

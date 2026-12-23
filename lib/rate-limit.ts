@@ -1,7 +1,7 @@
 /**
  * Best-effort sliding-window rate limiter kept in the memory of each server instance.
  * It stops a single client from hammering one instance; a global limit needs the
- * hosting firewall (e.g. Vercel WAF) or a shared store.
+ * hosting firewall (e.g. Cloudflare rate limiting rules) or a shared store.
  */
 const WINDOW_MS = 60_000;
 const MAX_TRACKED_KEYS = 5_000;
@@ -9,6 +9,9 @@ const MAX_TRACKED_KEYS = 5_000;
 const hits = new Map<string, number[]>();
 
 function getClientIp(req: Request): string | null {
+  // Set by Cloudflare itself; the other headers can arrive as sent by the client
+  const cloudflareIp = req.headers.get("cf-connecting-ip")?.trim();
+  if (cloudflareIp) return cloudflareIp;
   const realIp = req.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
   return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;

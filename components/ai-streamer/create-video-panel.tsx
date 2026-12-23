@@ -317,9 +317,10 @@ export function CreateVideoPanel({
     const renderAbort = new AbortController();
     renderAbortRef.current = renderAbort;
     const studioSignal = studioLifetimeRef.current?.signal;
-    const signal = studioSignal
-      ? AbortSignal.any([renderAbort.signal, studioSignal])
-      : renderAbort.signal;
+    // Chained by hand: AbortSignal.any is missing in Safari before 17.4
+    const abortWithStudio = () => renderAbort.abort();
+    studioSignal?.addEventListener("abort", abortWithStudio);
+    const { signal } = renderAbort;
     setStatusLabel(
       isEn ? "Submitting video render job..." : "Enviando trabajo de render de video..."
     );
@@ -416,6 +417,7 @@ export function CreateVideoPanel({
         );
       }
 
+      let throttled = 0;
       for (let attempt = 1; attempt <= 60; attempt++) {
         if (signal.aborted) return;
         setStatusLabel(
@@ -443,8 +445,11 @@ export function CreateVideoPanel({
           }),
         });
 
-        // Transient throttling must not discard a render that is already paid for
-        if (pollRes.status === 429) continue;
+        // Throttling must not use up attempts for a render that is already paid for
+        if (pollRes.status === 429) {
+          if (++throttled <= 30) attempt--;
+          continue;
+        }
 
         const pollData = await pollRes.json();
         if (pollData.error) throw new Error(pollData.error);
@@ -468,6 +473,7 @@ export function CreateVideoPanel({
     } catch (err) {
       if (!signal.aborted) setError(err instanceof Error ? err.message : "Video error");
     } finally {
+      studioSignal?.removeEventListener("abort", abortWithStudio);
       // A newer render may already own the UI state
       if (renderAbortRef.current === renderAbort) {
         setIsGenerating(false);

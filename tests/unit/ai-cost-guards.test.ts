@@ -83,6 +83,15 @@ describe("credit pricing inputs", () => {
 });
 
 describe("enforceRateLimit", () => {
+  it("cannot be bypassed on Cloudflare by forging forwarding headers", () => {
+    const from = (forged: string) =>
+      new Request("https://ccut.app/api", {
+        headers: { "cf-connecting-ip": "3.3.3.3", "x-real-ip": forged, "x-forwarded-for": forged },
+      });
+    expect(enforceRateLimit(from("4.4.4.4"), "cf", 1, 0)).toBeNull();
+    expect(enforceRateLimit(from("5.5.5.5"), "cf", 1, 1)?.status).toBe(429);
+  });
+
   const request = (ip?: string) =>
     new Request("https://ccut.app/api", { headers: ip ? { "x-forwarded-for": ip } : {} });
 
