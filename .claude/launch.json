@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"app-main","runtimeExecutable":"node","runtimeArgs":["node_modules/next/dist/bin/next","start","-p","4190"],"port":4190}]}
