@@ -182,7 +182,7 @@ export default async function TermsPage({
           title: "Propiedad Intelectual de ClearCut Studio y Licencia del Código",
           paragraphs: [
             "La marca ClearCut Studio, el dominio ccut.app, los logotipos, el diseño visual (Optical Atelier), la interfaz de usuario, textos editoriales, arquitectura y código fuente están protegidos por leyes de propiedad intelectual y derechos de autor.",
-            "El código fuente público del repositorio se distribuye conforme a los términos específicos de su archivo LICENSE.md (PolyForm Noncommercial License 1.0.0), lo que significa que no está permitido clonar, revender, reempaquetar ni operar instancias comerciales competidoras de la Plataforma sin autorización escrita previa del titular.",
+            "El código fuente de la Plataforma está disponible en https://github.com/fabianhermar/clearcut-studio bajo la GNU Affero General Public License v3.0. Puedes usarlo, modificarlo y distribuirlo, también con fines comerciales, siempre que cumplas esa licencia, incluida la obligación de publicar el código de tus versiones modificadas cuando las distribuyas u ofrezcas a través de una red. La licencia no concede derechos sobre la marca ClearCut Studio, sus logotipos ni el dominio ccut.app.",
           ],
         },
         {
@@ -361,7 +361,7 @@ export default async function TermsPage({
           title: "ClearCut Studio Platform IP & Source Code License",
           paragraphs: [
             "The ClearCut Studio brand, ccut.app domain, logos, Optical Atelier design system, UI components, editorial copy, and architecture are protected by copyright and trademark laws.",
-            "Public repository source code is licensed strictly under its LICENSE.md file (PolyForm Noncommercial License 1.0.0), which prohibits cloning, reselling, repackaging, or operating competing commercial instances of the Platform without prior written permission from the rights holder.",
+            "The source code of the Platform is available at https://github.com/fabianhermar/clearcut-studio under the GNU Affero General Public License v3.0. You may use, modify, and distribute it, including commercially, as long as you comply with that license, including the duty to publish the source of your modified versions when you distribute them or offer them over a network. The license grants no rights to the ClearCut Studio brand, its logos, or the ccut.app domain.",
           ],
         },
         {
@@ -451,7 +451,7 @@ export default async function TermsPage({
           lang={lang}
           docCode="DOC // CCS-TERMS-2026"
           version="v2.0"
-          effectiveDate={isEs ? "12 de diciembre de 2026" : "December 12, 2026"}
+          effectiveDate={isEs ? "28 de diciembre de 2026" : "December 28, 2026"}
           lastUpdated={isEs ? "12 de diciembre de 2026" : "December 12, 2026"}
           eyebrow={
             isEs

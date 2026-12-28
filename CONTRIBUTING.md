@@ -9,7 +9,7 @@ Please take a moment to review these guidelines before opening an issue or pull 
 ## 📜 Code of Conduct & License Notice
 
 - By participating in this repository, you agree to abide by our [Code of Conduct](./CODE_OF_CONDUCT.md).
-- ClearCut Studio is distributed under the [PolyForm Noncommercial License 1.0.0](./LICENSE.md). By submitting a contribution, you agree that your contribution may be distributed under the project's license terms and copyright notices.
+- ClearCut Studio is distributed under the [GNU Affero General Public License v3.0](./LICENSE.md). By submitting a contribution, you agree that your contribution may be distributed under the project's license terms and copyright notices.
 
 ---
 

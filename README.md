@@ -23,7 +23,7 @@
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-16-000000?style=flat&logo=next.js&logoColor=white" alt="Next.js 16" /></a>
     <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-149eca?style=flat&logo=react&logoColor=white" alt="React 19" /></a>
     <a href="https://webassembly.org"><img src="https://img.shields.io/badge/Runtime-WebAssembly_%26_ONNX-654ff0?style=flat&logo=webassembly&logoColor=white" alt="WebAssembly & ONNX" /></a>
-    <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-0f766e?style=flat" alt="PolyForm Noncommercial 1.0.0" /></a>
+    <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-AGPL_3.0-0f766e?style=flat" alt="GNU AGPL 3.0" /></a>
   </p>
 
   <p align="center">
@@ -546,10 +546,12 @@ If ClearCut Studio saves you time or replaces paid cloud subscriptions, consider
 
 ## 📄 License
 
-> [!CAUTION]
-> **Source-Available Noncommercial License:** ClearCut Studio is licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE.md)** — it is **not** licensed for commercial redistribution or commercial SaaS hosting without explicit permission.
+ClearCut Studio is free software under the **[GNU Affero General Public License v3.0](./LICENSE.md)** (`AGPL-3.0-only`).
 
-- **Permitted:** Personal projects, academic & educational use, public research, charitable/nonprofit organizations, and learning or contributing to the repository.
-- **Restricted:** Commercial redistribution or offering ClearCut Studio as a paid/monetized commercial service requires a separate commercial agreement from the copyright holder.
+- **You may** use, study, modify and redistribute it, also commercially.
+- **You must** keep the same license and publish your source code if you distribute a modified version or offer it to others over a network.
+- **Not included:** the ClearCut Studio name, logo and `ccut.app` domain. Forks must use their own brand.
 
-Copyright &copy; [Fabian Herrera](https://fabianh.me) ([ccut.app](https://ccut.app)). See [LICENSE.md](./LICENSE.md) for the full legal text and required notices.
+Versions published before this change remain available under the license they were published with.
+
+Copyright &copy; 2026 [Fabian Herrera](https://fabianh.me) ([ccut.app](https://ccut.app)).

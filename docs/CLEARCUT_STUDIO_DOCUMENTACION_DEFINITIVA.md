@@ -14,7 +14,7 @@
 | **Fecha de emisión** | 2026-12-02 |
 | **Stack principal** | Next.js `16.4.6`, React `19.3.1`, TypeScript `7.0.2`, Tailwind CSS `4.3.5`, WebAssembly (`libavif`, `libwebp`, `MozJPEG`), ONNX Runtime Web (`@imgly/background-removal@1.7.0`), WebGL / Canvas 2D, PWA (`@serwist/next@9.5.13`) — `package.json:17-101` |
 | **Gestor de paquetes** | `pnpm@12.21.0` (`package.json:5`), Node.js `>= 22.x` (`CONTRIBUTING.md:38`, `.github/workflows/ci.yml:35`) |
-| **Licencia del software** | PolyForm Noncommercial License 1.0.0 — `LICENSE.md`, `CONTRIBUTING.md:12` |
+| **Licencia del software** | GNU AGPL v3.0 — `LICENSE.md`, `CONTRIBUTING.md:12` |
 | **Estado del software** | Producción / Desarrollo activo (`1.1.x` en rama `main`, con auditorías semanales automatizadas) — `SECURITY.md:13` |
 | **Organización / Tamaño de equipo** | ⚠️ No determinado en el código proporcionado *(en `README.md` y `SECURITY.md` figura el repositorio `fabianhermar/clearcut-studio` y contacto `soporte@clearcut.studio`. Pregunta pendiente: ¿cuál es el nombre legal de la organización, sector y tamaño del equipo de ingeniería?)* |
 | **Formatos de entrega** | Markdown fuente (`docs/CLEARCUT_STUDIO_DOCUMENTACION_DEFINITIVA.md`), Microsoft Word (`.docx`) y PDF (`.pdf`) |
@@ -536,7 +536,7 @@ clearcut-studio/
 │   └── CODEOWNERS                     # Propietarios de revisión del repositorio
 ├── AGENTS.md                          # Reglas de agente Next.js 16 (autogenerado por next dev)
 ├── CONTRIBUTING.md                    # Principios arquitectónicos, setup y flujo de contribución
-├── LICENSE.md                         # PolyForm Noncommercial License 1.0.0
+├── LICENSE.md                         # GNU AGPL v3.0
 ├── README.md                          # Documentación de entrada y resumen del proyecto
 ├── SECURITY.md                        # Política de divulgación de vulnerabilidades y arquitectura
 ├── next.config.mjs                    # Cabeceras COOP/COEP/HSTS/DENY + integración @serwist/next
@@ -2486,7 +2486,7 @@ Esta guía recoge las normas obligatorias definidas en `CONTRIBUTING.md`, `CODE_
 3. **Compatibilidad con Cross-Origin Isolation:** Cualquier recurso externo debe respetar `COOP: same-origin` y `COEP: require-corp` (`next.config.mjs`) para no romper `SharedArrayBuffer`.
 4. **Paridad Bilingüe (`en` y `es`):** Toda cadena visible debe añadirse simultáneamente a `dictionaries/en.json` y `dictionaries/es.json` (y en `lib/catalog/*` si aplica), validada por `tests/unit/dictionaries-integrity.test.ts`.
 5. **Cero Telemetría Invasiva:** Prohibido introducir scripts publicitarios, *fingerprinting* o analítica sobre archivos del usuario.
-6. **Licencia y Conducta:** Toda contribución se rige por `CODE_OF_CONDUCT.md` y la licencia **PolyForm Noncommercial License 1.0.0** (`LICENSE.md`).
+6. **Licencia y Conducta:** Toda contribución se rige por `CODE_OF_CONDUCT.md` y la licencia **GNU AGPL v3.0** (`LICENSE.md`).
 
 ---
 
@@ -2690,7 +2690,7 @@ Este plan estructura la incorporación progresiva de cualquier integrante nuevo 
 6. **¿Por qué existen 9 herramientas implementadas pero la home muestra 7 activas?**
    `mockup-generator` y `batch-watermarker` están implementadas y accesibles vía ruta directa (`IMPLEMENTED_SLUGS`), pero permanecen en `UPCOMING_TOOLS` con `comingSoon: true` (`lib/catalog/upcoming-tools.ts`) a la espera de promoción oficial (ver DT-08 en Cap. 17).
 7. **¿Puedo usar ClearCut Studio comercialmente o revenderlo?**
-   Revisa `LICENSE.md`: el proyecto se distribuye bajo la licencia **PolyForm Noncommercial License 1.0.0**, que permite uso personal, educativo y no comercial; cualquier uso comercial requiere autorización expresa del titular.
+   Revisa `LICENSE.md`: el proyecto se distribuye bajo la licencia **GNU AGPL v3.0**, que permite usarlo, modificarlo y distribuirlo, también comercialmente, siempre que las versiones modificadas publiquen su código con la misma licencia.
 
 ---
 
@@ -2766,7 +2766,7 @@ pnpm exec playwright install --with-deps chromium
 - `CONTRIBUTING.md` — Principios de ingeniería, Conventional Commits y flujo de PR.
 - `SECURITY.md` — Política de divulgación responsable, SLA y alcance de seguridad.
 - `CODE_OF_CONDUCT.md` — Código de conducta de la comunidad.
-- `LICENSE.md` — Licencia PolyForm Noncommercial License 1.0.0.
+- `LICENSE.md` — Licencia GNU AGPL v3.0.
 - `.github/workflows/ci.yml` — Definición exacta del *pipeline* CI.
 
 #### Anexo C — Checklist de Verificación Operativa Pre-Despliegue
