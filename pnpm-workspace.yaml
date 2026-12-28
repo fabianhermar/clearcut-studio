@@ -29,3 +29,5 @@ minimumReleaseAgeExclude:
   - react-hook-form@7.91.0
   - react-resizable-panels@4.22.0
   - wrangler@4.177.0
+patchedDependencies:
+  '@imgly/background-removal@1.7.0': patches/@imgly__background-removal@1.7.0.patch
