@@ -5,13 +5,13 @@
 export function contentSecurityPolicy(isDev = false) {
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:${isDev ? " 'unsafe-eval'" : ""} https://umbral.boxode.org https://accounts.google.com`,
+    `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:${isDev ? " 'unsafe-eval'" : ""} https://umbral.boxode.org https://static.cloudflareinsights.com https://accounts.google.com`,
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "media-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    "connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://umbral.boxode.org https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io https://*.ingest.sentry.io https://staticimgly.com https://cdn.jsdelivr.net https://unpkg.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com",
+    "connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://umbral.boxode.org https://cloudflareinsights.com https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io https://*.ingest.sentry.io https://staticimgly.com https://cdn.jsdelivr.net https://unpkg.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com",
     "frame-src 'self' https://accounts.google.com",
     "object-src 'none'",
     "base-uri 'self'",
